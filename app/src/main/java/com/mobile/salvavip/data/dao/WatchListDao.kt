@@ -20,6 +20,9 @@ interface WatchListDao {
     @Delete
     fun delete(watchList: WatchListEntity)
 
+    @Query("DELETE FROM watch_list WHERE movieId = :movieId")
+    fun deleteByMovieId(movieId: Int)
+
     @Query("SELECT COUNT(*) FROM watch_list WHERE status = :status")
     fun countByStatus(status: WatchStatus): LiveData<Int>
 
