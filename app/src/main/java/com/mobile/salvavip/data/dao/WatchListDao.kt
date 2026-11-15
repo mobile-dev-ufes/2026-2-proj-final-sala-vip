@@ -26,11 +26,11 @@ interface WatchListDao {
     @Query("SELECT * FROM watch_list WHERE movieId = :movieId")
     fun getEntryByMovieId(movieId: Int): LiveData<WatchListEntity?>
 
-    @Query(
-        "SELECT m.*, w.status FROM watch_list w " +
-                "INNER JOIN movies m ON m.id = w.movieId " +
-                "WHERE w.status = :status " +
-                "ORDER BY w.addedAt DESC"
-    )
-    fun getWatchListByStatus(status: WatchStatus): LiveData<List<WatchListItem>>
+//    @Query(
+//        "SELECT m.*, w.status FROM watch_list w " +
+//                "INNER JOIN movies m ON m.id = w.movieId " +
+//                "WHERE w.status = :status " +
+//                "ORDER BY w.addedAt DESC"
+//    )
+//    fun getWatchListByStatus(status: WatchStatus): LiveData<List<WatchListItem>>
 }
