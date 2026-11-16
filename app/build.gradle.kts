@@ -1,16 +1,17 @@
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp") version "2.3.13"
+    id("com.google.gms.google-services")
 }
 
 android {
-    namespace = "com.mobile.salvavip"
+    namespace = "com.mobile.salavip"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.mobile.salvavip"
+        applicationId = "com.mobile.salavip"
         minSdk = 34
         targetSdk = 37
         versionCode = 1
@@ -50,4 +51,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.11.0")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+    implementation(platform("com.google.firebase:firebase-bom:33.10.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation ("com.google.firebase:firebase-common-ktx:20.2.0")
+    implementation ("com.google.firebase:firebase-auth-ktx")
+
 }

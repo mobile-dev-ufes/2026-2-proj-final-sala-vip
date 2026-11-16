@@ -23,6 +23,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Salva Vip"
+rootProject.name = "Sala Vip"
 include(":app")
  
