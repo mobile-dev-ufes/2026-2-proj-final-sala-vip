@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "113448069602",
+    "project_id": "sala-vip-app-f26ce",
+    "storage_bucket": "sala-vip-app-f26ce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:113448069602:android:de88de19f7b907760a31bb",
+        "android_client_info": {
+          "package_name": "com.mobile.salavip"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAsvUctofkJEXH0IhrOOnQIJd0mGQcqGCo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
