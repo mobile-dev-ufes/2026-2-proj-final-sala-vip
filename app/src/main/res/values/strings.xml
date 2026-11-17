@@ -28,4 +28,9 @@
     <string name="stats_genres_title">Gêneros mais vistos</string>
     <string name="stats_ratings_title">Suas notas</string>
     <string name="stats_empty">Avalie alguns filmes para ver suas estatísticas aqui.</string>
+    <string name="review_error_rating">Escolha uma nota</string>
+    <string name="review_error_post_date">A data não pode ser no futuro</string>
+    <string name="review_error_date_null">Escolha a data</string>
+    <string name="review_date_picker_title">Quando você assistiu?</string>
+    <string name="review_saved">Review salva com sucesso</string>
 </resources>
