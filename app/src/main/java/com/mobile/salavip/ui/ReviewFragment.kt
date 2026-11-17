@@ -1,7 +1,7 @@
 package com.mobile.salavip.ui
 
-import android.Rimport android.Rimport
-import android.os.Bundle android.os.Bundle
+import com.mobile.salavip.R
+import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
