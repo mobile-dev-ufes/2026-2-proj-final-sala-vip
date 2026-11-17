@@ -1,3 +1,31 @@
 <resources>
     <string name="app_name">Sala Vip</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="watchlist_title">Minha lista</string>
+    <string name="watchlist_want_watch_button">Quero ver -</string>
+    <string name="watching_button">Vendo -</string>
+    <string name="watched_button">Visto -</string>
+    <string name="name_movie">Título</string>
+    <string name="age_movie">2002</string>
+    <string name="separator_movie_information">-</string>
+    <string name="genres_example">Drama,Ficção</string>
+    <string name="text_your_note">Sua nota</string>
+    <string name="review_rating_value">%1$.1f de 5</string>
+    <string name="review_rating_empty">Sem nota</string>
+    <string name="text_comment">Comentário (opcional)</string>
+    <string name="edit_text_comment_example">Fotografia incrivel,ritmo que não deixa respirar.</string>
+    <string name="text_watched">Assistido em</string>
+    <string name="edit_text_watched_example">13/11/2026</string>
+    <string name="button_save_review">Salvar avaliação</string>
+    <string name="review_movie_info">%1$d · %2$s</string>
+    <string name="review_poster_description">Pôster do filme</string>
+    <string name="stats_period">Em 2026</string>
+    <string name="stats_value_empty">–</string>
+    <string name="stats_watched_label">filmes vistos</string>
+    <string name="stats_average_label">nota média</string>
+    <string name="stats_hours_label">de filme</string>
+    <string name="stats_genres_title">Gêneros mais vistos</string>
+    <string name="stats_ratings_title">Suas notas</string>
+    <string name="stats_empty">Avalie alguns filmes para ver suas estatísticas aqui.</string>
 </resources>
