@@ -6,180 +6,161 @@
     android:background="@color/background"
     tools:context="com.mobile.salavip.ui.ReviewFragment">
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/scroll_review"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/button_save_review"
+    <ImageView
+        android:id="@+id/image_movie_poster"
+        android:layout_width="80dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="20dp"
+        android:background="@color/surface_variant"
+        android:contentDescription="@string/review_poster_description"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        >
+    </ImageView>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/layout_review_form"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingBottom="20dp">
+    <TextView
+        android:id="@+id/text_movie_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:text="@string/name_movie"
+        android:layout_marginStart="20dp"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:textColor="@color/text_primary"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintTop_toTopOf="@id/image_movie_poster"
+        app:layout_constraintBottom_toTopOf="@id/text_movie_info"
+        app:layout_constraintStart_toEndOf="@id/image_movie_poster"
+        >
+    </TextView>
 
-            <ImageView
-                android:id="@+id/image_movie_poster"
-                android:layout_width="80dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginStart="20dp"
-                android:background="@color/surface_variant"
-                android:contentDescription="@string/review_poster_description"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                >
-            </ImageView>
+    <TextView
+        android:id="@+id/text_movie_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:layout_marginStart="20dp"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:textColor="@color/text_secondary"
+        tools:text="2002 · Drama, Crime"
+        app:layout_constraintTop_toBottomOf="@id/text_movie_name"
+        app:layout_constraintBottom_toBottomOf="@id/image_movie_poster"
+        app:layout_constraintStart_toEndOf="@id/image_movie_poster"
+        >
+    </TextView>
 
-            <TextView
-                android:id="@+id/text_movie_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="20sp"
-                android:text="@string/name_movie"
-                android:layout_marginStart="20dp"
-                android:fontFamily="@font/space_grotesk_bold"
-                android:textColor="@color/text_primary"
-                app:layout_constraintVertical_chainStyle="packed"
-                app:layout_constraintTop_toTopOf="@id/image_movie_poster"
-                app:layout_constraintBottom_toTopOf="@id/text_movie_info"
-                app:layout_constraintStart_toEndOf="@id/image_movie_poster"
-                >
-            </TextView>
+    <TextView
+        android:id="@+id/text_your_note"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="20dp"
+        android:text="@string/text_your_note"
+        android:labelFor="@id/rating_review"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:textColor="@color/text_secondary"
+        app:layout_constraintTop_toBottomOf="@id/image_movie_poster"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+    </TextView>
 
-            <TextView
-                android:id="@+id/text_movie_info"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:layout_marginStart="20dp"
-                android:fontFamily="@font/space_grotesk_bold"
-                android:textColor="@color/text_secondary"
-                tools:text="2002 · Drama, Crime"
-                app:layout_constraintTop_toBottomOf="@id/text_movie_name"
-                app:layout_constraintBottom_toBottomOf="@id/image_movie_poster"
-                app:layout_constraintStart_toEndOf="@id/image_movie_poster"
-                >
-            </TextView>
+    <RatingBar
+        android:id="@+id/rating_review"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="20dp"
+        android:numStars="5"
+        android:stepSize="0.5"
+        android:rating="0"
+        android:progressTint="@color/accent_light"
+        android:secondaryProgressTint="@color/accent_light"
+        android:progressBackgroundTint="@color/surface_variant"
+        app:layout_constraintTop_toBottomOf="@id/text_your_note"
+        app:layout_constraintStart_toStartOf="parent"
+        />
 
-            <TextView
-                android:id="@+id/text_your_note"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:layout_marginTop="30dp"
-                android:layout_marginStart="20dp"
-                android:text="@string/text_your_note"
-                android:labelFor="@id/rating_review"
-                android:fontFamily="@font/space_grotesk_bold"
-                android:textColor="@color/text_secondary"
-                app:layout_constraintTop_toBottomOf="@id/image_movie_poster"
-                app:layout_constraintStart_toStartOf="parent"
-                >
-            </TextView>
+    <TextView
+        android:id="@+id/text_rating_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="@string/review_rating_empty"
+        android:textColor="@color/text_primary"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/rating_review"
+        app:layout_constraintTop_toTopOf="@id/rating_review"
+        app:layout_constraintBottom_toBottomOf="@id/rating_review" />
 
-            <RatingBar
-                android:id="@+id/rating_review"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginStart="20dp"
-                android:numStars="5"
-                android:stepSize="0.5"
-                android:rating="0"
-                android:progressTint="@color/accent_light"
-                android:secondaryProgressTint="@color/accent_light"
-                android:progressBackgroundTint="@color/surface_variant"
-                app:layout_constraintTop_toBottomOf="@id/text_your_note"
-                app:layout_constraintStart_toStartOf="parent"
-                />
+    <TextView
+        android:id="@+id/text_comment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="20dp"
+        android:text="@string/text_comment"
+        android:labelFor="@id/edit_text_comment"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:textColor="@color/text_secondary"
+        app:layout_constraintTop_toBottomOf="@id/rating_review"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+    </TextView>
 
-            <TextView
-                android:id="@+id/text_rating_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="@string/review_rating_empty"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
-                app:layout_constraintStart_toEndOf="@id/rating_review"
-                app:layout_constraintTop_toTopOf="@id/rating_review"
-                app:layout_constraintBottom_toBottomOf="@id/rating_review" />
+    <EditText
+        android:id="@+id/edit_text_comment"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginHorizontal="20dp"
+        android:background="@drawable/bg_edit_text"
+        android:padding="12dp"
+        android:gravity="top|start"
+        android:inputType="textMultiLine|textCapSentences"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
+        android:hint="@string/edit_text_comment_example"
+        app:layout_constraintTop_toBottomOf="@id/text_comment"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-            <TextView
-                android:id="@+id/text_comment"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:layout_marginTop="30dp"
-                android:layout_marginStart="20dp"
-                android:text="@string/text_comment"
-                android:labelFor="@id/edit_text_comment"
-                android:fontFamily="@font/space_grotesk_bold"
-                android:textColor="@color/text_secondary"
-                app:layout_constraintTop_toBottomOf="@id/rating_review"
-                app:layout_constraintStart_toStartOf="parent"
-                >
-            </TextView>
+    <TextView
+        android:id="@+id/text_watched"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="20dp"
+        android:text="@string/text_watched"
+        android:labelFor="@id/edit_text_watched"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:textColor="@color/text_secondary"
+        app:layout_constraintTop_toBottomOf="@id/edit_text_comment"
+        app:layout_constraintStart_toStartOf="parent"
+        >
+    </TextView>
 
-            <EditText
-                android:id="@+id/edit_text_comment"
-                android:layout_width="0dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginHorizontal="20dp"
-                android:background="@drawable/bg_edit_text"
-                android:padding="12dp"
-                android:gravity="top|start"
-                android:inputType="textMultiLine|textCapSentences"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:hint="@string/edit_text_comment_example"
-                app:layout_constraintTop_toBottomOf="@id/text_comment"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <TextView
-                android:id="@+id/text_watched"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:layout_marginTop="30dp"
-                android:layout_marginStart="20dp"
-                android:text="@string/text_watched"
-                android:labelFor="@id/edit_text_watched"
-                android:fontFamily="@font/space_grotesk_bold"
-                android:textColor="@color/text_secondary"
-                app:layout_constraintTop_toBottomOf="@id/edit_text_comment"
-                app:layout_constraintStart_toStartOf="parent"
-                >
-            </TextView>
-
-            <!-- Sem teclado: o calendário (MaterialDatePicker) abre no onClick, na Fase 2 -->
-            <EditText
-                android:id="@+id/edit_text_watched"
-                android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginHorizontal="20dp"
-                android:background="@drawable/bg_edit_text"
-                android:padding="12dp"
-                android:focusable="false"
-                android:clickable="true"
-                android:cursorVisible="false"
-                android:inputType="none"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:hint="@string/edit_text_watched_example"
-                app:layout_constraintTop_toBottomOf="@id/text_watched"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.core.widget.NestedScrollView>
+    <EditText
+        android:id="@+id/edit_text_watched"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginHorizontal="20dp"
+        android:background="@drawable/bg_edit_text"
+        android:padding="12dp"
+        android:focusable="false"
+        android:clickable="true"
+        android:cursorVisible="false"
+        android:inputType="none"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
+        android:hint="@string/edit_text_watched_example"
+        app:layout_constraintTop_toBottomOf="@id/text_watched"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
         android:id="@+id/button_save_review"
@@ -189,7 +170,6 @@
         android:textColor="@color/on_accent"
         android:fontFamily="@font/space_grotesk_bold"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="12dp"
         android:layout_marginBottom="20dp"
         android:backgroundTint="@color/accent"
         android:text="@string/button_save_review"
