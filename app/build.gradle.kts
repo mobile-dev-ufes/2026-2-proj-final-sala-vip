@@ -41,6 +41,8 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -55,5 +57,7 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
     implementation ("com.google.firebase:firebase-common-ktx:20.2.0")
     implementation ("com.google.firebase:firebase-auth-ktx")
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
+    implementation("com.google.firebase:firebase-firestore")
 
 }
