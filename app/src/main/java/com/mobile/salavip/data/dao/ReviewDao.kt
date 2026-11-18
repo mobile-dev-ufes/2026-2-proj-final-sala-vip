@@ -28,6 +28,6 @@ interface ReviewDao {
     @Query("SELECT AVG(rating) FROM review")
     fun averageRating():LiveData<Double?>
 
-    @Query("SELECT rating,COUNT(movieId) AS contagem FROM review GROUP BY rating ORDER BY rating ASC")
+    @Query("SELECT rating,COUNT(movieId) AS total FROM review GROUP BY rating ORDER BY rating ASC")
     fun ratingDistribution(): LiveData<List<RatingCount>>
 }
