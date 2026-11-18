@@ -3,4 +3,22 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="red">#B72626</color>
+
+    <!-- Fundos e superficies -->
+    <color name="background">#FF121218</color>
+    <color name="surface">#FF1E1E27</color>
+    <color name="surface_variant">#FF2A2A35</color>
+    <color name="outline">#FF3A3A48</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#FFF2F2F5</color>
+    <color name="text_secondary">#FFA3A3B2</color>
+
+    <!-- Botões e coisas de destaque -->
+    <color name="accent">#FFB3202E</color>
+    <color name="on_accent">#FFFFFFFF</color>
+    <color name="accent_light">#FFF36A72</color>
+
+    <!-- Mensagem de erro -->
+    <color name="error">#FFFF9B8F</color>
 </resources>

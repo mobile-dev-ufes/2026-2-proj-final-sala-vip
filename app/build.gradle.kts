@@ -32,7 +32,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
-        viewBinding = true
+           viewBinding = true
     }
 }
 
@@ -58,5 +58,6 @@ dependencies {
     implementation ("com.google.firebase:firebase-common-ktx:20.2.0")
     implementation ("com.google.firebase:firebase-auth-ktx")
     implementation("androidx.fragment:fragment-ktx:1.8.5")
+    implementation("com.google.firebase:firebase-firestore")
 
 }
