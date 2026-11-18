@@ -2,8 +2,10 @@ package com.mobile.salavip.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.mobile.salavip.R
+import com.mobile.salavip.data.model.ReviewEntity
 import com.mobile.salavip.data.repository.DiaryRepository
 import java.time.LocalDate
 
@@ -14,6 +16,12 @@ class ReviewViewModel(application: Application) : AndroidViewModel(application) 
     val error = MutableLiveData<Int?>()
 
     val saved = MutableLiveData<Boolean>()
+
+    lateinit var review: LiveData<ReviewEntity?>
+
+    fun loadReview(movieId: Int) {
+        review = diaryRepository.getReview(movieId)
+    }
 
     fun save(movieId: Int, rating: Float, comment: String?, watchedAt: LocalDate) {
         if (rating < 0.5f) {

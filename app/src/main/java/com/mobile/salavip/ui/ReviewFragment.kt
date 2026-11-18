@@ -52,6 +52,8 @@ class ReviewFragment : Fragment(), View.OnClickListener {
         binding.buttonSaveReview.setOnClickListener(this)
         binding.editTextWatched.setOnClickListener(this)
 
+        reviewVm.loadReview(movieId)
+
         setObservers()
     }
 
@@ -64,6 +66,14 @@ class ReviewFragment : Fragment(), View.OnClickListener {
         reviewVm.saved.observe(viewLifecycleOwner) { saved ->
             if (saved) {
                 Toast.makeText(requireContext(), R.string.review_saved, Toast.LENGTH_SHORT).show()
+            }
+        }
+        reviewVm.review.observe(viewLifecycleOwner) { review ->
+            if (review != null) {
+                binding.ratingReview.rating = review.rating
+                binding.editTextComment.setText(review.comment)
+                selectedDate = review.watchedAt
+                binding.editTextWatched.setText(selectedDate.format(formatter))
             }
         }
     }
