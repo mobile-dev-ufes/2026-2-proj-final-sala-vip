@@ -12,7 +12,7 @@ import com.google.android.material.datepicker.DateValidatorPointBackward
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentReviewBinding
-import com.mobile.salavip.viewmodel.ReviewViewModel
+import com.mobile.salavip.viewModels.ReviewViewModel
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
