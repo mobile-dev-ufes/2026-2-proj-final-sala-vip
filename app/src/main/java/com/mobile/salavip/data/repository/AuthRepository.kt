@@ -36,7 +36,6 @@ class AuthRepository {
         }
             .addOnFailureListener {
                 val msg = when (it) {
-                    is FirebaseAuthInvalidCredentialsException -> "O usuário existe mas a senha está incorreta"
                     is FirebaseAuthInvalidUserException  -> "Este usuário não existe"
                     is FirebaseNetworkException -> "Falha ao conectar com a internet"
                     else -> "Houve algum problema no login, tente novamente"
