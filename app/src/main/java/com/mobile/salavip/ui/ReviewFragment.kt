@@ -21,8 +21,7 @@ import java.time.format.FormatStyle
 
 class ReviewFragment : Fragment(), View.OnClickListener {
 
-    private var _binding: FragmentReviewBinding? = null
-    private val binding get() = _binding!!
+    private lateinit var binding: FragmentReviewBinding
 
     private lateinit var reviewVm: ReviewViewModel
 
@@ -36,7 +35,7 @@ class ReviewFragment : Fragment(), View.OnClickListener {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentReviewBinding.inflate(inflater, container, false)
+        binding = FragmentReviewBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -101,8 +100,4 @@ class ReviewFragment : Fragment(), View.OnClickListener {
         picker.show(childFragmentManager, "review_date_picker")
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
-    }
 }

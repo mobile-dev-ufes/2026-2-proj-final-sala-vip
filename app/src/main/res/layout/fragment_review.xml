@@ -41,7 +41,7 @@
                 android:textSize="20sp"
                 android:text="@string/name_movie"
                 android:layout_marginStart="20dp"
-                android:fontFamily="@font/space_grotesk_bold"
+                android:textStyle="bold"
                 android:textColor="@color/text_primary"
                 app:layout_constraintVertical_chainStyle="packed"
                 app:layout_constraintTop_toTopOf="@id/image_movie_poster"
@@ -56,7 +56,6 @@
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
                 android:layout_marginStart="20dp"
-                android:fontFamily="@font/space_grotesk_bold"
                 android:textColor="@color/text_secondary"
                 tools:text="2002 · Drama, Crime"
                 app:layout_constraintTop_toBottomOf="@id/text_movie_name"
@@ -74,7 +73,6 @@
                 android:layout_marginStart="20dp"
                 android:text="@string/text_your_note"
                 android:labelFor="@id/rating_review"
-                android:fontFamily="@font/space_grotesk_bold"
                 android:textColor="@color/text_secondary"
                 app:layout_constraintTop_toBottomOf="@id/image_movie_poster"
                 app:layout_constraintStart_toStartOf="parent"
@@ -118,7 +116,6 @@
                 android:layout_marginStart="20dp"
                 android:text="@string/text_comment"
                 android:labelFor="@id/edit_text_comment"
-                android:fontFamily="@font/space_grotesk_bold"
                 android:textColor="@color/text_secondary"
                 app:layout_constraintTop_toBottomOf="@id/rating_review"
                 app:layout_constraintStart_toStartOf="parent"
@@ -151,14 +148,12 @@
                 android:layout_marginStart="20dp"
                 android:text="@string/text_watched"
                 android:labelFor="@id/edit_text_watched"
-                android:fontFamily="@font/space_grotesk_bold"
                 android:textColor="@color/text_secondary"
                 app:layout_constraintTop_toBottomOf="@id/edit_text_comment"
                 app:layout_constraintStart_toStartOf="parent"
                 >
             </TextView>
 
-            <!-- Sem teclado: o calendário (MaterialDatePicker) abre no onClick, na Fase 2 -->
             <EditText
                 android:id="@+id/edit_text_watched"
                 android:layout_width="0dp"
@@ -187,7 +182,7 @@
         android:layout_height="wrap_content"
         android:textSize="18sp"
         android:textColor="@color/on_accent"
-        android:fontFamily="@font/space_grotesk_bold"
+        android:textStyle="bold"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="20dp"
