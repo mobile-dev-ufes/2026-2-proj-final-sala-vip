@@ -54,4 +54,9 @@ class DiaryRepository(context: Context) {
     fun getAverageRating(): LiveData<Double?>{
         return reviewDao.averageRating()
     }
+
+    fun countByStatus(status: WatchStatus): LiveData<Int>{
+        return watchListDao.countByStatus(status)
+    }
+
 }
