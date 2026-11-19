@@ -9,13 +9,15 @@ import com.mobile.salavip.data.model.ReviewEntity
 import com.mobile.salavip.data.repository.DiaryRepository
 import java.time.LocalDate
 
-class ReviewViewModel(application: Application) : AndroidViewModel(application) {
+class ReviewVM(application: Application) : AndroidViewModel(application) {
 
     private val diaryRepository = DiaryRepository(application)
 
-    val error = MutableLiveData<Int?>()
+    private val _error = MutableLiveData<Int?>()
+    val error: LiveData<Int?> = _error
 
-    val saved = MutableLiveData<Boolean>()
+    private val _saved = MutableLiveData<Boolean>()
+    val saved: LiveData<Boolean> = _saved
 
     lateinit var review: LiveData<ReviewEntity?>
 
@@ -25,15 +27,15 @@ class ReviewViewModel(application: Application) : AndroidViewModel(application) 
 
     fun save(movieId: Int, rating: Float, comment: String?, watchedAt: LocalDate) {
         if (rating < 0.5f) {
-            error.value = R.string.review_error_rating
+            _error.value = R.string.review_error_rating
             return
         }
         if (watchedAt.isAfter(LocalDate.now())) {
-            error.value = R.string.review_error_post_date
+            _error.value = R.string.review_error_post_date
             return
         }
-        error.value = null
+        _error.value = null
         diaryRepository.saveReview(movieId, rating, comment?.ifBlank { null }, watchedAt)
-        saved.value = true
+        _saved.value = true
     }
 }

@@ -12,7 +12,7 @@ import com.google.android.material.datepicker.DateValidatorPointBackward
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentReviewBinding
-import com.mobile.salavip.viewModels.ReviewViewModel
+import com.mobile.salavip.viewModels.ReviewVM
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -23,7 +23,7 @@ class ReviewFragment : Fragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentReviewBinding
 
-    private lateinit var reviewVm: ReviewViewModel
+    private lateinit var reviewVm: ReviewVM
 
     private val formatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT)
     private var selectedDate: LocalDate = LocalDate.now()
@@ -41,7 +41,7 @@ class ReviewFragment : Fragment(), View.OnClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        reviewVm = ViewModelProvider(this).get(ReviewViewModel::class.java)
+        reviewVm = ViewModelProvider(this).get(ReviewVM::class.java)
 
         binding.editTextWatched.setText(selectedDate.format(formatter))
 
