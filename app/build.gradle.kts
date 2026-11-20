@@ -59,5 +59,8 @@ dependencies {
     implementation ("com.google.firebase:firebase-auth-ktx")
     implementation("androidx.fragment:fragment-ktx:1.8.5")
     implementation("com.google.firebase:firebase-firestore")
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+    implementation("com.google.code.gson:gson:2.14.0")
 
 }
