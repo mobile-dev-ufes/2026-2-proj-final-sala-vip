@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 class RetrofitClient {
     companion object {
         private lateinit var INSTANCE: Retrofit
-        private const val BASE_URL = "https://pokeapi.co/api/v2/"
+        private const val BASE_URL = "https://api.themoviedb.org/3/"
 
         private val client: OkHttpClient by lazy {
             OkHttpClient.Builder()

@@ -15,6 +15,7 @@ import com.mobile.salavip.data.model.Vote
  * (o uid do usuário logado vem de `auth.currentUser`)
  */
 class ClubRepository {
+
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 

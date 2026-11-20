@@ -75,6 +75,18 @@
                       </LayoutPositions>
                     </value>
                   </entry>
+                  <entry key="placeholder">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="-1249" />
+                            <option name="y" value="-876" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
                   <entry key="reviewFragment">
                     <value>
                       <LayoutPositions>

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp") version "2.3.13"
@@ -9,6 +11,15 @@ android {
     compileSdk {
         version = release(37)
     }
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) {
+            file.inputStream().use { load(it) }
+        }
+    }
+
+    val apiKey = localProperties.getProperty("TMDB_KEY") ?: ""
+    val readAPIKey = localProperties.getProperty("TMDB_READ_KEY") ?: ""
 
     defaultConfig {
         applicationId = "com.mobile.salavip"
@@ -18,6 +29,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "TMDB_KEY", "\"$apiKey\"")
+        buildConfigField("String", "TMDB_READ_KEY", "\"$readAPIKey\"")
     }
 
     buildTypes {
