@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:paddingVertical="10dp"
+    android:paddingHorizontal="20dp">
+
+    <ImageView
+        android:id="@+id/image_club_cover"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@color/surface_variant"
+        android:contentDescription="@string/club_cover_description"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/text_club_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="@string/club_name_label"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintStart_toEndOf="@id/image_club_cover"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/image_club_cover"
+        app:layout_constraintBottom_toTopOf="@id/text_members" />
+
+    <TextView
+        android:id="@+id/text_members"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        tools:text="@string/club_members_qtd"
+        app:layout_constraintStart_toEndOf="@id/image_club_cover"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_club_name"
+        app:layout_constraintBottom_toBottomOf="@id/image_club_cover" />
+
+    <ImageView
+        android:id="@+id/calendar_icon"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/calendar_svg"
+        app:tint="@color/text_secondary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/text_next_session"
+        app:layout_constraintBottom_toBottomOf="@id/text_next_session" />
+
+    <TextView
+        android:id="@+id/text_next_session"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="12dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        tools:text="@string/text_next_session"
+        app:layout_constraintStart_toEndOf="@id/calendar_icon"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/image_club_cover" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
