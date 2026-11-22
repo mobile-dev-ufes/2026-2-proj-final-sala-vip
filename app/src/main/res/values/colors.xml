@@ -3,6 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="red">#B72626</color>
+    <color name="yellow">#F5C227</color>">
 
     <!-- Fundos e superficies -->
     <color name="background">#FF121218</color>
