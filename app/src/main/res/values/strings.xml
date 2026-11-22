@@ -77,4 +77,9 @@
     <!-- %1$s é a data, %2$s é a hora -->
     <string name="session_date_time">%1$s · %2$s</string>
     <string name="tmdb_rating">TMDB 8,5</string>
+    <string name="rating">5</string>
+    <string name="movie_year">2002</string>
+    <string name="movie_genres">drama, action</string>
+    <string name="search_title">Buscar Filmes</string>
+    <string name="search_command">busque por um filme</string>
 </resources>
