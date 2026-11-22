@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/text_rank"
+        android:layout_width="24dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/accent"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/image_poster"
+        app:layout_constraintBottom_toBottomOf="@id/image_poster" />
+
+    <ImageView
+        android:id="@+id/image_poster"
+        android:layout_width="44dp"
+        android:layout_height="60dp"
+        android:background="@color/surface_variant"
+        android:contentDescription="@string/review_poster_description"
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toEndOf="@id/text_rank"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/text_movie_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="@string/name_movie"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintStart_toEndOf="@id/image_poster"
+        app:layout_constraintEnd_toStartOf="@id/icon_star"
+        app:layout_constraintTop_toTopOf="@id/image_poster"
+        app:layout_constraintBottom_toTopOf="@id/text_tmdb" />
+
+    <TextView
+        android:id="@+id/text_tmdb"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="@string/tmdb_rating"
+        app:layout_constraintStart_toEndOf="@id/image_poster"
+        app:layout_constraintEnd_toStartOf="@id/icon_star"
+        app:layout_constraintTop_toBottomOf="@id/text_movie_title"
+        app:layout_constraintBottom_toBottomOf="@id/image_poster" />
+
+    <ImageView
+        android:id="@+id/icon_star"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginEnd="4dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/star_svg"
+        app:tint="@color/yellow"
+        app:layout_constraintEnd_toStartOf="@id/text_rating"
+        app:layout_constraintTop_toTopOf="@id/image_poster"
+        app:layout_constraintBottom_toBottomOf="@id/image_poster" />
+
+    <TextView
+        android:id="@+id/text_rating"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="4,6"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/image_poster"
+        app:layout_constraintBottom_toBottomOf="@id/image_poster" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

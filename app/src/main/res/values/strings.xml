@@ -43,4 +43,38 @@
     <string name="review_date_picker_title">Quando você assistiu?</string>
     <string name="review_saved">Review salva com sucesso</string>
     <string name="conection_error">Falha de conexão com a API</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="text_enter_club">Entrar com código de convite</string>
+    <string name="edit_text_code_hint">EX.: ABX42K</string>
+    <string name="enter_club">Entrar</string>
+    <string name="club_members_qtd">%1$d membros</string>
+    <string name="text_next_session">Nenhuma sessão marcada</string>
+    <string name="my_clubs_empty">VOcê não participa de nenhum clube</string>
+    <string name="create_club_description">Criar clube</string>
+    <string name="tittle_my_clubs">Meus clubes</string>
+    <string name="club_cover_description">Capa do clube</string>
+    <string name="create_club_title">Novo clube</string>
+    <string name="back_description">Voltar</string>
+    <string name="club_name_label">Nome do clube</string>
+    <string name="club_name_hint">Ex.: Sexta de cinema</string>
+    <string name="create_club_confirm">Criar clube</string>
+    <string name="club_name_empty_error">Digite um nome para o clube</string>
+    <string name="invite_btn">Convidar</string>
+    <string name="next_session_label">PRÓXIMA SESSÃO</string>
+    <string name="reminder_active">Lembrete ativo</string>
+    <string name="vote_movie_btn">Votar no filme</string>
+    <string name="ranking_title">Ranking do clube</string>
+    <string name="ranking_subtitle">Média das notas da turma</string>
+    <string name="stars_number">%1$d</string>
+    <string name="session_voting_open">Votação aberta</string>
+    <string name="session_voting_closed">Votação encerrada</string>
+    <plurals name="session_suggestions_count">
+        <item quantity="one">%1$d sugestão</item>
+        <item quantity="other">%1$d sugestões</item>
+    </plurals>
+    <string name="session_voting_deadline">encerra %1$s</string>
+    <!-- %1$s é a data, %2$s é a hora -->
+    <string name="session_date_time">%1$s · %2$s</string>
+    <string name="tmdb_rating">TMDB 8,5</string>
 </resources>
