@@ -29,7 +29,7 @@ class ReviewFragment : Fragment(), View.OnClickListener {
     private var selectedDate: LocalDate = LocalDate.now()
 
     //Quando entrar as navegações mudar isso aqui para pegar da mainactivity
-    private val movieId: Int get() = arguments?.getInt("movieId") ?: 680
+    private val movieId: Long get() = arguments?.getLong("movieId") ?: 680L
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

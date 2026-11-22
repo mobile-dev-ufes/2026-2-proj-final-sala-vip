@@ -21,11 +21,11 @@ class ReviewVM(application: Application) : AndroidViewModel(application) {
 
     lateinit var review: LiveData<ReviewEntity?>
 
-    fun loadReview(movieId: Int) {
+    fun loadReview(movieId: Long) {
         review = diaryRepository.getReview(movieId)
     }
 
-    fun save(movieId: Int, rating: Float, comment: String?, watchedAt: LocalDate) {
+    fun save(movieId: Long, rating: Float, comment: String?, watchedAt: LocalDate) {
         if (rating < 0.5f) {
             _error.value = R.string.review_error_rating
             return

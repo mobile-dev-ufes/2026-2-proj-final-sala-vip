@@ -21,19 +21,19 @@ interface WatchListDao {
     fun delete(watchList: WatchListEntity)
 
     @Query("DELETE FROM watch_list WHERE movieId = :movieId")
-    fun deleteByMovieId(movieId: Int)
+    fun deleteByMovieId(movieId: Long)
 
     @Query("SELECT COUNT(*) FROM watch_list WHERE status = :status")
     fun countByStatus(status: WatchStatus): LiveData<Int>
 
     @Query("SELECT * FROM watch_list WHERE movieId = :movieId")
-    fun getEntryByMovieId(movieId: Int): LiveData<WatchListEntity?>
+    fun getEntryByMovieId(movieId: Long): LiveData<WatchListEntity?>
 
-//    @Query(
-//        "SELECT m.*, w.status FROM watch_list w " +
-//                "INNER JOIN movies m ON m.id = w.movieId " +
-//                "WHERE w.status = :status " +
-//                "ORDER BY w.addedAt DESC"
-//    )
-//    fun getWatchListByStatus(status: WatchStatus): LiveData<List<WatchListItem>>
+    @Query(
+        "SELECT m.*, w.status FROM watch_list w " +
+                "INNER JOIN movie m ON m.id = w.movieId " +
+                "WHERE w.status = :status " +
+                "ORDER BY w.addedAt DESC"
+    )
+    fun getWatchListByStatus(status: WatchStatus): LiveData<List<WatchListItem>>
 }

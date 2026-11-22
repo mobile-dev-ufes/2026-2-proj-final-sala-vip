@@ -20,7 +20,7 @@ interface ReviewDao {
     fun delete(review: ReviewEntity)
 
     @Query("SELECT * FROM review WHERE movieId = :movieId")
-    fun getReviewByMovieId(movieId: Int): LiveData<ReviewEntity?>
+    fun getReviewByMovieId(movieId: Long): LiveData<ReviewEntity?>
 
     @Query("SELECT COUNT(*) FROM review")
     fun countReviews(): LiveData<Int>
