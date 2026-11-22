@@ -14,9 +14,8 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="8dp"
         android:text="@string/stats_period"
-        android:textSize="13sp"
+        android:textSize="14sp"
         android:textColor="@color/text_secondary"
-        android:fontFamily="@font/space_grotesk_bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -85,7 +84,7 @@
         android:text="@string/stats_value_empty"
         android:textSize="24sp"
         android:textColor="@color/text_primary"
-        android:fontFamily="@font/space_grotesk_bold"
+        android:textStyle="bold"
         tools:text="24"
         app:layout_constraintTop_toTopOf="@id/view_card_watched"
         app:layout_constraintStart_toStartOf="@id/view_card_watched" />
@@ -98,7 +97,6 @@
         android:text="@string/stats_watched_label"
         android:textSize="12sp"
         android:textColor="@color/text_secondary"
-        android:fontFamily="@font/space_grotesk_bold"
         app:layout_constraintTop_toBottomOf="@id/text_stats_watched_value"
         app:layout_constraintStart_toStartOf="@id/text_stats_watched_value" />
 
@@ -111,7 +109,7 @@
         android:text="@string/stats_value_empty"
         android:textSize="24sp"
         android:textColor="@color/text_primary"
-        android:fontFamily="@font/space_grotesk_bold"
+        android:textStyle="bold"
         tools:text="3,9"
         app:layout_constraintTop_toTopOf="@id/view_card_average"
         app:layout_constraintStart_toStartOf="@id/view_card_average" />
@@ -124,7 +122,6 @@
         android:text="@string/stats_average_label"
         android:textSize="12sp"
         android:textColor="@color/text_secondary"
-        android:fontFamily="@font/space_grotesk_bold"
         app:layout_constraintTop_toBottomOf="@id/text_stats_average_value"
         app:layout_constraintStart_toStartOf="@id/text_stats_average_value" />
 
@@ -137,7 +134,7 @@
         android:text="@string/stats_value_empty"
         android:textSize="24sp"
         android:textColor="@color/text_primary"
-        android:fontFamily="@font/space_grotesk_bold"
+        android:textStyle="bold"
         tools:text="47h"
         app:layout_constraintTop_toTopOf="@id/view_card_hours"
         app:layout_constraintStart_toStartOf="@id/view_card_hours" />
@@ -150,7 +147,6 @@
         android:text="@string/stats_hours_label"
         android:textSize="12sp"
         android:textColor="@color/text_secondary"
-        android:fontFamily="@font/space_grotesk_bold"
         app:layout_constraintTop_toBottomOf="@id/text_stats_hours_value"
         app:layout_constraintStart_toStartOf="@id/text_stats_hours_value" />
 
@@ -163,7 +159,7 @@
         android:text="@string/stats_genres_title"
         android:textSize="16sp"
         android:textColor="@color/text_primary"
-        android:fontFamily="@font/space_grotesk_bold"
+        android:textStyle="bold"
         app:layout_constraintTop_toTopOf="@id/view_card_genres"
         app:layout_constraintStart_toStartOf="@id/view_card_genres" />
 
@@ -186,7 +182,7 @@
         android:text="@string/stats_ratings_title"
         android:textSize="16sp"
         android:textColor="@color/text_primary"
-        android:fontFamily="@font/space_grotesk_bold"
+        android:textStyle="bold"
         app:layout_constraintTop_toTopOf="@id/view_card_ratings"
         app:layout_constraintStart_toStartOf="@id/view_card_ratings" />
 
@@ -197,7 +193,6 @@
         android:layout_marginTop="4dp"
         android:textSize="12sp"
         android:textColor="@color/text_secondary"
-        android:fontFamily="@font/space_grotesk_bold"
         tools:text="Você dá 4 estrelas com mais frequência"
         app:layout_constraintTop_toBottomOf="@id/text_stats_ratings_title"
         app:layout_constraintStart_toStartOf="@id/text_stats_ratings_title" />
@@ -220,7 +215,6 @@
         android:gravity="center"
         android:text="@string/stats_empty"
         android:textColor="@color/text_secondary"
-        android:fontFamily="@font/space_grotesk_bold"
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"

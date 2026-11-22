@@ -18,7 +18,7 @@ import com.google.firebase.firestore.DocumentId
 data class Session(
     @DocumentId var id: String = "",
     val title: String = "",
-    val date: Timestamp,
+    val date: Timestamp = Timestamp.now(),
     val status: String = SessionStatus.OPEN,
     val createdBy: String = "",
     val winnerMovieId: Int? = null,

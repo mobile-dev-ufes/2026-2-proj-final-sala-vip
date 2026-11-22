@@ -44,4 +44,12 @@ class AuthRepository {
             }
 
     }
+    fun logout(){
+        auth.signOut()
+    }
+
+    fun isUserLoggedIn(): Boolean{
+        if(auth.currentUser!=null) return true
+        return false
+    }
 }
