@@ -42,4 +42,5 @@
     <string name="review_error_date_null">Escolha a data</string>
     <string name="review_date_picker_title">Quando você assistiu?</string>
     <string name="review_saved">Review salva com sucesso</string>
+    <string name="conection_error">Falha de conexão com a API</string>
 </resources>

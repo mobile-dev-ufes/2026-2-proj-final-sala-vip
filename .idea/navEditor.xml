@@ -68,20 +68,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="-914" />
-                            <option name="y" value="-1212" />
-                          </Point>
-                        </option>
-                      </LayoutPositions>
-                    </value>
-                  </entry>
-                  <entry key="placeholder">
-                    <value>
-                      <LayoutPositions>
-                        <option name="myPosition">
-                          <Point>
-                            <option name="x" value="-1249" />
-                            <option name="y" value="-876" />
+                            <option name="x" value="-1050" />
+                            <option name="y" value="-818" />
                           </Point>
                         </option>
                       </LayoutPositions>

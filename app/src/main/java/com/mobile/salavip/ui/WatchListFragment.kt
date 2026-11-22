@@ -38,6 +38,11 @@ class WatchListFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_watch_list, container, false)
     }
 
+    fun OnViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+    }
+
     companion object {
         /**
          * Use this factory method to create a new instance of

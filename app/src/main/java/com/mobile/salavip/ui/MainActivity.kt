@@ -28,13 +28,6 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_test_container, ReviewFragment().apply {
-                    arguments = bundleOf("movieId" to 123)
-                })
-                .commit()
-        }
     }
 
 }

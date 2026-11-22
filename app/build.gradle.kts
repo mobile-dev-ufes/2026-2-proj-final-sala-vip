@@ -27,7 +27,6 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "TMDB_KEY", "\"$apiKey\"")
         buildConfigField("String", "TMDB_READ_KEY", "\"$readAPIKey\"")
@@ -45,6 +44,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
+           buildConfig = true
            viewBinding = true
     }
 }
