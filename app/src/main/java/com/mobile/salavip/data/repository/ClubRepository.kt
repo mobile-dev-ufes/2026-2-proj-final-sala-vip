@@ -23,6 +23,7 @@ private const val MAX_ATTEMPTS = 5
  * (o uid do usuário logado vem de `auth.currentUser`)
  */
 class ClubRepository {
+
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 

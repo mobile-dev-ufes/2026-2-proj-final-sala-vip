@@ -37,4 +37,7 @@ class AuthVM(application: Application) : AndroidViewModel(application) {
             _msg.value = result
         }
     }
+    fun isUserLoggedIn(): Boolean{
+        return authRepository.isUserLoggedIn()
+    }
 }

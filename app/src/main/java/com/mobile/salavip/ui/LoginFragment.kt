@@ -1,5 +1,6 @@
 package com.mobile.salavip.ui
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -14,7 +15,7 @@ import com.mobile.salavip.databinding.FragmentLoginBinding
 import com.mobile.salavip.viewModels.AuthVM
 
 class LoginFragment : Fragment(){
-    private val auth = FirebaseAuth.getInstance()
+
 
     private  var binding: FragmentLoginBinding? = null;
 
@@ -33,9 +34,12 @@ class LoginFragment : Fragment(){
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         observeViewModel()
-        if(auth.currentUser != null){
-            auth.signOut()
-            Toast.makeText(requireContext(), "Já tem user", Toast.LENGTH_SHORT).show()
+
+        if(viewModel.isUserLoggedIn()){
+            Toast.makeText(requireContext(), "Login realizado com sucesso", Toast.LENGTH_SHORT).show()
+            val intent = Intent(requireContext(), MainActivity::class.java)
+            startActivity(intent)
+            true
         }
         binding!!.loginButton.setOnClickListener {
             viewModel.loginUser(binding!!.emailBox.text.toString(), binding!!.passwordBox.text.toString())
@@ -50,6 +54,9 @@ class LoginFragment : Fragment(){
         viewModel.msg.observe(this) { resultado ->
             resultado.onSuccess {
                 Toast.makeText(requireContext(), "Login realizado com sucesso", Toast.LENGTH_SHORT).show()
+                val intent = Intent(requireContext(), MainActivity::class.java)
+                startActivity(intent)
+                true
 
             }.onFailure { erro ->
                 Toast.makeText(requireContext(), erro.message, Toast.LENGTH_SHORT).show()
