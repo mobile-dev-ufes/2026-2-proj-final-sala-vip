@@ -42,6 +42,7 @@
     <string name="review_error_date_null">Escolha a data</string>
     <string name="review_date_picker_title">Quando você assistiu?</string>
     <string name="review_saved">Review salva com sucesso</string>
+    <string name="conection_error">Falha de conexão com a API</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="text_enter_club">Entrar com código de convite</string>

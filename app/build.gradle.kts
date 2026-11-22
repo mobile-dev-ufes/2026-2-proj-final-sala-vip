@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp") version "2.3.13"
@@ -9,6 +11,15 @@ android {
     compileSdk {
         version = release(37)
     }
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) {
+            file.inputStream().use { load(it) }
+        }
+    }
+
+    val apiKey = localProperties.getProperty("TMDB_KEY") ?: ""
+    val readAPIKey = localProperties.getProperty("TMDB_READ_KEY") ?: ""
 
     defaultConfig {
         applicationId = "com.mobile.salavip"
@@ -16,8 +27,9 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "TMDB_KEY", "\"$apiKey\"")
+        buildConfigField("String", "TMDB_READ_KEY", "\"$readAPIKey\"")
     }
 
     buildTypes {
@@ -32,6 +44,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
+           buildConfig = true
            viewBinding = true
     }
 }
@@ -59,5 +72,8 @@ dependencies {
     implementation ("com.google.firebase:firebase-auth-ktx")
     implementation("androidx.fragment:fragment-ktx:1.8.5")
     implementation("com.google.firebase:firebase-firestore")
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+    implementation("com.google.code.gson:gson:2.14.0")
 
 }

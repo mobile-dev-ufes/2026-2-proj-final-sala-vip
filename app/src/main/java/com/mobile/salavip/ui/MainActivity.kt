@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.fragment.app.Fragment
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.ActivityMainBinding
 
@@ -29,13 +28,6 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_test_container, ReviewFragment().apply {
-                    arguments = bundleOf("movieId" to 123)
-                })
-                .commit()
-        }
     }
 
 }
