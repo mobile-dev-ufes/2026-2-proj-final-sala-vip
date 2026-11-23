@@ -24,7 +24,7 @@ data class Rating(
     @DocumentId var id: String = "",
     val uid: String = "",
     val sessionId: String = "",
-    val movieId: Int = 0,
+    val movieId: Long = 0,
     val title: String = "",
     val posterPath: String? = null,
     val rating: Float = 0f,

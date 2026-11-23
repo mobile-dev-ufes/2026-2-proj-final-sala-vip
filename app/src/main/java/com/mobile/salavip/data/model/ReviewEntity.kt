@@ -7,7 +7,7 @@ import java.time.LocalDate
 @Entity(tableName = "review")
 data class ReviewEntity(
     @PrimaryKey
-    val movieId: Int,
+    val movieId: Long,
     val rating: Float,
     val comment: String?,
     val watchedAt: LocalDate

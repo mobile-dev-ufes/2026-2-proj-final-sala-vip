@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "watch_list")
 data class WatchListEntity (
     @PrimaryKey
-    val movieId:Int,
+    val movieId: Long,
     val status: WatchStatus,
     val addedAt: Long
 )
