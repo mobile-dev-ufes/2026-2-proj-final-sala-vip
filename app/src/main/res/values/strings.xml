@@ -78,4 +78,8 @@
     <string name="session_voting_deadline">encerra %1$s</string>
     <string name="session_date_time">%1$s · %2$s</string>
     <string name="tmdb_rating">TMDB 8,5</string>
+    <string name="watchlist_status_want_to_watch">Quero ver</string>
+    <string name="watchlist_status_watching">Vendo</string>
+    <string name="watchlist_status_watched">Visto</string>
+    <string name="watchlist_empty">Nenhum filme aqui ainda</string>
 </resources>

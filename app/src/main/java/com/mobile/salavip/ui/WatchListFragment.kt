@@ -9,15 +9,21 @@ import android.widget.Button
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.databinding.FragmentWatchListBinding
+import com.mobile.salavip.ui.adapter.WatchListAdapter
 import com.mobile.salavip.viewModels.WatchListVM
 
 class WatchListFragment : Fragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentWatchListBinding
     private lateinit var watchListVM: WatchListVM
+
+    private val adapter = WatchListAdapter { item ->
+        //Quando o grafo de navegaçãp tiver pronto, é só chamar a pagina do filme aqui
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -34,6 +40,9 @@ class WatchListFragment : Fragment(), View.OnClickListener {
         binding.buttonWantWatch.setOnClickListener(this)
         binding.buttonWatching.setOnClickListener(this)
         binding.buttonWatched.setOnClickListener(this)
+
+        binding.recyclerWatchlist.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerWatchlist.adapter = adapter
 
         setObservers()
     }
@@ -63,11 +72,10 @@ class WatchListFragment : Fragment(), View.OnClickListener {
             binding.buttonWatched.text = getString(R.string.watchlist_tab_watched, count)
         }
 
-        // Descomentar quando o MovieEntity da A estiver na main
-        // watchListVM.items.observe(viewLifecycleOwner) { items ->
-        //     adapter.submitList(items)
-        //     binding.textWatchlistEmpty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
-        // }
+        watchListVM.items.observe(viewLifecycleOwner) { items ->
+            adapter.updateList(items)
+            binding.textWatchlistEmpty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
+        }
     }
 
     private fun updateTabs(selected: WatchStatus) {

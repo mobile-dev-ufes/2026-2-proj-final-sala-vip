@@ -18,8 +18,11 @@ class DiaryRepository(context: Context) {
 
     private val watchListDao = database.watchListDAO()
 
-    fun addToWatchList(movie: MovieEntity, status: WatchStatus){
-        val watchList = WatchListEntity(movie.id, status,addedAt = System.currentTimeMillis())
+    private val movieDao = database.movieDAO()
+
+    fun addToWatchList(movie: MovieEntity, status: WatchStatus) {
+        movieDao.insert(movie)
+        val watchList = WatchListEntity(movie.id, status, addedAt = System.currentTimeMillis())
         watchListDao.insert(watchList)
     }
 
@@ -57,6 +60,10 @@ class DiaryRepository(context: Context) {
 
     fun countByStatus(status: WatchStatus): LiveData<Int>{
         return watchListDao.countByStatus(status)
+    }
+
+    fun getMovie(movieId: Long): LiveData<MovieEntity?> {
+        return movieDao.getMovieById(movieId)
     }
 
 }

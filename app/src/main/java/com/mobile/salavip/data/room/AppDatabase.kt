@@ -5,6 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import com.mobile.salavip.data.dao.MovieDao
 import com.mobile.salavip.data.dao.ReviewDao
 import com.mobile.salavip.data.dao.WatchListDao
 import com.mobile.salavip.data.model.MovieEntity
@@ -20,6 +21,7 @@ abstract class AppDatabase(): RoomDatabase() {
 
     abstract fun watchListDAO(): WatchListDao
 
+    abstract fun movieDAO(): MovieDao
     companion object {
         private lateinit var INSTANCE: AppDatabase
         fun getDatabase(context: Context): AppDatabase {

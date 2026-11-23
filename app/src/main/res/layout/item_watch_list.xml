@@ -14,6 +14,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginStart="20dp"
         android:background="@color/surface_variant"
+        android:scaleType="centerCrop"
         android:contentDescription="@string/review_poster_description"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
