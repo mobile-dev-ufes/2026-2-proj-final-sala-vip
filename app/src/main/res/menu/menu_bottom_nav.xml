@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/watchListFragment3"
+        android:icon="@drawable/ic_nav_list"
+        android:title="@string/nav_list" />
+    <item
+        android:id="@+id/searchFragment"
+        android:icon="@drawable/ic_nav_search"
+        android:title="@string/nav_search" />
+    <item
+        android:id="@+id/myClubsFragment"
+        android:icon="@drawable/ic_nav_clubs"
+        android:title="@string/nav_clubs" />
+    <item
+        android:id="@+id/statsFragment"
+        android:icon="@drawable/ic_nav_stats"
+        android:title="@string/nav_stats" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_nav_profile"
+        android:title="@string/nav_profile" />
+</menu>
