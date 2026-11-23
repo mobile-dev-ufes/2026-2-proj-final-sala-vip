@@ -82,4 +82,9 @@
     <string name="watchlist_status_watching">Vendo</string>
     <string name="watchlist_status_watched">Visto</string>
     <string name="watchlist_empty">Nenhum filme aqui ainda</string>
+    <string name="nav_list">Lista</string>
+    <string name="nav_search">Buscar</string>
+    <string name="nav_clubs">Clubes</string>
+    <string name="nav_stats">Estatísticas</string>
+    <string name="nav_profile">Perfil</string>
 </resources>
