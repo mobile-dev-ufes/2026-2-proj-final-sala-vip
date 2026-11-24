@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_navigation"
-    app:startDestination="@id/watchListFragment3">
+    app:startDestination="@id/searchFragment">
 
     <activity
         android:id="@+id/mainActivity"
@@ -32,6 +32,9 @@
         <action
             android:id="@+id/action_watchListFragment3_to_reviewFragment"
             app:destination="@id/reviewFragment" />
+        <action
+            android:id="@+id/action_watchListFragment3_to_searchFragment"
+            app:destination="@id/searchFragment" />
     </fragment>
     <fragment
         android:id="@+id/clubFragment"
@@ -62,6 +65,21 @@
         <action
             android:id="@+id/action_myClubsFragment_to_createClubFragment"
             app:destination="@id/createClubFragment" />
+        <action
+            android:id="@+id/action_myClubsFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.mobile.salavip.ui.SearchFragment"
+        android:label="fragment_search"
+        tools:layout="@layout/fragment_search" >
+        <action
+            android:id="@+id/action_searchFragment_to_watchListFragment3"
+            app:destination="@id/watchListFragment3" />
+        <action
+            android:id="@+id/action_searchFragment_to_myClubsFragment"
+            app:destination="@id/myClubsFragment" />
     </fragment>
 
 </navigation>
