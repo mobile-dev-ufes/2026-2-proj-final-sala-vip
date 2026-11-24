@@ -6,13 +6,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.os.bundleOf
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.Club
 import com.mobile.salavip.databinding.FragmentMyClubsBinding
+import com.mobile.salavip.ui.adapter.ClubAdapter
 import com.mobile.salavip.viewModels.ClubVM
 
 class MyClubsFragment : Fragment() {
@@ -83,6 +83,6 @@ class MyClubsFragment : Fragment() {
     }
 
     private fun openClub(club: Club) {
-        findNavController().navigate(R.id.clubFragment, Bundle().apply{"clubId" to club.id})
+        findNavController().navigate(R.id.clubFragment, Bundle().apply{putString("clubId", club.id)})
     }
 }

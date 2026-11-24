@@ -2,6 +2,7 @@ package com.mobile.salavip.data.repository
 
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
@@ -12,6 +13,7 @@ import com.mobile.salavip.data.model.DataException
 import com.mobile.salavip.data.model.Rating
 import com.mobile.salavip.data.model.Session
 import com.mobile.salavip.data.model.Suggestion
+import com.mobile.salavip.data.model.UserProfile
 import com.mobile.salavip.data.model.Vote
 import java.security.SecureRandom
 
@@ -46,12 +48,7 @@ class ClubRepository {
         tryCreateClub(name, uid, MAX_ATTEMPTS, result)
     }
 
-    private fun tryCreateClub(
-        name: String,
-        uid: String,
-        attemptsLeft: Int,
-        result: (Result<Club>) -> Unit
-    ) {
+    private fun tryCreateClub(name: String, uid: String, attemptsLeft: Int, result: (Result<Club>) -> Unit) {
         if (attemptsLeft == 0) {
             result(Result.failure(DataException(DataError.UNKNOWN)))
             return
@@ -165,7 +162,35 @@ class ClubRepository {
     }
 
     fun observeClub(clubId: String, result: (Result<Club>) -> Unit): ListenerRegistration {
-        TODO("")
+        return db.collection("clubs").document(clubId)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    result(Result.failure(DataException(error.toDataError())))
+                    return@addSnapshotListener
+                }
+                val club = snapshot?.toObject(Club::class.java)
+                if (club == null) {
+                    result(Result.failure(DataException(DataError.NOT_FOUND)))
+                } else {
+                    result(Result.success(club))
+                }
+            }
+    }
+
+    fun getProfiles(uids: List<String>, result: (Result<List<UserProfile>>) -> Unit) {
+        if (uids.isEmpty()) {
+            result(Result.success(emptyList()))
+            return
+        }
+        db.collection("users")
+            .whereIn(FieldPath.documentId(), uids)
+            .get()
+            .addOnSuccessListener { snapshot ->
+                // busca os perfis dos uids, na mesma ordem. Quem não tem perfil vira um perfil sem nome
+                val byUid = snapshot.toObjects(UserProfile::class.java).associateBy { it.uid }
+                result(Result.success(uids.map { byUid[it] ?: UserProfile(uid = it) }))
+            }
+            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
     fun leaveClub(clubId: String, result: (Result<Unit>) -> Unit) {

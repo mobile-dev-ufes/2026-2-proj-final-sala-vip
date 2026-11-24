@@ -1,4 +1,4 @@
-package com.mobile.salavip.ui
+package com.mobile.salavip.ui.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -7,9 +7,7 @@ import com.mobile.salavip.R
 import com.mobile.salavip.data.model.Club
 import com.mobile.salavip.databinding.ItemMyClubsBinding
 
-class ClubAdapter(
-    private val onClubClick: (Club) -> Unit   // quem usa o adapter decide o que fazer no clique
-) : RecyclerView.Adapter<ClubAdapter.ClubViewHolder>() {
+class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapter<ClubAdapter.ClubViewHolder>() {
 
     private var clubs: List<Club> = emptyList()
 
