@@ -50,13 +50,13 @@ class CreateClubFragment : Fragment(), View.OnClickListener {
         clubVM.createdClub.observe(viewLifecycleOwner) { club ->
             if (club != null) {
                 clubVM.clubCreatedHandled()
-//                findNavController().navigate(
-//                    R.id.clubFragment,
-//                    bundle("clubId" to club.id),
-//                    NavOptions.Builder()
-//                        .setPopUpTo(R.id.createClubFragment, true)
-//                        .build()
-//                )
+                findNavController().navigate(
+                    R.id.clubFragment,
+                    Bundle().apply{"clubId" to club.id},
+                    NavOptions.Builder()
+                        .setPopUpTo(R.id.createClubFragment, true)
+                        .build()
+                )
             }
         }
         clubVM.loading.observe(viewLifecycleOwner) {

@@ -28,6 +28,16 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
     private val _listError = MutableLiveData<Int?>()
     val listError: LiveData<Int?> = _listError
 
+    private val _joining = MutableLiveData(false)
+    val joining: LiveData<Boolean> = _joining
+
+    private val _joinError = MutableLiveData<Int?>()
+    val joinError: LiveData<Int?> = _joinError
+
+    private val _joinedClub = MutableLiveData<Club?>()
+    val joinedClub: LiveData<Club?> = _joinedClub
+
+
     fun createClub(name: String) {
         if (_loading.value == true) return   // já está gravando: ignora o segundo clique
 
@@ -60,6 +70,34 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
                 .onSuccess { _clubs.value = it }
                 .onFailure { _listError.value = (it as? DataException)?.error.toMessageRes() }
         }
+    }
+
+    fun joinClub(code: String) {
+        if (_joining.value == true) return
+
+        val cleanCode = code.trim().uppercase()
+        if (!cleanCode.matches(Regex("[A-Z0-9]{6}"))) {
+            _joinError.value = R.string.error_invalid_code
+            return
+        }
+
+        _joinError.value = null
+        _joining.value = true
+        clubRepository.joinClubByCode(cleanCode) { result ->
+            _joining.value = false
+            result
+                .onSuccess { _joinedClub.value = it }
+                .onFailure { exception ->
+                    val dataError = (exception as? DataException)?.error
+                    _joinError.value =
+                        if (dataError == DataError.NOT_FOUND) R.string.error_invalid_code
+                        else dataError.toMessageRes()
+                }
+        }
+    }
+
+    fun joinedClubHandled() {
+        _joinedClub.value = null
     }
 
 }
