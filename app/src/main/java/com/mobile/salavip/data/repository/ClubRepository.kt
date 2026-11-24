@@ -1,5 +1,6 @@
 package com.mobile.salavip.data.repository
 
+import android.util.Log
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldPath
@@ -186,11 +187,12 @@ class ClubRepository {
             .whereIn(FieldPath.documentId(), uids)
             .get()
             .addOnSuccessListener { snapshot ->
-                // busca os perfis dos uids, na mesma ordem. Quem não tem perfil vira um perfil sem nome
                 val byUid = snapshot.toObjects(UserProfile::class.java).associateBy { it.uid }
                 result(Result.success(uids.map { byUid[it] ?: UserProfile(uid = it) }))
             }
-            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
+            .addOnFailureListener {
+                result(Result.failure(DataException(it.toDataError())))
+            }
     }
 
     fun leaveClub(clubId: String, result: (Result<Unit>) -> Unit) {

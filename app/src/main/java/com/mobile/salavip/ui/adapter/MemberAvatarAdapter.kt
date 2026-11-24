@@ -39,11 +39,13 @@ class MemberAvatarAdapter : RecyclerView.Adapter<MemberAvatarAdapter.AvatarViewH
 
     override fun onBindViewHolder(holder: AvatarViewHolder, position: Int) {
         val item = items[position]
-        val color = if (item.isOverflow) {
-            ContextCompat.getColor(holder.itemView.context, R.color.surface_variant)
+        val colorRes = if (item.isOverflow) {
+            R.color.surface_variant
         } else {
             palette[position % palette.size]
         }
+        val color = ContextCompat.getColor(holder.itemView.context, colorRes)
+
         holder.binding.textInitials.text = item.text
         holder.binding.textInitials.background.mutate().setTint(color)
     }
