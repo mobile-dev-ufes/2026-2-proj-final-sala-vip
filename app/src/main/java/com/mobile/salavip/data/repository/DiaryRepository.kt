@@ -2,6 +2,7 @@ package com.mobile.salavip.data.repository
 
 import android.content.Context
 import androidx.lifecycle.LiveData
+import com.mobile.salavip.data.model.MovieEntity
 import com.mobile.salavip.data.model.ReviewEntity
 import com.mobile.salavip.data.model.WatchListEntity
 import com.mobile.salavip.data.model.WatchListItem
@@ -17,25 +18,27 @@ class DiaryRepository(context: Context) {
 
     private val watchListDao = database.watchListDAO()
 
-    fun addToWatchList(movieId: Int,status: WatchStatus){
-        val watchList = WatchListEntity(movieId, status,addedAt = System.currentTimeMillis())
+    private val movieDao = database.movieDAO()
+
+    fun addToWatchList(movie: MovieEntity, status: WatchStatus) {
+        movieDao.insert(movie)
+        val watchList = WatchListEntity(movie.id, status, addedAt = System.currentTimeMillis())
         watchListDao.insert(watchList)
     }
 
-    fun removeFromWatchList(movieId: Int) {
+    fun removeFromWatchList(movieId: Long) {
         watchListDao.deleteByMovieId(movieId)
     }
 
-    fun getWatchListEntry(movieId: Int): LiveData<WatchListEntity?> {
+    fun getWatchListEntry(movieId: Long): LiveData<WatchListEntity?> {
         return watchListDao.getEntryByMovieId(movieId)
     }
 
-    //Quando movie tiver pronto é só descomentar isso aqui
-//    fun getWatchListByStatus(status: WatchStatus): LiveData<List<WatchListItem>>{
-//       return watchListDao.getWatchListByStatus(status)
-//    }
+    fun getWatchListByStatus(status: WatchStatus): LiveData<List<WatchListItem>>{
+       return watchListDao.getWatchListByStatus(status)
+    }
 
-    fun saveReview(movieId:Int,rating: Float,comment: String?,watchedAt: LocalDate = LocalDate.now()){
+    fun saveReview(movieId: Long,rating: Float,comment: String?,watchedAt: LocalDate = LocalDate.now()){
         val review = ReviewEntity(movieId,rating,comment,watchedAt)
         val watchList = WatchListEntity(movieId, WatchStatus.WATCHED,addedAt = System.currentTimeMillis())
 
@@ -43,7 +46,7 @@ class DiaryRepository(context: Context) {
         watchListDao.insert(watchList)
     }
 
-    fun getReview(movieId: Int): LiveData<ReviewEntity?>{
+    fun getReview(movieId: Long): LiveData<ReviewEntity?>{
         return reviewDao.getReviewByMovieId(movieId)
     }
 
@@ -54,4 +57,13 @@ class DiaryRepository(context: Context) {
     fun getAverageRating(): LiveData<Double?>{
         return reviewDao.averageRating()
     }
+
+    fun countByStatus(status: WatchStatus): LiveData<Int>{
+        return watchListDao.countByStatus(status)
+    }
+
+    fun getMovie(movieId: Long): LiveData<MovieEntity?> {
+        return movieDao.getMovieById(movieId)
+    }
+
 }

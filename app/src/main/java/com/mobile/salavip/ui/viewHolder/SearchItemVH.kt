@@ -11,9 +11,11 @@ class SearchItemVH(private val binding: ItemResultSearchBinding, private val lis
 
     fun bindVH(searchMovie: MovieDto){
         binding.textMovieName.text = searchMovie.title
-        binding.textMovieYear.text = searchMovie.releaseDate
+        binding.textMovieYear.text = searchMovie.releaseDate!!.split("-")[0]?: ""
+        binding.textRating.text = searchMovie.voting.toString().take(4)
+        binding.textMovieGenres.text = searchMovie.genreNames
         Glide.with(itemView.context)
-            .load(searchMovie.posterPath)
+            .load(searchMovie.posterPath?.let { TMDB_IMAGE_URL + it })
             .placeholder(R.drawable.star_svg)
             .error(R.drawable.ic_launcher_background)
             .into(binding.imageMoviePoster)
@@ -21,5 +23,8 @@ class SearchItemVH(private val binding: ItemResultSearchBinding, private val lis
             listener.onClick(searchMovie)
         }
 
+    }
+    companion object {
+        const val TMDB_IMAGE_URL = "https://image.tmdb.org/t/p/w185"
     }
 }
