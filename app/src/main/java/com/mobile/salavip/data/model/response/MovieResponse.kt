@@ -6,7 +6,7 @@ data class MovieDto(
     @SerializedName("id")
     var id: Long,
 
-    @SerializedName("original_title")
+    @SerializedName("title")
     var title: String,
 
     @SerializedName("vote_average")
@@ -22,7 +22,10 @@ data class MovieDto(
     var genres: List<Int>,
 
     @SerializedName("poster_path")
-    var posterPath: String?
+    var posterPath: String?,
+
+    @Transient
+    val genreNames: String? = null
 
 )
 
