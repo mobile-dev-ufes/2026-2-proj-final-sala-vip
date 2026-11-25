@@ -3,6 +3,7 @@ package com.mobile.salavip.data.repository
 import android.content.Context
 import androidx.lifecycle.LiveData
 import com.mobile.salavip.data.model.MovieEntity
+import com.mobile.salavip.data.model.RatingCount
 import com.mobile.salavip.data.model.ReviewEntity
 import com.mobile.salavip.data.model.WatchListEntity
 import com.mobile.salavip.data.model.WatchListItem
@@ -64,6 +65,14 @@ class DiaryRepository(context: Context) {
 
     fun getMovie(movieId: Long): LiveData<MovieEntity?> {
         return movieDao.getMovieById(movieId)
+    }
+
+    fun getRatingDistribution(): LiveData<List<RatingCount>>{
+        return reviewDao.ratingDistribution()
+    }
+
+    fun getReviewedMovies():LiveData<List<MovieEntity>>{
+        return reviewDao.getReviewedMovies()
     }
 
 }

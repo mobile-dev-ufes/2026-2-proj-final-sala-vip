@@ -6,6 +6,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import com.mobile.salavip.data.model.MovieEntity
 import com.mobile.salavip.data.model.RatingCount
 import com.mobile.salavip.data.model.ReviewEntity
 
@@ -30,4 +31,7 @@ interface ReviewDao {
 
     @Query("SELECT rating,COUNT(movieId) AS total FROM review GROUP BY rating ORDER BY rating ASC")
     fun ratingDistribution(): LiveData<List<RatingCount>>
+
+    @Query("SELECT m.* FROM review r INNER JOIN movie m ON m.id = r.movieId")
+    fun getReviewedMovies(): LiveData<List<MovieEntity>>
 }
