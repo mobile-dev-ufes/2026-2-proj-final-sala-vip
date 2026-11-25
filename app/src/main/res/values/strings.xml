@@ -94,10 +94,4 @@
     <string name="nav_profile">Perfil</string>
     <string name="not_found_msg">Nenhum filme encontrado. Tente buscar outro título.</string>
     <string name="search_more_button">Carregar Mais Filmes</string>
-    <string name="tmdb_rating_ms">Nota TMDB</string>
-    <string name="user_rating">Sua nota</string>
-    <string name="unrated_comment">Ainda não avaliou</string>
-    <string name="sinopsis">Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse.
-    Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse.Essa é uma sinopse. Essa é uma sinopse.</string>
-    <string name="list_status_header">Status na sua lista</string>
 </resources>
