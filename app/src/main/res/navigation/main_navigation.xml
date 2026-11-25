@@ -18,6 +18,9 @@
         <action
             android:id="@+id/action_reviewFragment_to_watchListFragment3"
             app:destination="@id/watchListFragment3" />
+        <action
+            android:id="@+id/action_reviewFragment_to_movieScreenFragment"
+            app:destination="@id/movieScreenFragment" />
     </fragment>
     <fragment
         android:id="@+id/statsFragment"
@@ -35,6 +38,9 @@
         <action
             android:id="@+id/action_watchListFragment3_to_searchFragment"
             app:destination="@id/searchFragment" />
+        <action
+            android:id="@+id/action_watchListFragment3_to_movieScreenFragment"
+            app:destination="@id/movieScreenFragment" />
     </fragment>
     <fragment
         android:id="@+id/clubFragment"
@@ -80,6 +86,24 @@
         <action
             android:id="@+id/action_searchFragment_to_myClubsFragment"
             app:destination="@id/myClubsFragment" />
+        <action
+            android:id="@+id/action_searchFragment_to_movieScreenFragment"
+            app:destination="@id/movieScreenFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/movieScreenFragment"
+        android:name="com.mobile.salavip.ui.MovieScreenFragment"
+        android:label="fragment_movie_screen"
+        tools:layout="@layout/fragment_movie_screen" >
+        <action
+            android:id="@+id/action_movieScreenFragment_to_watchListFragment3"
+            app:destination="@id/watchListFragment3" />
+        <action
+            android:id="@+id/action_movieScreenFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+        <action
+            android:id="@+id/action_movieScreenFragment_to_reviewFragment"
+            app:destination="@id/reviewFragment" />
     </fragment>
 
 </navigation>
