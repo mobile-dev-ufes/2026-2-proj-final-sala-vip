@@ -10,7 +10,7 @@
     <ImageView
         android:id="@+id/arrow_back"
         android:src="@drawable/outline_arrow_back_ios_new_24"
-        android:tint="@color/white"
+        app:tint="@color/white"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
@@ -73,7 +73,7 @@
         android:background="@drawable/bg_card"
         app:layout_constraintTop_toBottomOf="@id/text_movie_year"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/view_card_average" />
+        app:layout_constraintEnd_toStartOf="@+id/view_your_rating" />
     <View
         android:id="@+id/view_your_rating"
         android:layout_width="0dp"
@@ -155,7 +155,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:src="@drawable/star_svg"
-    android:tint="@color/yellow"
+    app:tint="@color/yellow"
     app:layout_constraintTop_toBottomOf="@id/text_personal_rating_title"
     app:layout_constraintLeft_toRightOf="@id/text_personal_rating"
     app:layout_constraintStart_toEndOf=""
@@ -203,6 +203,47 @@
         app:layout_constraintLeft_toLeftOf="parent"
 
         />
-
+    <Spinner
+        android:id="@+id/watch_status"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:entries="@array/watch_status"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_status_header"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_card"
+        android:theme="@style/MovieScreenSpinner"
+        />
+<Button
+    android:id="@+id/add_to_list_button"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:layout_constraintHeight_percent="0.10"
+    app:layout_constraintWidth_percent="0.25"
+    android:backgroundTint="@color/red"
+    app:layout_constraintTop_toBottomOf="@id/watch_status"
+    android:layout_marginTop="30dp"
+    android:layout_marginLeft="20dp"
+    app:layout_constraintStart_toStartOf="parent"
+    app:icon="@drawable/outline_add_24"
+    android:text="@string/add_to_list"
+    />
+    <Button
+        android:id="@+id/avaliate_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintHeight_percent="0.10"
+        app:layout_constraintWidth_percent="0.40"
+        android:backgroundTint="@color/red"
+        app:layout_constraintTop_toBottomOf="@id/watch_status"
+        android:layout_marginTop="30dp"
+        android:layout_marginLeft="20dp"
+        app:layout_constraintStart_toEndOf="@id/add_to_list_button"
+        app:icon="@drawable/star_svg"
+        android:text="@string/avaliate_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

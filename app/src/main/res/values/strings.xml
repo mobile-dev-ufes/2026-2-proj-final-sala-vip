@@ -100,4 +100,12 @@
     <string name="sinopsis">Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse.
     Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse.Essa é uma sinopse. Essa é uma sinopse.</string>
     <string name="list_status_header">Status na sua lista</string>
+    <string-array name="watch_status">
+        <item>Quero ver</item>
+        <item>Vendo</item>
+        <item>Visto</item>
+    </string-array>
+    <string name="add_to_list">Adicionar à lista</string>
+    <string name="avaliate_button">Avaliar</string>
+
 </resources>
