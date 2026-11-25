@@ -78,6 +78,11 @@
     <string name="session_voting_deadline">encerra %1$s</string>
     <string name="session_date_time">%1$s · %2$s</string>
     <string name="tmdb_rating">TMDB 8,5</string>
+    <string name="rating">5</string>
+    <string name="movie_year">2002</string>
+    <string name="movie_genres">drama, action</string>
+    <string name="search_title">Buscar Filmes</string>
+    <string name="search_command">busque por um filme</string>
     <string name="watchlist_status_want_to_watch">Quero ver</string>
     <string name="watchlist_status_watching">Vendo</string>
     <string name="watchlist_status_watched">Visto</string>
@@ -87,6 +92,8 @@
     <string name="nav_clubs">Clubes</string>
     <string name="nav_stats">Estatísticas</string>
     <string name="nav_profile">Perfil</string>
+    <string name="not_found_msg">Nenhum filme encontrado. Tente buscar outro título.</string>
+    <string name="search_more_button">Carregar Mais Filmes</string>
     <string name="notification_name">Notificação Sala Vip</string>
     <string name="notification_description">Lembretes de sessões de cinema do clube</string>
     <string name="notification_title">Lembrete de sessão do clube</string>
