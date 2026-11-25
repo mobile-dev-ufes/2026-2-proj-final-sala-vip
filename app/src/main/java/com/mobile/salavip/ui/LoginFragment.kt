@@ -17,7 +17,7 @@ import com.mobile.salavip.viewModels.AuthVM
 class LoginFragment : Fragment(){
 
 
-    private lateinit var binding: FragmentLoginBinding
+    private  var binding: FragmentLoginBinding? = null;
 
     private val viewModel: AuthVM by viewModels()
 
@@ -28,7 +28,7 @@ class LoginFragment : Fragment(){
     ): View {
         binding =
             FragmentLoginBinding.inflate(inflater, container, false)
-        return binding.root
+        return binding!!.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -42,7 +42,7 @@ class LoginFragment : Fragment(){
             true
         }
         binding!!.loginButton.setOnClickListener {
-            viewModel.loginUser(binding.emailBox.text.toString(), binding.passwordBox.text.toString())
+            viewModel.loginUser(binding!!.emailBox.text.toString(), binding!!.passwordBox.text.toString())
         }
         binding!!.subscribeHint.setOnClickListener({
             findNavController().navigate(R.id.action_loginFragment_to_subscribeFragment)
@@ -65,5 +65,6 @@ class LoginFragment : Fragment(){
     }
     override fun onDestroyView() {
         super.onDestroyView()
+        binding = null
     }
 }

@@ -94,4 +94,8 @@
     <string name="nav_profile">Perfil</string>
     <string name="not_found_msg">Nenhum filme encontrado. Tente buscar outro título.</string>
     <string name="search_more_button">Carregar Mais Filmes</string>
+    <string name="notification_name">Notificação Sala Vip</string>
+    <string name="notification_description">Lembretes de sessões de cinema do clube</string>
+    <string name="notification_title">Lembrete de sessão do clube</string>
+    <string name="notification_text">A sessão \"%1$s\" começa em 2 horas</string>
 </resources>

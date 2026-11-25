@@ -16,7 +16,7 @@ class WatchListViewHolder(
         val context = binding.root.context
 
         binding.textMovieName.text = item.movie.title
-        binding.textMovieYear.text = item.movie.releaseDate?.take(4) ?: ""
+        binding.textMovieInfo.text = item.movie.releaseDate?.take(4) ?: ""
         binding.imageMoviePoster.load(item.movie.posterPath?.let { TMDB_IMAGE_URL + it })
 
         val statusText = when (item.status) {
