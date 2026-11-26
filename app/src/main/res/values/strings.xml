@@ -150,5 +150,8 @@
     <string name="notications_on">Lembretes da sessão</string>
     <string name="language_value">Idioma</string>
     <string name="initials">ML</string>
-
+    <string-array name="languages">
+        <item>Português</item>
+        <item>Inglês</item>
+    </string-array>
 </resources>
