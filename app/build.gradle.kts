@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp") version "2.3.13"
     id("com.google.gms.google-services")
+    id("androidx.navigation.safeargs.kotlin")
 }
 
 android {
@@ -77,6 +78,7 @@ dependencies {
     implementation("com.google.code.gson:gson:2.14.0")
     implementation("com.github.bumptech.glide:glide:5.0.9")
     implementation("io.coil-kt.coil3:coil:3.2.0")
+
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.2.0")
 
 }
