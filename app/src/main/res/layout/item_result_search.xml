@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/background"
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:id="@+id/image_movie_poster"
+        android:layout_width="60dp"
+        android:layout_height="84dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="20dp"
+        android:background="@color/surface_variant"
+        android:contentDescription="@string/review_poster_description"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        >
+    </ImageView>
+
+    <TextView
+        android:id="@+id/text_movie_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        tools:text="Titulo"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="12dp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintTop_toTopOf="@id/image_movie_poster"
+        app:layout_constraintStart_toEndOf="@id/image_movie_poster"
+        app:layout_constraintEnd_toStartOf="@+id/text_rating"
+        >
+    </TextView>
+
+    <TextView
+        android:id="@+id/text_movie_year"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="12dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/text_secondary"
+        tools:text="@string/movie_year"
+        app:layout_constraintTop_toBottomOf="@id/text_movie_name"
+        app:layout_constraintBottom_toBottomOf="@id/image_movie_poster"
+        app:layout_constraintStart_toEndOf="@id/image_movie_poster"
+
+        />
+    <TextView
+        android:id="@+id/text_movie_genres"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="12dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/text_secondary"
+        tools:text="@string/movie_genres"
+        app:layout_constraintTop_toBottomOf="@id/text_movie_name"
+        app:layout_constraintBottom_toBottomOf="@id/image_movie_poster"
+        app:layout_constraintStart_toEndOf="@id/text_movie_year"
+        app:layout_constraintEnd_toStartOf="@+id/star"
+        />
+
+    <ImageView
+        android:id="@+id/star"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/star_svg"
+        app:tint="@color/yellow"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        android:text="@string/rating"
+        android:layout_marginEnd="20dp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/image_movie_poster"
+        app:layout_constraintBottom_toBottomOf="@id/image_movie_poster"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/text_rating"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        android:text="@string/rating"
+        android:layout_marginEnd="20dp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/image_movie_poster"
+        app:layout_constraintBottom_toBottomOf="@id/image_movie_poster"
+        app:layout_constraintStart_toEndOf="@id/star"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

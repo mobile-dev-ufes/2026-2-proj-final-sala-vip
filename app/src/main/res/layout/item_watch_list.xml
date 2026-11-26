@@ -14,6 +14,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginStart="20dp"
         android:background="@color/surface_variant"
+        android:scaleType="centerCrop"
         android:contentDescription="@string/review_poster_description"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -34,14 +35,14 @@
         android:ellipsize="end"
         app:layout_constraintVertical_chainStyle="packed"
         app:layout_constraintTop_toTopOf="@id/image_movie_poster"
-        app:layout_constraintBottom_toTopOf="@id/text_movie_info"
         app:layout_constraintStart_toEndOf="@id/image_movie_poster"
         app:layout_constraintEnd_toStartOf="@+id/text_item_status"
         >
     </TextView>
 
+
     <TextView
-        android:id="@+id/text_movie_info"
+        android:id="@+id/text_movie_year"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:textSize="14sp"
@@ -50,13 +51,27 @@
         android:maxLines="1"
         android:ellipsize="end"
         android:textColor="@color/text_secondary"
-        tools:text="2002 · Drama, Crime"
+        tools:text="@string/movie_year"
         app:layout_constraintTop_toBottomOf="@id/text_movie_name"
         app:layout_constraintBottom_toBottomOf="@id/image_movie_poster"
         app:layout_constraintStart_toEndOf="@id/image_movie_poster"
-        app:layout_constraintEnd_toStartOf="@+id/text_item_status"
-        >
-    </TextView>
+
+        />
+    <TextView
+        android:id="@+id/text_movie_genres"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="12dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/text_secondary"
+        tools:text="@string/movie_genres"
+        app:layout_constraintTop_toBottomOf="@id/text_movie_name"
+        app:layout_constraintBottom_toBottomOf="@id/image_movie_poster"
+        app:layout_constraintStart_toEndOf="@id/text_movie_year"
+        />
 
     <TextView
         android:id="@+id/text_item_status"

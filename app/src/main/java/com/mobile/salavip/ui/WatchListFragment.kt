@@ -1,65 +1,92 @@
 package com.mobile.salavip.ui
 
+import android.content.res.ColorStateList
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobile.salavip.R
+import com.mobile.salavip.data.model.WatchStatus
+import com.mobile.salavip.databinding.FragmentWatchListBinding
+import com.mobile.salavip.ui.adapter.WatchListAdapter
+import com.mobile.salavip.viewModels.WatchListVM
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+class WatchListFragment : Fragment(), View.OnClickListener {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [WatchListFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class WatchListFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    private lateinit var binding: FragmentWatchListBinding
+    private lateinit var watchListVM: WatchListVM
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
+    private val adapter = WatchListAdapter { item ->
+        //Quando o grafo de navegaçãp tiver pronto, é só chamar a pagina do filme aqui
     }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_watch_list, container, false)
+    ): View {
+        binding = FragmentWatchListBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
-    fun OnViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        watchListVM = ViewModelProvider(this).get(WatchListVM::class.java)
 
+        binding.buttonWantWatch.setOnClickListener(this)
+        binding.buttonWatching.setOnClickListener(this)
+        binding.buttonWatched.setOnClickListener(this)
+
+        binding.recyclerWatchlist.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerWatchlist.adapter = adapter
+
+        setObservers()
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment WatchListFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            WatchListFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    override fun onClick(v: View) {
+        if (v.id == binding.buttonWantWatch.id) {
+            watchListVM.selectStatus(WatchStatus.WANT_TO_WATCH)
+        } else if (v.id == binding.buttonWatching.id) {
+            watchListVM.selectStatus(WatchStatus.WATCHING)
+        } else if (v.id == binding.buttonWatched.id) {
+            watchListVM.selectStatus(WatchStatus.WATCHED)
+        }
+    }
+
+    private fun setObservers() {
+        watchListVM.selectedStatus.observe(viewLifecycleOwner) { status ->
+            updateTabs(status)
+        }
+
+        watchListVM.wantToWatchCount.observe(viewLifecycleOwner) { count ->
+            binding.buttonWantWatch.text = getString(R.string.watchlist_tab_want_to_watch, count)
+        }
+        watchListVM.watchingCount.observe(viewLifecycleOwner) { count ->
+            binding.buttonWatching.text = getString(R.string.watchlist_tab_watching, count)
+        }
+        watchListVM.watchedCount.observe(viewLifecycleOwner) { count ->
+            binding.buttonWatched.text = getString(R.string.watchlist_tab_watched, count)
+        }
+
+        watchListVM.items.observe(viewLifecycleOwner) { items ->
+            adapter.updateList(items)
+            binding.textWatchlistEmpty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
+        }
+    }
+
+    private fun updateTabs(selected: WatchStatus) {
+        paintTab(binding.buttonWantWatch, selected == WatchStatus.WANT_TO_WATCH)
+        paintTab(binding.buttonWatching, selected == WatchStatus.WATCHING)
+        paintTab(binding.buttonWatched, selected == WatchStatus.WATCHED)
+    }
+
+    private fun paintTab(button: Button, isSelected: Boolean) {
+        val color = if (isSelected) R.color.accent else R.color.surface
+        button.backgroundTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(requireContext(), color))
     }
 }

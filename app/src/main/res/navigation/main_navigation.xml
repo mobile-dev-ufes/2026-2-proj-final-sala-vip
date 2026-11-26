@@ -3,13 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_navigation"
-    app:startDestination="@id/watchListFragment3">
-
-    <activity
-        android:id="@+id/mainActivity"
-        android:name="com.mobile.salavip.ui.MainActivity"
-        android:label="activity_main"
-        tools:layout="@layout/activity_main" />
+    app:startDestination="@id/searchFragment">
     <fragment
         android:id="@+id/reviewFragment"
         android:name="com.mobile.salavip.ui.ReviewFragment"
@@ -18,6 +12,26 @@
         <action
             android:id="@+id/action_reviewFragment_to_watchListFragment3"
             app:destination="@id/watchListFragment3" />
+        <argument
+            android:name="title"
+            app:argType="string"
+            android:defaultValue="title" />
+        <argument
+            android:name="poster"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="release_year"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="genres"
+            app:argType="string"
+            android:defaultValue="all" />
+        <argument
+            android:name="id"
+            app:argType="long"
+            android:defaultValue="0L" />
     </fragment>
     <fragment
         android:id="@+id/statsFragment"
@@ -32,6 +46,12 @@
         <action
             android:id="@+id/action_watchListFragment3_to_reviewFragment"
             app:destination="@id/reviewFragment" />
+        <action
+            android:id="@+id/action_watchListFragment3_to_searchFragment"
+            app:destination="@id/searchFragment" />
+        <action
+            android:id="@+id/action_watchListFragment3_to_movieScreenFragment"
+            app:destination="@id/movieScreenFragment" />
     </fragment>
     <fragment
         android:id="@+id/clubFragment"
@@ -68,6 +88,63 @@
         <action
             android:id="@+id/action_myClubsFragment_to_createClubFragment"
             app:destination="@id/createClubFragment" />
+        <action
+            android:id="@+id/action_myClubsFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.mobile.salavip.ui.SearchFragment"
+        android:label="fragment_search"
+        tools:layout="@layout/fragment_search" >
+        <action
+            android:id="@+id/action_searchFragment_to_watchListFragment3"
+            app:destination="@id/watchListFragment3" />
+        <action
+            android:id="@+id/action_searchFragment_to_myClubsFragment"
+            app:destination="@id/myClubsFragment" />
+        <action
+            android:id="@+id/action_searchFragment_to_movieScreenFragment"
+            app:destination="@id/movieScreenFragment" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/movieScreenFragment"
+        android:name="com.mobile.salavip.ui.MovieScreenFragment"
+        android:label="fragment_movie_screen"
+        tools:layout="@layout/fragment_movie_screen" >
+        <action
+            android:id="@+id/action_movieScreenFragment_to_reviewFragment"
+            app:destination="@id/reviewFragment" />
+        <argument
+            android:name="id"
+            app:argType="long"
+            android:defaultValue="0L" />
+        <argument
+            android:name="title"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="release_date"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="description"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="genres"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="poster"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+        <argument
+            android:name="voting"
+            app:argType="float"
+            android:defaultValue="0.0" />
     </fragment>
     <fragment
         android:id="@+id/createSessionFragment"

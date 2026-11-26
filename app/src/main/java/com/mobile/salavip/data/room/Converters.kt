@@ -25,4 +25,14 @@ class Converters {
     fun longToLocalDate(value: Long): LocalDate {
         return LocalDate.ofEpochDay(value)
     }
+
+    @TypeConverter
+    fun intListToString(list: List<Int>): String {
+        return list.joinToString(",")
+    }
+
+    @TypeConverter
+    fun stringToIntList(value: String): List<Int> {
+        return if (value.isBlank()) emptyList() else value.split(",").map { it.toInt() }
+    }
 }
