@@ -4,7 +4,7 @@
     <string name="email">Digite o seu e-mail</string>
     <string name="password">Digite a sua senha</string>
     <string name="name">Digite o seu nome</string>
-    <string name="email_value"></string>
+    <string name="email_value">fulano@email.com</string>
     <string name="password_value"></string>
     <string name="login">Entrar</string>
     <string name="subscribe_hint">Não tem conta? Cadastre-se</string>
@@ -142,4 +142,13 @@
     </plurals>
     <string name="no_next_session">Nenhuma sessão agendada</string>
     <string name="error_invalid_code">Código inválido</string>
+    <string name="profile">Perfil</string>
+    <string name="name_value">Fulano</string>
+    <string name="tmdb_warning">ESte app usa a API do TMDB, mas não é endossado nem certificadp por ele</string>
+    <string name="logout">Sair da conta</string>
+    <string name="change_theme"> Tema escuro</string>
+    <string name="notications_on">Lembretes da sessão</string>
+    <string name="language_value">Idioma</string>
+    <string name="initials">ML</string>
+
 </resources>

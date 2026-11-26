@@ -1,14 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.ProfileFragment">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".ui.ProfileFragment"
+    android:background="@color/background">
 
-    <!-- TODO: Update blank fragment layout -->
+
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:id="@+id/profile_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/profile"
+        android:textSize="25dp"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="20dp"/>
+    <TextView
+        android:id="@+id/text_profile_initials"
+        android:layout_width="55dp"
+        android:layout_height="55dp"
+        android:background="@drawable/bg_avatar"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="@string/initials"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/profile_header" />
+    <TextView
+        android:id="@+id/text_username"
+        android:text="@string/name_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20dp"
+        app:layout_constraintStart_toEndOf="@id/text_profile_initials"
+        app:layout_constraintTop_toBottomOf="@id/profile_header"
+        android:layout_marginTop="23dp"
+        android:layout_marginStart="20dp"
+        android:textColor="@color/text_primary"
+        />
+    <TextView
+        android:id="@+id/text_email"
+        android:text="@string/email_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/text_profile_initials"
+        app:layout_constraintTop_toBottomOf="@id/text_username"
+        android:layout_marginStart="20dp"
+        android:textColor="@color/text_secondary"
+        />
 
-</FrameLayout>
+    <View
+        android:id="@+id/box_dark_theme"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.08"
+        android:background="@drawable/bg_card"
+        app:layout_constraintTop_toBottomOf="@id/text_profile_initials"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="20dp"
+        android:padding="10dp"
+        />
+    <ImageView
+        android:id="@+id/moon_icon"
+        android:src="@drawable/moon_stars_svgrepo_com"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="@id/box_dark_theme"
+        app:layout_constraintTop_toTopOf="@id/box_dark_theme"
+        app:layout_constraintBottom_toBottomOf="@id/box_dark_theme"
+        android:layout_marginStart="20dp"
+        />
+
+    <TextView
+    android:id="@+id/dark_theme_text"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textColor="@color/text_primary"
+    android:text="@string/change_theme"
+    app:layout_constraintStart_toEndOf="@id/moon_icon"
+    app:layout_constraintTop_toTopOf="@id/box_dark_theme"
+    app:layout_constraintBottom_toBottomOf="@id/box_dark_theme"
+    android:layout_marginStart="20dp"
+    android:textSize="15dp"
+    />
+
+    <View
+        android:id="@+id/box_notification"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.08"
+        android:background="@drawable/bg_card"
+        app:layout_constraintTop_toBottomOf="@id/box_dark_theme"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="2dp"
+        android:padding="10dp"
+        />
+    <ImageView
+        android:id="@+id/bell_icon"
+        android:src="@drawable/bell_alt_svgrepo_com"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="@id/box_notification"
+        app:layout_constraintTop_toTopOf="@id/box_notification"
+        app:layout_constraintBottom_toBottomOf="@id/box_notification"
+        android:layout_marginStart="20dp"
+        />
+    <TextView
+        android:id="@+id/notification_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:text="@string/change_theme"
+        app:layout_constraintStart_toEndOf="@id/bell_icon"
+        app:layout_constraintTop_toTopOf="@id/box_notification"
+        app:layout_constraintBottom_toBottomOf="@id/box_notification"
+        android:layout_marginStart="20dp"
+        android:textSize="15dp"
+        />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
