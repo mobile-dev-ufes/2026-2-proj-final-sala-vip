@@ -93,6 +93,20 @@
     <string name="nav_profile">Perfil</string>
     <string name="not_found_msg">Nenhum filme encontrado. Tente buscar outro título.</string>
     <string name="search_more_button">Carregar Mais Filmes</string>
+    <string name="tmdb_rating_ms">Nota TMDB</string>
+    <string name="user_rating">Sua nota</string>
+    <string name="unrated_comment">Ainda não avaliou</string>
+    <string name="sinopsis">Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse.
+    Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse. Essa é uma sinopse.Essa é uma sinopse. Essa é uma sinopse.</string>
+    <string name="list_status_header">Status na sua lista</string>
+    <string-array name="watch_status">
+        <item>Quero ver</item>
+        <item>Vendo</item>
+        <item>Visto</item>
+    </string-array>
+    <string name="add_to_list">Adicionar à lista</string>
+    <string name="avaliate_button">Avaliar</string>
+
     <string name="notification_name">Notificação Sala Vip</string>
     <string name="notification_description">Lembretes de sessões de cinema do clube</string>
     <string name="notification_title">Lembrete de sessão do clube</string>
