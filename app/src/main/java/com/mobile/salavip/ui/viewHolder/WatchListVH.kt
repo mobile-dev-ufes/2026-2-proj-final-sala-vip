@@ -7,7 +7,7 @@ import com.mobile.salavip.data.model.WatchListItem
 import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.databinding.ItemWatchListBinding
 
-class WatchListViewHolder(
+class WatchListVH(
     private val binding: ItemWatchListBinding,
     private val onItemClick: (WatchListItem) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {

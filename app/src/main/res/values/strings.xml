@@ -142,4 +142,8 @@
     </plurals>
     <string name="no_next_session">Nenhuma sessão agendada</string>
     <string name="error_invalid_code">Código inválido</string>
+    <string name="ranking_position">#%1$d</string>
+    <string name="rate_session_saved">Nota enviada para o clube</string>
+    <string name="rate_session_error_save">Não foi possível enviar a nota</string>
+    <string name="rate_session_title">Nota da sessão</string>
 </resources>
