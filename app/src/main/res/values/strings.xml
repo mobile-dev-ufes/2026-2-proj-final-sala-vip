@@ -118,4 +118,15 @@
     <string name="genre_war">Guerra</string>
     <string name="genre_western">Faroeste</string>
     <string name="genre_other">Outro</string>
+    <string name="error_network">Sem conexão. Verifique sua internet e tente novamente</string>
+    <string name="error_no_permission">Você não tem permissão para fazer isso</string>
+    <string name="error_not_found">Não encontrado</string>
+    <string name="error_already_member">Você já participa deste clube</string>
+    <string name="error_unknown">Algo deu errado. Tente novamente</string>
+    <plurals name="club_members_plural">
+        <item quantity="one">%1$d membro</item>
+        <item quantity="other">%1$d membros</item>
+    </plurals>
+    <string name="no_next_session">Nenhuma sessão agendada</string>
+    <string name="error_invalid_code">Código inválido</string>
 </resources>
