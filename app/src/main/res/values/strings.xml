@@ -29,11 +29,10 @@
     <string name="button_save_review">Salvar avaliação</string>
     <string name="review_movie_info">%1$d · %2$s</string>
     <string name="review_poster_description">Pôster do filme</string>
-    <string name="stats_period">Em 2026</string>
     <string name="stats_value_empty">–</string>
     <string name="stats_watched_label">filmes vistos</string>
     <string name="stats_average_label">nota média</string>
-    <string name="stats_hours_label">de filme</string>
+    <string name="stats_hours_label">quero ver</string>
     <string name="stats_genres_title">Gêneros mais vistos</string>
     <string name="stats_ratings_title">Suas notas</string>
     <string name="stats_empty">Avalie alguns filmes para ver suas estatísticas aqui.</string>
