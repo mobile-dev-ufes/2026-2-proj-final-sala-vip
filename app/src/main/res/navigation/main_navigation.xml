@@ -157,4 +157,10 @@
         android:label="fragment_session"
         tools:layout="@layout/fragment_session" />
 
+    <fragment
+        android:id="@+id/addSuggestionFragment"
+        android:name="com.mobile.salavip.ui.AddSuggestionFragment"
+        android:label="Sugerir filme"
+        tools:layout="@layout/fragment_add_suggestion" />/>
+
 </navigation>

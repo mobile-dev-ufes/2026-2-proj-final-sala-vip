@@ -159,4 +159,12 @@
     <string name="session_no_suggestions">Nenhum filme sugerido ainda</string>
     <string name="session_vote">Votar</string>
     <string name="session_voted">Votado</string>
+    <string name="error_already_exists">Já existe</string>
+    <string name="error_already_suggested">Sugestão já existe!</string>
+    <string name="error_session_already_open">Já existe uma sessão aberta</string>
+    <string name="session_default_title">Sessão de %1$s</string>
+    <string name="no_open_session">Nenhuma sessão aberta</string>
+    <string name="no_open_session_hint">Marque uma data e deixe o clube votar no filme</string>
+    <string name="new_session_btn">Nova sessão</string>
+
 </resources>

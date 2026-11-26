@@ -1,60 +1,104 @@
 package com.mobile.salavip.ui
 
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import android.widget.Toast
+import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.mobile.salavip.R
+import com.mobile.salavip.databinding.FragmentCreateSessionBinding
+import com.mobile.salavip.viewModels.SessionVM
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+class CreateSessionFragment : Fragment(), View.OnClickListener {
+    private lateinit var binding: FragmentCreateSessionBinding
+    private lateinit var sessionVM: SessionVM
+    private var clubId = ""
+    private var date: LocalDate? = null
+    private var time: LocalTime? = null
 
-/**
- * A simple [Fragment] subclass.
- * Use the [CreateSessionFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class CreateSessionFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentCreateSessionBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        sessionVM = ViewModelProvider(this).get(SessionVM::class.java)
+        clubId = arguments?.getString("clubId") ?: run {
+            findNavController().popBackStack()
+            return
+        }
+
+        binding.btnBack.setOnClickListener(this)
+        binding.editTextDate.setOnClickListener(this)
+        binding.editTextTime.setOnClickListener(this)
+        binding.btnCreateSession.setOnClickListener(this)
+        setObservers()
+    }
+
+    override fun onClick(v: View) {
+        when (v.id) {
+            R.id.btn_back -> findNavController().popBackStack()
+            R.id.edit_text_date -> showDatePicker()
+            R.id.edit_text_time -> showTimePicker()
+            R.id.btn_create_session -> sessionVM.createSession(clubId, date, time)
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_create_session, container, false)
+    private fun showDatePicker() {
+        val today = LocalDate.now()
+        DatePickerDialog(requireContext(), { _, year, month, day ->
+            val chosen = LocalDate.of(year, month + 1, day)   // o mês do Android começa em 0
+            date = chosen
+            binding.editTextDate.setText(chosen.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+        }, today.year, today.monthValue - 1, today.dayOfMonth).apply {
+            datePicker.minDate = System.currentTimeMillis() - 1000
+        }.show()
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment CreateSessionFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            CreateSessionFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    private fun showTimePicker() {
+        TimePickerDialog(requireContext(), { _, hour, minute ->
+            time = LocalTime.of(hour, minute)
+            binding.editTextTime.setText(String.format("%02d:%02d", hour, minute))
+        }, 20, 0, true).show()
+    }
+
+    private fun setObservers() {
+        sessionVM.dateError.observe(viewLifecycleOwner) { resId ->
+            showError(binding.textDateError, resId)
+        }
+        sessionVM.timeError.observe(viewLifecycleOwner) { resId ->
+            showError(binding.textTimeError, resId)
+        }
+        sessionVM.creating.observe(viewLifecycleOwner) { binding.btnCreateSession.isEnabled = !it }
+        sessionVM.createError.observe(viewLifecycleOwner) { resId ->
+            if (resId != null) Toast.makeText(requireContext(), resId, Toast.LENGTH_SHORT).show()
+        }
+        sessionVM.created.observe(viewLifecycleOwner) { done ->
+            if (done == true) {
+                sessionVM.createdHandled()
+                findNavController().popBackStack()   // volta ao clube, onde o card mostra a sessão
             }
+        }
+    }
+
+    private fun showError(view: TextView, resId: Int?) {
+        if (resId == null) {
+            view.visibility = View.GONE
+        } else {
+            view.setText(resId)
+            view.visibility = View.VISIBLE
+        }
     }
 }

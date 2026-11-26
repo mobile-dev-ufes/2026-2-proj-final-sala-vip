@@ -79,17 +79,6 @@ class ClubRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
-    private fun Exception.toDataError(): DataError {
-        val code = (this as? FirebaseFirestoreException)?.code
-        return when (code) {
-            FirebaseFirestoreException.Code.PERMISSION_DENIED -> DataError.NO_PERMISSION
-            FirebaseFirestoreException.Code.NOT_FOUND -> DataError.NOT_FOUND
-            FirebaseFirestoreException.Code.UNAVAILABLE,
-            FirebaseFirestoreException.Code.DEADLINE_EXCEEDED -> DataError.NETWORK_FAIL
-            else -> DataError.UNKNOWN
-        }
-    }
-
     fun joinClubByCode(code: String, result: (Result<Club>) -> Unit) {
         val uid = auth.currentUser?.uid
         if (uid == null) {
@@ -199,55 +188,4 @@ class ClubRepository {
         TODO("")
     }
 
-    fun observeNextSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
-
-    fun createSession(clubId: String, title: String, date: Timestamp, result: (Result<Session>) -> Unit) {
-        TODO("")
-    }
-
-    fun observeSessions(clubId: String, result: (Result<List<Session>>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
-
-    fun addSuggestion(clubId: String, sessionId: String, suggestion: Suggestion, result: (Result<Unit>) -> Unit) {
-        TODO("")
-    }
-
-    fun observeSuggestions(clubId: String, sessionId: String, result: (Result<List<Suggestion>>) -> Unit
-    ): ListenerRegistration {
-        TODO("")
-    }
-
-    fun vote(clubId: String, sessionId: String, suggestionId: String, result: (Result<Unit>) -> Unit) {
-        TODO("")
-    }
-
-    fun observeVotes(clubId: String, sessionId: String, result: (Result<List<Vote>>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
-
-    fun closeSession(clubId: String, sessionId: String, result: (Result<Session>) -> Unit) {
-        TODO("")
-    }
-
-    // Registra a nota do usuário logado para o filme, em
-    // `clubs/{clubId}/ratings/{sessionId}_{uid}`.
-    fun submitRating(
-        clubId: String,
-        sessionId: String,
-        movieId: Int,
-        title: String,
-        posterPath: String?,
-        rating: Float,
-        comment: String?,
-        result: (Result<Unit>) -> Unit
-    ) {
-        TODO("")
-    }
-
-    fun observeRatings(clubId: String, result: (Result<List<Rating>>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
 }

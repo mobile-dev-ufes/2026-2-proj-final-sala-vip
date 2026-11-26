@@ -5,56 +5,81 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.mobile.salavip.R
+import com.mobile.salavip.databinding.FragmentSessionBinding
+import com.mobile.salavip.viewModels.SessionVM
+import java.text.SimpleDateFormat
+import java.util.Locale
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [SessionFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class SessionFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    private lateinit var binding: FragmentSessionBinding
+    private lateinit var sessionVM: SessionVM
+    private var clubId = ""
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentSessionBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        sessionVM = ViewModelProvider(this).get(SessionVM::class.java)
+        clubId = arguments?.getString("clubId") ?: run {
+            findNavController().popBackStack()
+            return
+        }
+
+        binding.btnBack.setOnClickListener { findNavController().popBackStack() }
+        binding.btnSuggestMovie.setOnClickListener {
+            val sessionId = sessionVM.session.value?.id ?: return@setOnClickListener
+            findNavController().navigate(
+                R.id.addSuggestionFragment,
+                Bundle().apply {
+                    putString("clubId", clubId)
+                    putString("sessionId", sessionId)
+                }
+            )
+        }
+
+        setObservers()
+        sessionVM.observeSession(clubId)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        sessionVM.stopObserving()
+    }
+
+    private fun setObservers() {
+        sessionVM.session.observe(viewLifecycleOwner) { session ->
+            if (session == null) {
+                binding.textSessionStatus.setText(R.string.session_voting_closed)
+                binding.btnSuggestMovie.isEnabled = false
+                binding.btnCloseVoting.visibility = View.GONE
+                return@observe
+            }
+            val format = SimpleDateFormat("EEEE, dd/MM 'às' HH:mm", Locale.forLanguageTag("pt-BR"))
+            binding.textSessionDate.text = session.date?.toDate()
+                ?.let { format.format(it).replaceFirstChar { c -> c.uppercase() } } ?: ""
+            binding.textSessionStatus.setText(R.string.session_voting_open)
+            binding.btnSuggestMovie.isEnabled = true
+            sessionVM.observeSuggestions(clubId, session.id)
+        }
+        sessionVM.suggestions.observe(viewLifecycleOwner) { list ->
+            binding.textEmpty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+            // TODO: entregar a lista ao adapter das sugestões (próxima etapa)
+        }
+        sessionVM.loadError.observe(viewLifecycleOwner) { resId ->
+            if (resId != null) Toast.makeText(requireContext(), resId, Toast.LENGTH_SHORT).show()
+        }
+        sessionVM.canClose.observe(viewLifecycleOwner) { canClose ->
+            binding.btnCloseVoting.visibility = if (canClose) View.VISIBLE else View.GONE
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_session, container, false)
-    }
-
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment SessionFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            SessionFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
-    }
 }
