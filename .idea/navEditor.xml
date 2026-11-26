@@ -117,37 +117,6 @@
                       </LayoutPositions>
                     </value>
                   </entry>
-                  <entry key="movieScreenFragment">
-                    <value>
-                      <LayoutPositions>
-                        <option name="myPosition">
-                          <Point>
-                            <option name="x" value="-1324" />
-                            <option name="y" value="-1683" />
-                          </Point>
-                        </option>
-                        <option name="myPositions">
-                          <map>
-                            <entry key="action_movieScreenFragment_to_reviewFragment">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
-                            <entry key="action_movieScreenFragment_to_searchFragment">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
-                            <entry key="action_movieScreenFragment_to_watchListFragment3">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
-                          </map>
-                        </option>
-                      </LayoutPositions>
-                    </value>
-                  </entry>
                   <entry key="myClubsFragment">
                     <value>
                       <LayoutPositions>
@@ -169,11 +138,6 @@
                                 <LayoutPositions />
                               </value>
                             </entry>
-                            <entry key="action_myClubsFragment_to_searchFragment">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
                           </map>
                         </option>
                       </LayoutPositions>
@@ -184,8 +148,8 @@
                       <LayoutPositions>
                         <option name="myPosition">
                           <Point>
-                            <option name="x" value="-678" />
-                            <option name="y" value="-1704" />
+                            <option name="x" value="-697" />
+                            <option name="y" value="-1584" />
                           </Point>
                         </option>
                         <option name="myPositions">
@@ -211,11 +175,6 @@
                         </option>
                         <option name="myPositions">
                           <map>
-                            <entry key="action_searchFragment_to_movieScreenFragment">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
                             <entry key="action_searchFragment_to_myClubsFragment">
                               <value>
                                 <LayoutPositions />
@@ -254,17 +213,7 @@
                         </option>
                         <option name="myPositions">
                           <map>
-                            <entry key="action_watchListFragment3_to_movieScreenFragment">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
                             <entry key="action_watchListFragment3_to_reviewFragment">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
-                            <entry key="action_watchListFragment3_to_searchFragment">
                               <value>
                                 <LayoutPositions />
                               </value>

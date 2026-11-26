@@ -5,56 +5,60 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.mobile.salavip.R
+import com.mobile.salavip.databinding.FragmentClubBinding
+import com.mobile.salavip.ui.adapter.MemberAvatarAdapter
+import com.mobile.salavip.viewModels.ClubVM
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [ClubFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class ClubFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private lateinit var clubVM: ClubVM
+    private lateinit var binding: FragmentClubBinding
+    private lateinit var avatarAdapter: MemberAvatarAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_club, container, false)
+    ): View {
+        binding = FragmentClubBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment ClubFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            ClubFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        clubVM = ViewModelProvider(this).get(ClubVM::class.java)
+
+        val clubId = arguments?.getString("clubId")
+        if (clubId == null) {
+            findNavController().popBackStack()
+            return
+        }
+
+        avatarAdapter = MemberAvatarAdapter()
+        binding.recyclerMemberAvatars.adapter = avatarAdapter
+
+        binding.btnBack.setOnClickListener { findNavController().popBackStack() }
+
+        setObserver()
+        clubVM.startObserving(clubId)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        clubVM.stopObserving()
+    }
+
+    private fun setObserver() {
+        clubVM.club.observe(viewLifecycleOwner) { club ->
+            binding.textClubName.text = club.name
+        }
+        clubVM.avatars.observe(viewLifecycleOwner) { avatarAdapter.updateList(it) }
+        clubVM.clubError.observe(viewLifecycleOwner) { resId ->
+            if (resId != null) {
+                Toast.makeText(requireContext(), resId, Toast.LENGTH_SHORT).show()
             }
+        }
     }
 }
