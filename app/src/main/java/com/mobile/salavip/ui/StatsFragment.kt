@@ -1,60 +1,172 @@
 package com.mobile.salavip.ui
 
-import com.mobile.salavip.R
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
+import com.github.mikephil.charting.components.XAxis
+import com.github.mikephil.charting.data.BarData
+import com.github.mikephil.charting.data.BarDataSet
+import com.github.mikephil.charting.data.BarEntry
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import com.github.mikephil.charting.formatter.ValueFormatter
+import com.mobile.salavip.R
+import com.mobile.salavip.databinding.FragmentStatsBinding
+import com.mobile.salavip.viewModels.StatsVM
+import java.util.Locale
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [StatsFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class StatsFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private lateinit var binding: FragmentStatsBinding
+    private lateinit var statsVM: StatsVM
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_stats, container, false)
+    ): View {
+        binding = FragmentStatsBinding.inflate(inflater, container, false)
+        statsVM = ViewModelProvider(this).get(StatsVM::class.java)
+
+        setObservers()
+        setupRatingsChart()
+        setupGenresChart()
+
+        return binding.root
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment StatsFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            StatsFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+    private fun setObservers() {
+        statsVM.watchedCount.observe(viewLifecycleOwner) { count ->
+            binding.textStatsWatchedValue.text = count.toString()
+            showContent(count > 0)
+        }
+
+        statsVM.averageRating.observe(viewLifecycleOwner) { average ->
+            if (average == null) {
+                binding.textStatsAverageValue.text = getString(R.string.stats_value_empty)
+            } else {
+                binding.textStatsAverageValue.text = String.format(Locale.getDefault(), "%.1f", average)
+            }
+        }
+
+        statsVM.wantToWatchCount.observe(viewLifecycleOwner) { count ->
+            binding.textStatsHoursValue.text = count.toString()
+        }
+
+        statsVM.ratingDistribution.observe(viewLifecycleOwner) { ratings ->
+            val entries = mutableListOf<BarEntry>()
+            val labels = mutableListOf<String>()
+
+            for (i in ratings.indices) {
+                entries.add(BarEntry(i.toFloat(), ratings[i].total.toFloat()))
+                val rating = ratings[i].rating
+                if (rating % 1f == 0f) {
+                    labels.add(rating.toInt().toString())
+                } else {
+                    labels.add("")
                 }
             }
+
+            val dataSet = BarDataSet(entries, "")
+            dataSet.color = ContextCompat.getColor(requireContext(), R.color.accent)
+            dataSet.setDrawValues(false)
+
+            binding.chartRatings.xAxis.valueFormatter = IndexAxisValueFormatter(labels)
+            binding.chartRatings.xAxis.valueFormatter = IndexAxisValueFormatter(labels)
+            binding.chartRatings.xAxis.labelCount = labels.size
+            binding.chartRatings.data = BarData(dataSet)
+            binding.chartRatings.invalidate()
+        }
+
+        statsVM.topGenres.observe(viewLifecycleOwner) { genres ->
+            val entries = mutableListOf<BarEntry>()
+            val labels = mutableListOf<String>()
+
+            for (i in genres.indices) {
+                val position = genres.size - 1 - i
+                entries.add(BarEntry(position.toFloat(), genres[i].second.toFloat()))
+                labels.add(0, genres[i].first)
+            }
+
+            val dataSet = BarDataSet(entries, "")
+            dataSet.color = ContextCompat.getColor(requireContext(), R.color.accent)
+            dataSet.valueTextColor = ContextCompat.getColor(requireContext(), R.color.text_primary)
+            dataSet.valueTextSize = 12f
+
+            binding.chartGenres.xAxis.valueFormatter = IndexAxisValueFormatter(labels)
+            binding.chartGenres.xAxis.labelCount = labels.size
+
+            dataSet.setDrawValues(true)
+            dataSet.valueFormatter = object : ValueFormatter() {
+                override fun getFormattedValue(value: Float): String {
+                    return value.toInt().toString()
+                }
+            }
+
+            var max = 0f
+            for (entry in entries) {
+                if (entry.y > max) max = entry.y
+            }
+
+            binding.chartGenres.axisLeft.axisMaximum = max * 1.2f
+            binding.chartGenres.data = BarData(dataSet)
+            binding.chartGenres.invalidate()
+        }
+    }
+
+    private fun showContent(hasReviews: Boolean) {
+        binding.viewCardGenres.isVisible = hasReviews
+        binding.textStatsGenresTitle.isVisible = hasReviews
+        binding.chartGenres.isVisible = hasReviews
+        binding.viewCardRatings.isVisible = hasReviews
+        binding.textStatsRatingsTitle.isVisible = hasReviews
+        binding.textStatsRatingsSummary.isVisible = hasReviews
+        binding.chartRatings.isVisible = hasReviews
+
+        binding.textStatsEmpty.isVisible = !hasReviews
+    }
+
+    private fun setupRatingsChart() {
+        val chart = binding.chartRatings
+        val textColor = ContextCompat.getColor(requireContext(), R.color.text_secondary)
+
+        chart.description.isEnabled = false
+        chart.legend.isEnabled = false
+        chart.setTouchEnabled(false)
+        chart.axisRight.isEnabled = false
+
+        chart.axisLeft.axisMinimum = 0f
+        chart.axisLeft.granularity = 1f
+        chart.axisLeft.textColor = textColor
+        chart.axisLeft.gridColor = ContextCompat.getColor(requireContext(), R.color.outline)
+
+        chart.xAxis.position = XAxis.XAxisPosition.BOTTOM
+        chart.xAxis.setDrawGridLines(false)
+        chart.xAxis.granularity = 1f
+        chart.xAxis.textColor = textColor
+    }
+
+    private fun setupGenresChart() {
+        val chart = binding.chartGenres
+        val textColor = ContextCompat.getColor(requireContext(), R.color.text_secondary)
+
+        chart.description.isEnabled = false
+        chart.legend.isEnabled = false
+        chart.setTouchEnabled(false)
+        chart.setNoDataText("")
+        chart.axisLeft.isEnabled = false
+        chart.axisRight.isEnabled = false
+        chart.axisLeft.axisMinimum = 0f
+        chart.setDrawValueAboveBar(true)
+
+        chart.xAxis.position = XAxis.XAxisPosition.BOTTOM
+        chart.xAxis.setDrawGridLines(false)
+        chart.xAxis.setDrawAxisLine(false)
+        chart.xAxis.granularity = 1f
+        chart.xAxis.textColor = textColor
+
     }
 }
