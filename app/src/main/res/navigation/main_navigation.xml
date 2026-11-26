@@ -81,5 +81,16 @@
             android:id="@+id/action_searchFragment_to_myClubsFragment"
             app:destination="@id/myClubsFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/rateSessionFragment"
+        android:name="com.mobile.salavip.ui.RateSessionFragment"
+        android:label="@string/rate_session_title"
+        tools:layout="@layout/fragment_rate_session">
+        <argument android:name="clubId" app:argType="string" />
+        <argument android:name="sessionId" app:argType="string" />
+        <argument android:name="movieId" app:argType="long" />
+        <argument android:name="title" app:argType="string" />
+        <argument android:name="posterPath" app:argType="string" app:nullable="true" />
+    </fragment>
 
 </navigation>

@@ -131,4 +131,5 @@
     <string name="ranking_position">#%1$d</string>
     <string name="rate_session_saved">Nota enviada para o clube</string>
     <string name="rate_session_error_save">Não foi possível enviar a nota</string>
+    <string name="rate_session_title">Nota da sessão</string>
 </resources>

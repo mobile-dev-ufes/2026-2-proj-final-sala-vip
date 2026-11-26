@@ -5,22 +5,22 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.mobile.salavip.data.model.WatchListItem
 import com.mobile.salavip.databinding.ItemWatchListBinding
-import com.mobile.salavip.ui.viewHolder.WatchListViewHolder
+import com.mobile.salavip.ui.viewHolder.WatchListVH
 
 class WatchListAdapter(
     private val onItemClick: (WatchListItem) -> Unit
-) : RecyclerView.Adapter<WatchListViewHolder>() {
+) : RecyclerView.Adapter<WatchListVH>() {
 
     private var items: List<WatchListItem> = listOf()
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WatchListViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WatchListVH {
         val binding = ItemWatchListBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
-        return WatchListViewHolder(binding, onItemClick)
+        return WatchListVH(binding, onItemClick)
     }
 
-    override fun onBindViewHolder(holder: WatchListViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: WatchListVH, position: Int) {
         holder.bind(items[position])
     }
 
