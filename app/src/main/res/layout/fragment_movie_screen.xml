@@ -67,7 +67,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintWidth_percent="0.33"
-        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintHeight_percent="0.10"
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
         android:background="@drawable/bg_card"
@@ -79,7 +79,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintWidth_percent="0.42"
-        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintHeight_percent="0.10"
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
         android:background="@drawable/bg_card"
@@ -131,7 +131,6 @@
         android:tint="@color/yellow"
         app:layout_constraintTop_toBottomOf="@id/text_tmdb_title"
         app:layout_constraintLeft_toRightOf="@id/text_public_rating"
-        app:layout_constraintStart_toEndOf=""
         android:layout_marginStart="5dp"
         android:layout_marginTop="15dp"
         />
@@ -158,7 +157,6 @@
     app:tint="@color/yellow"
     app:layout_constraintTop_toBottomOf="@id/text_personal_rating_title"
     app:layout_constraintLeft_toRightOf="@id/text_personal_rating"
-    app:layout_constraintStart_toEndOf=""
     android:layout_marginStart="5dp"
     android:layout_marginTop="15dp"
         android:visibility="gone"
@@ -206,13 +204,14 @@
     <Spinner
         android:id="@+id/watch_status"
         android:layout_width="match_parent"
-        android:layout_height="30dp"
+        android:layout_height="40dp"
         android:entries="@array/watch_status"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/text_status_header"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
+        android:layout_marginTop="10dp"
         android:background="@drawable/bg_card"
         android:theme="@style/MovieScreenSpinner"
         />
@@ -229,6 +228,7 @@
     app:layout_constraintStart_toStartOf="parent"
     app:icon="@drawable/outline_add_24"
     android:text="@string/add_to_list"
+    app:layout_constraintBottom_toBottomOf="parent"
     />
     <Button
         android:id="@+id/avaliate_button"
@@ -244,6 +244,7 @@
         app:icon="@drawable/star_svg"
         android:text="@string/avaliate_button"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
