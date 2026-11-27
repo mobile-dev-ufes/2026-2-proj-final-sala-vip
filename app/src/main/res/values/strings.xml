@@ -154,4 +154,10 @@
         <item>Português</item>
         <item>Inglês</item>
     </string-array>
+    <string name="conection_error_database">Erro de conexão. Verifique sua internet.</string>
+    <string name="error_user_not_logged">Usuário não está logado.</string>
+    <string name="error_load_profile">Problema ao carregar o perfil.</string>
+    <string name="error_profile_not_found">Perfil não encontrado.</string>
+    <string name="error_http">Erro no servidor: %1$d</string>
+    <string name="error_load_members">Failed to load club members.</string>
 </resources>
