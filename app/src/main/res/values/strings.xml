@@ -12,6 +12,10 @@
     <string name="successful_subscribing">Cadastro realizado com sucesso</string>
     <string name="password_check">Confirme sua senha</string>
     <string name="watchlist_title">Minha lista</string>
+    <string name="watchlist_add_movie">Adicionar filme</string>
+    <string name="watchlist_added">Filme adicionado à lista</string>
+    <string name="error_save_database">Não foi possível salvar. Tente novamente.</string>
+    <string name="error_remove_database">Não foi possível remover o filme.</string>
     <string name="watchlist_want_watch_button">Quero ver -</string>
     <string name="watching_button">Vendo -</string>
     <string name="watched_button">Visto -</string>
@@ -29,6 +33,7 @@
     <string name="button_save_review">Salvar avaliação</string>
     <string name="review_movie_info">%1$d · %2$s</string>
     <string name="review_poster_description">Pôster do filme</string>
+    <string name="stats_title">Estatísticas</string>
     <string name="stats_value_empty">–</string>
     <string name="stats_watched_label">filmes vistos</string>
     <string name="stats_average_label">nota média</string>

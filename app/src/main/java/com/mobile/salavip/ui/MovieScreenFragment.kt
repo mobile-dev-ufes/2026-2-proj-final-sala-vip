@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -51,6 +52,9 @@ class MovieScreenFragment : Fragment() {
             findNavController().navigateUp()
         }
         binding.avaliateButton.setOnClickListener {
+            val movie = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster)
+            movieScreenVm.saveMovie(movie)
+
             val action = MovieScreenFragmentDirections.actionMovieScreenFragmentToReviewFragment(args.poster?:"", args.releaseDate, args.title, args.genres, args.id)
             findNavController().navigate(action)
         }
@@ -64,6 +68,12 @@ class MovieScreenFragment : Fragment() {
             }
             val movie  = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster)
             movieScreenVm.addToWatchList(movie = movie, constant)
+        }
+
+        movieScreenVm.message.observe(viewLifecycleOwner) { messageId ->
+            if (messageId != null) {
+                Toast.makeText(requireContext(), getString(messageId), Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
