@@ -139,6 +139,9 @@
             android:name="voting"
             app:argType="float"
             android:defaultValue="0.0" />
+        <argument
+            android:name="genresIds"
+            app:argType="integer[]" />
     </fragment>
     <fragment
         android:id="@+id/profileFragment"
