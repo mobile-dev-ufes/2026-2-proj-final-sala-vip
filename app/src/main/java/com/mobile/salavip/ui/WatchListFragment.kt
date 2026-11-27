@@ -33,6 +33,7 @@ class WatchListFragment : Fragment(), View.OnClickListener {
         }
 
         val action = WatchListFragmentDirections.actionWatchListFragment3ToMovieScreenFragment(
+            genresIds = movie.genres.toIntArray(),
             id = movie.id,
             title = movie.title,
             releaseDate = movie.releaseDate ?: "",
