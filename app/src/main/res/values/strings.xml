@@ -4,7 +4,7 @@
     <string name="email">Digite o seu e-mail</string>
     <string name="password">Digite a sua senha</string>
     <string name="name">Digite o seu nome</string>
-    <string name="email_value"></string>
+    <string name="email_value">fulano@email.com</string>
     <string name="password_value"></string>
     <string name="login">Entrar</string>
     <string name="subscribe_hint">Não tem conta? Cadastre-se</string>
@@ -144,6 +144,24 @@
     </plurals>
     <string name="no_next_session">Nenhuma sessão agendada</string>
     <string name="error_invalid_code">Código inválido</string>
+    <string name="profile">Perfil</string>
+    <string name="name_value">Fulano</string>
+    <string name="tmdb_warning">ESte app usa a API do TMDB, mas não é endossado nem certificadp por ele</string>
+    <string name="logout">Sair da conta</string>
+    <string name="change_theme"> Tema escuro</string>
+    <string name="notications_on">Lembretes da sessão</string>
+    <string name="language_value">Idioma</string>
+    <string name="initials">ML</string>
+    <string-array name="languages">
+        <item>Português</item>
+        <item>Inglês</item>
+    </string-array>
+    <string name="conection_error_database">Erro de conexão. Verifique sua internet.</string>
+    <string name="error_user_not_logged">Usuário não está logado.</string>
+    <string name="error_load_profile">Problema ao carregar o perfil.</string>
+    <string name="error_profile_not_found">Perfil não encontrado.</string>
+    <string name="error_http">Erro no servidor: %1$d</string>
+    <string name="error_load_members">Failed to load club members.</string>
     <string name="ranking_position">#%1$d</string>
     <string name="rate_session_saved">Nota enviada para o clube</string>
     <string name="rate_session_error_save">Não foi possível enviar a nota</string>

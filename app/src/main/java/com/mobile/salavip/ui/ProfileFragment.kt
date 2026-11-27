@@ -1,0 +1,62 @@
+package com.mobile.salavip.ui
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import com.mobile.salavip.databinding.FragmentProfileBinding
+import com.mobile.salavip.viewModels.ProfileVM
+
+class ProfileFragment : Fragment() {
+    private lateinit var binding: FragmentProfileBinding
+
+    private val profileVm: ProfileVM by viewModels()
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentProfileBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setObservers()
+        profileVm.loadProfile()
+
+        binding.logoutButton.setOnClickListener {
+            profileVm.logout()
+        }
+    }
+
+    private fun setObservers() {
+        profileVm.profile.observe(viewLifecycleOwner) { profile ->
+            binding.textUsername.text = profile.displayName
+            binding.textEmail.text = profile.email
+            binding.textProfileInitials.text = initials(profile.displayName)
+        }
+        profileVm.error.observe(viewLifecycleOwner) { msgRes ->
+            Toast.makeText(requireContext(), msgRes, Toast.LENGTH_SHORT).show()
+        }
+        profileVm.loggedOut.observe(viewLifecycleOwner) { loggedOut ->
+            if (loggedOut == true) {
+                val intent = Intent(requireContext(), AuthActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+            }
+        }
+    }
+    private fun initials(name: String): String {
+        val parts = name.trim().split(" ").filter { it.isNotBlank() }
+        return when {
+            parts.isEmpty() -> ""
+            parts.size == 1 -> parts[0].take(1).uppercase()
+            else -> (parts.first().take(1) + parts.last().take(1)).uppercase()
+        }
+    }
+}

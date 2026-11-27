@@ -24,7 +24,7 @@ class AuthVM(application: Application) : AndroidViewModel(application) {
             _msg.value = Result.failure(Exception("Senhas incompativéis"))
             return
         }
-        authRepository.registerUser(email, password) { result ->
+        authRepository.registerUser(email, password, name) { result ->
             _msg.value = result
         }
     }

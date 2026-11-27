@@ -13,5 +13,6 @@ import com.google.firebase.firestore.DocumentId
  */
 data class UserProfile(
     @DocumentId var uid: String = "",
-    val displayName: String = ""
+    val displayName: String = "",
+    val email: String? = ""
 )

@@ -11,6 +11,7 @@ import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.MovieEntity
+import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.databinding.FragmentMovieScreenBinding
 import com.mobile.salavip.ui.viewHolder.SearchItemVH
 import com.mobile.salavip.viewModels.MovieScreenVM
@@ -54,9 +55,15 @@ class MovieScreenFragment : Fragment() {
             findNavController().navigate(action)
         }
         binding.addToListButton.setOnClickListener {
-            //falta resolver problema da passagem de parâmetro de generos como int
-            //val movie  = MovieEntity(args.id.toLong(), args.)
-            //movieScreenVm.addToWatchList(movie = )
+            val selectedStatus = binding.watchStatus.selectedItem.toString()
+            val constant = when(selectedStatus){
+                R.string.watchlist_status_want_to_watch.toString() -> WatchStatus.WANT_TO_WATCH
+                R.string.watchlist_status_want_to_watch.toString() -> WatchStatus.WATCHING
+                R.string.watchlist_status_watched.toString() -> WatchStatus.WATCHED
+                else -> WatchStatus.WANT_TO_WATCH
+            }
+            val movie  = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster)
+            movieScreenVm.addToWatchList(movie = movie, constant)
         }
     }
 }

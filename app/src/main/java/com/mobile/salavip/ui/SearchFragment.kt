@@ -38,7 +38,7 @@ class SearchFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         adapter.setListener(object : SearchItemListener {
             override fun onClick(m: MovieDto) {
-                val action = SearchFragmentDirections.actionSearchFragmentToMovieScreenFragment(id = m.id, title = m.title, releaseDate = m.releaseDate ?: "",
+                val action = SearchFragmentDirections.actionSearchFragmentToMovieScreenFragment(m.genres.toIntArray(), id = m.id, title = m.title, releaseDate = m.releaseDate ?: "",
                     description = m.description, genres = m.genreNames ?: "", poster = m.posterPath, voting = m.voting)
                 findNavController().navigate(action)
             }
