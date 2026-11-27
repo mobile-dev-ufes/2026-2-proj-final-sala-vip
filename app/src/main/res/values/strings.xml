@@ -160,4 +160,8 @@
     <string name="error_profile_not_found">Perfil não encontrado.</string>
     <string name="error_http">Erro no servidor: %1$d</string>
     <string name="error_load_members">Failed to load club members.</string>
+    <string name="ranking_position">#%1$d</string>
+    <string name="rate_session_saved">Nota enviada para o clube</string>
+    <string name="rate_session_error_save">Não foi possível enviar a nota</string>
+    <string name="rate_session_title">Nota da sessão</string>
 </resources>
