@@ -10,10 +10,14 @@ import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 class AuthRepository {
     private val auth = FirebaseAuth.getInstance()
 
-    fun registerUser(email: String, senha: String, result: (Result<Unit>) -> Unit){
+    private val userRepository = UserRepository()
+
+    fun registerUser(email: String, senha: String,name: String, result: (Result<Unit>) -> Unit){
         auth.createUserWithEmailAndPassword(email, senha).addOnCompleteListener { it ->
                 if (it.isSuccessful) {
-                    result(Result.success(Unit))
+                    userRepository.saveDisplayName(name){ msg ->
+                       result(msg)
+                    }
                 }
 
             }

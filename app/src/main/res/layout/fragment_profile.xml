@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profileFragment"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".ui.ProfileFragment">
+
+
+    <TextView
+        android:id="@+id/profile_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:text="@string/profile"
+        android:textColor="@color/text_primary"
+        android:textSize="25dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/text_profile_initials"
+        android:layout_width="55dp"
+        android:layout_height="55dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_avatar"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/profile_header"
+        tools:text="@string/initials" />
+
+    <TextView
+        android:id="@+id/text_username"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="23dp"
+        android:text="@string/name_value"
+        android:textColor="@color/text_primary"
+        android:textSize="20dp"
+        app:layout_constraintStart_toEndOf="@id/text_profile_initials"
+        app:layout_constraintTop_toBottomOf="@id/profile_header" />
+
+    <TextView
+        android:id="@+id/text_email"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:text="@string/email_value"
+        android:textColor="@color/text_secondary"
+        app:layout_constraintStart_toEndOf="@id/text_profile_initials"
+        app:layout_constraintTop_toBottomOf="@id/text_username" />
+
+    <View
+        android:id="@+id/box_dark_theme"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_card"
+        android:padding="10dp"
+        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintTop_toBottomOf="@id/text_profile_initials" />
+
+    <ImageView
+        android:id="@+id/moon_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:src="@drawable/moon_stars_svgrepo_com"
+        app:layout_constraintBottom_toBottomOf="@id/box_dark_theme"
+        app:layout_constraintStart_toStartOf="@id/box_dark_theme"
+        app:layout_constraintTop_toTopOf="@id/box_dark_theme" />
+
+    <TextView
+        android:id="@+id/dark_theme_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:text="@string/change_theme"
+        android:textColor="@color/text_primary"
+        android:textSize="15dp"
+        app:layout_constraintBottom_toBottomOf="@id/box_dark_theme"
+        app:layout_constraintStart_toEndOf="@id/moon_icon"
+        app:layout_constraintTop_toTopOf="@id/box_dark_theme" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switch_theme"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="15dp"
+        app:layout_constraintBottom_toBottomOf="@id/box_dark_theme"
+        app:layout_constraintEnd_toEndOf="@id/box_dark_theme"
+        app:layout_constraintTop_toTopOf="@id/box_dark_theme"
+        app:thumbTint="@color/white"
+        app:trackTint="@color/red" />
+
+    <View
+        android:id="@+id/box_notification"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_card"
+        android:padding="10dp"
+        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintTop_toBottomOf="@id/box_dark_theme" />
+
+    <ImageView
+        android:id="@+id/bell_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:src="@drawable/bell_alt_svgrepo_com"
+        app:layout_constraintBottom_toBottomOf="@id/box_notification"
+        app:layout_constraintStart_toStartOf="@id/box_notification"
+        app:layout_constraintTop_toTopOf="@id/box_notification" />
+
+    <TextView
+        android:id="@+id/notification_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:text="@string/change_theme"
+        android:textColor="@color/text_primary"
+        android:textSize="15dp"
+        app:layout_constraintBottom_toBottomOf="@id/box_notification"
+        app:layout_constraintStart_toEndOf="@id/bell_icon"
+        app:layout_constraintTop_toTopOf="@id/box_notification" />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switch_notifications"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="15dp"
+        app:layout_constraintBottom_toBottomOf="@id/box_notification"
+        app:layout_constraintEnd_toEndOf="@id/box_notification"
+        app:layout_constraintTop_toTopOf="@id/box_notification"
+        app:thumbTint="@color/white"
+        app:trackTint="@color/red" />
+
+    <View
+        android:id="@+id/box_language"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_card"
+        android:padding="10dp"
+        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintTop_toBottomOf="@id/box_notification" />
+
+    <ImageView
+        android:id="@+id/world_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:src="@drawable/world_svgrepo_com"
+        app:layout_constraintBottom_toBottomOf="@id/box_language"
+        app:layout_constraintStart_toStartOf="@id/box_language"
+        app:layout_constraintTop_toTopOf="@id/box_language" />
+
+    <TextView
+        android:id="@+id/language_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:text="@string/language_value"
+        android:textColor="@color/text_primary"
+        android:textSize="15dp"
+        app:layout_constraintBottom_toBottomOf="@id/box_language"
+        app:layout_constraintStart_toEndOf="@id/world_icon"
+        app:layout_constraintTop_toTopOf="@id/box_language" />
+
+    <Spinner
+        android:id="@+id/language_switcher"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/bg_card"
+        android:entries="@array/languages"
+        android:overlapAnchor="false"
+        android:paddingStart="12dp"
+        android:paddingEnd="32dp"
+        android:popupBackground="@drawable/bg_card"
+        android:spinnerMode="dropdown"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark"
+        app:layout_constraintBottom_toBottomOf="@id/box_language"
+        app:layout_constraintEnd_toEndOf="@id/box_language"
+        app:layout_constraintTop_toTopOf="@id/box_language"
+        app:layout_constraintWidth_percent="0.38" />
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:src="@android:drawable/arrow_down_float"
+        app:layout_constraintBottom_toBottomOf="@id/language_switcher"
+        app:layout_constraintEnd_toEndOf="@id/language_switcher"
+        app:layout_constraintTop_toTopOf="@id/language_switcher"
+        app:tint="@color/text_primary" />
+
+
+    <Button
+        android:id="@+id/logout_button"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="50dp"
+        android:backgroundTint="@color/background"
+        android:text="@string/logout"
+        app:cornerRadius="2dp"
+        app:icon="@drawable/logout_svgrepo_com__1_"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHeight_percent="0.07"
+        app:strokeColor="@color/text_secondary"
+        app:strokeWidth="1dp" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
