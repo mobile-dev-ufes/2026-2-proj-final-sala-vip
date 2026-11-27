@@ -21,14 +21,24 @@ class DiaryRepository(context: Context) {
 
     private val movieDao = database.movieDAO()
 
-    fun addToWatchList(movie: MovieEntity, status: WatchStatus) {
-        movieDao.insert(movie)
-        val watchList = WatchListEntity(movie.id, status, addedAt = System.currentTimeMillis())
-        watchListDao.insert(watchList)
+    fun addToWatchList(movie: MovieEntity, status: WatchStatus, onSuccess: () -> Unit, onFailure: () -> Unit) {
+        try {
+            movieDao.insert(movie)
+            val watchList = WatchListEntity(movie.id, status, addedAt = System.currentTimeMillis())
+            watchListDao.insert(watchList)
+            onSuccess()
+        } catch (e: Exception) {
+            onFailure()
+        }
     }
 
-    fun removeFromWatchList(movieId: Long) {
-        watchListDao.deleteByMovieId(movieId)
+    fun removeFromWatchList(movieId: Long, onSuccess: () -> Unit, onFailure: () -> Unit) {
+        try {
+            watchListDao.deleteByMovieId(movieId)
+            onSuccess()
+        } catch (e: Exception) {
+            onFailure()
+        }
     }
 
     fun getWatchListEntry(movieId: Long): LiveData<WatchListEntity?> {
@@ -39,12 +49,23 @@ class DiaryRepository(context: Context) {
        return watchListDao.getWatchListByStatus(status)
     }
 
-    fun saveReview(movieId: Long,rating: Float,comment: String?,watchedAt: LocalDate = LocalDate.now()){
-        val review = ReviewEntity(movieId,rating,comment,watchedAt)
-        val watchList = WatchListEntity(movieId, WatchStatus.WATCHED,addedAt = System.currentTimeMillis())
-
-        reviewDao.insert(review)
-        watchListDao.insert(watchList)
+    fun saveReview(
+        movieId: Long,
+        rating: Float,
+        comment: String?,
+        watchedAt: LocalDate = LocalDate.now(),
+        onSuccess: () -> Unit,
+        onFailure: () -> Unit
+    ) {
+        try {
+            val review = ReviewEntity(movieId, rating, comment, watchedAt)
+            val watchList = WatchListEntity(movieId, WatchStatus.WATCHED, addedAt = System.currentTimeMillis())
+            reviewDao.insert(review)
+            watchListDao.insert(watchList)
+            onSuccess()
+        } catch (e: Exception) {
+            onFailure()
+        }
     }
 
     fun getReview(movieId: Long): LiveData<ReviewEntity?>{
@@ -73,6 +94,15 @@ class DiaryRepository(context: Context) {
 
     fun getReviewedMovies():LiveData<List<MovieEntity>>{
         return reviewDao.getReviewedMovies()
+    }
+
+    fun saveMovie(movie: MovieEntity, onSuccess: () -> Unit, onFailure: () -> Unit) {
+        try {
+            movieDao.insert(movie)
+            onSuccess()
+        } catch (e: Exception) {
+            onFailure()
+        }
     }
 
 }

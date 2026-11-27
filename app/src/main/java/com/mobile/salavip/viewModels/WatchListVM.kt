@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.switchMap
+import com.mobile.salavip.R
 import com.mobile.salavip.data.model.WatchListItem
 import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.data.repository.DiaryRepository
@@ -14,6 +15,9 @@ class WatchListVM(application: Application) : AndroidViewModel(application) {
     private val diaryRepository = DiaryRepository(application)
     private val _selectedStatus = MutableLiveData<WatchStatus>(WatchStatus.WANT_TO_WATCH)
     val selectedStatus:LiveData<WatchStatus> = _selectedStatus
+
+    private val _error = MutableLiveData<Int?>()
+    val error: LiveData<Int?> = _error
 
     val wantToWatchCount = diaryRepository.countByStatus(WatchStatus.WANT_TO_WATCH)
     val watchingCount = diaryRepository.countByStatus(WatchStatus.WATCHING)
@@ -28,7 +32,10 @@ class WatchListVM(application: Application) : AndroidViewModel(application) {
     }
 
     fun removeFromWatchList(movieId: Long) {
-        diaryRepository.removeFromWatchList(movieId)
+        diaryRepository.removeFromWatchList(movieId,
+            onSuccess = { },
+            onFailure = { _error.value = R.string.error_remove_database }
+        )
     }
 
 

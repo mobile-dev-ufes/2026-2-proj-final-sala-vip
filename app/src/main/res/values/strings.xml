@@ -13,6 +13,9 @@
     <string name="password_check">Confirme sua senha</string>
     <string name="watchlist_title">Minha lista</string>
     <string name="watchlist_add_movie">Adicionar filme</string>
+    <string name="watchlist_added">Filme adicionado à lista</string>
+    <string name="error_save_database">Não foi possível salvar. Tente novamente.</string>
+    <string name="error_remove_database">Não foi possível remover o filme.</string>
     <string name="watchlist_want_watch_button">Quero ver -</string>
     <string name="watching_button">Vendo -</string>
     <string name="watched_button">Visto -</string>

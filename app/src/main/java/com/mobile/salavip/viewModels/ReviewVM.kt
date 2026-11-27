@@ -35,7 +35,9 @@ class ReviewVM(application: Application) : AndroidViewModel(application) {
             return
         }
         _error.value = null
-        diaryRepository.saveReview(movieId, rating, comment?.ifBlank { null }, watchedAt)
-        _saved.value = true
+        diaryRepository.saveReview(movieId, rating, comment?.ifBlank { null }, watchedAt,
+            onSuccess = { _saved.value = true },
+            onFailure = { _error.value = R.string.error_save_database }
+        )
     }
 }
