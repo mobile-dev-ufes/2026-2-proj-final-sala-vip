@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -45,7 +46,16 @@ class AddSuggestionFragment : Fragment() {
 
         adapter.setListener(object : SearchItemListener {
             override fun onClick(m: MovieDto) {
-                sessionVM.suggest(clubId, sessionId, m)
+                val year = m.releaseDate?.take(4)
+                val name = if (year.isNullOrEmpty()) m.title else "${m.title} ($year)"
+                AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.suggest_confirm_title)
+                    .setMessage(getString(R.string.suggest_confirm_message, name))
+                    .setPositiveButton(R.string.suggest_confirm_yes) { _, _ ->
+                        sessionVM.suggest(clubId, sessionId, m)
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
             }
         })
         binding.recyclerResults.layoutManager = LinearLayoutManager(requireContext())

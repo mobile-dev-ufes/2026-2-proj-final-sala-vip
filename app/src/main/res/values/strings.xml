@@ -166,5 +166,9 @@
     <string name="no_open_session">Nenhuma sessão aberta</string>
     <string name="no_open_session_hint">Marque uma data e deixe o clube votar no filme</string>
     <string name="new_session_btn">Nova sessão</string>
+    <string name="suggest_hint">Toque em um filme para sugerir</string>
+    <string name="suggest_confirm_title">Sugerir este filme?</string>
+    <string name="suggest_confirm_message">Adicionar “%1$s” às sugestões da sessão?</string>
+    <string name="suggest_confirm_yes">Sugerir</string>
 
 </resources>
