@@ -10,7 +10,6 @@ import com.mobile.salavip.data.model.MovieEntity
 import com.mobile.salavip.data.model.RatingCount
 import com.mobile.salavip.data.model.ReviewEntity
 
-
 @Dao
 interface ReviewDao {
 
@@ -20,18 +19,18 @@ interface ReviewDao {
     @Delete
     fun delete(review: ReviewEntity)
 
-    @Query("SELECT * FROM review WHERE movieId = :movieId")
-    fun getReviewByMovieId(movieId: Long): LiveData<ReviewEntity?>
+    @Query("SELECT * FROM review WHERE userId = :userId AND movieId = :movieId")
+    fun getReviewByMovieId(userId: String, movieId: Long): LiveData<ReviewEntity?>
 
-    @Query("SELECT COUNT(*) FROM review")
-    fun countReviews(): LiveData<Int>
+    @Query("SELECT COUNT(*) FROM review WHERE userId = :userId")
+    fun countReviews(userId: String): LiveData<Int>
 
-    @Query("SELECT AVG(rating) FROM review")
-    fun averageRating():LiveData<Double?>
+    @Query("SELECT AVG(rating) FROM review WHERE userId = :userId")
+    fun averageRating(userId: String): LiveData<Double?>
 
-    @Query("SELECT rating,COUNT(movieId) AS total FROM review GROUP BY rating ORDER BY rating ASC")
-    fun ratingDistribution(): LiveData<List<RatingCount>>
+    @Query("SELECT rating, COUNT(movieId) AS total FROM review WHERE userId = :userId GROUP BY rating ORDER BY rating ASC")
+    fun ratingDistribution(userId: String): LiveData<List<RatingCount>>
 
-    @Query("SELECT m.* FROM review r INNER JOIN movie m ON m.id = r.movieId")
-    fun getReviewedMovies(): LiveData<List<MovieEntity>>
+    @Query("SELECT m.* FROM review r INNER JOIN movie m ON m.id = r.movieId WHERE r.userId = :userId")
+    fun getReviewedMovies(userId: String): LiveData<List<MovieEntity>>
 }
