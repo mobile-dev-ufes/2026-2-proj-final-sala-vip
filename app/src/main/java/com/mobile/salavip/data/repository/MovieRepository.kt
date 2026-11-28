@@ -2,26 +2,31 @@ package com.mobile.salavip.data.repository
 
 import android.util.Log
 import android.content.Context
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
+import android.os.Handler
+import android.os.Looper
 import com.mobile.salavip.R
 import com.mobile.salavip.data.client.RetrofitClient
 import com.mobile.salavip.data.model.response.Genres
 import com.mobile.salavip.data.model.response.GenresDto
 import com.mobile.salavip.data.model.response.MovieDto
 import com.mobile.salavip.data.model.response.MovieResponse
+import com.mobile.salavip.data.model.toDto
+import com.mobile.salavip.data.model.toEntity
+import com.mobile.salavip.data.room.AppDatabase
 import com.mobile.salavip.data.service.TmdbService
-import org.intellij.lang.annotations.Language
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import java.util.concurrent.Executors
 import kotlin.collections.emptyMap
 
-class MovieRepository(context: Context) {
-    private val db = FirebaseFirestore.getInstance()
-    private val auth = FirebaseAuth.getInstance()
+class MovieRepository(private val context: Context) {
+
     private val service = RetrofitClient.createService(TmdbService::class.java)
 
+    private val movieDao = AppDatabase.getDatabase(context).movieDAO()
+    private val diskIO = Executors.newSingleThreadExecutor()
+    private val mainThread = Handler(Looper.getMainLooper())
 
     fun getMoviesFromTMDB(page: Int = 1, language: String = "pt-BR", onSucesso: (List<MovieDto>) -> Unit,
                           onErro: (String) -> Unit){
@@ -35,8 +40,7 @@ class MovieRepository(context: Context) {
                 }
             }
             override fun onFailure(call: Call<MovieResponse>, t: Throwable) {
-                onErro(R.string.conection_error.toString())
-                Log.e("RetrofitDebug", "Erro: ${t.message}", t)
+                onErro(context.getString(R.string.conection_error))
             }
         })
     }
@@ -69,6 +73,9 @@ class MovieRepository(context: Context) {
 
                         movie.copy(genreNames = foundGenres)
                     }
+                    diskIO.execute {
+                        movieDao.insertAll(genredMovies.map { it.toEntity() })
+                    }
 
                     onSucesso(genredMovies)
 
@@ -77,9 +84,22 @@ class MovieRepository(context: Context) {
                 }
             }
             override fun onFailure(call: Call<MovieResponse>, t: Throwable) {
-                onErro(R.string.conection_error.toString())
-                Log.e("RetrofitDebug", "Erro: ${t.message}", t)
+                if(page == 1){
+                    diskIO.execute {
+                        val cached = movieDao.searchMoviesSync(query)
+                        mainThread.post {
+                            if (cached.isNotEmpty()) {
+                                onSucesso(cached.map { it.toDto() })
+                            } else {
+                                onErro(context.getString(R.string.conection_error))
+                            }
+                        }
+                    }
+                } else {
+                    onErro(context.getString(R.string.conection_error))
+                }
             }
+
         })
     }
 
@@ -101,7 +121,7 @@ class MovieRepository(context: Context) {
                 }
             }
             override fun onFailure(call: Call<Genres>, t: Throwable) {
-                onErro(R.string.conection_error.toString())
+                onErro(context.getString(R.string.conection_error))
                 Log.e("RetrofitDebug", "Erro: ${t.message}", t)
             }
         })

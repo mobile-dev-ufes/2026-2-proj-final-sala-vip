@@ -76,7 +76,7 @@ class WatchListFragment : Fragment(), View.OnClickListener {
         } else if (v.id == binding.buttonWatched.id) {
             watchListVM.selectStatus(WatchStatus.WATCHED)
         } else if (v.id == binding.buttonAddMovie.id) {
-            findNavController().navigate(R.id.action_watchListFragment3_to_searchFragment)
+            findNavController().navigateUp()
         }
     }
 

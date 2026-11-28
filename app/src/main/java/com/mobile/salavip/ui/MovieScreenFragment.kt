@@ -15,6 +15,7 @@ import com.mobile.salavip.data.model.MovieEntity
 import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.databinding.FragmentMovieScreenBinding
 import com.mobile.salavip.ui.viewHolder.SearchItemVH
+import com.mobile.salavip.util.GenreNames
 import com.mobile.salavip.viewModels.MovieScreenVM
 import com.mobile.salavip.viewModels.ReviewVM
 
@@ -52,7 +53,8 @@ class MovieScreenFragment : Fragment() {
             findNavController().navigateUp()
         }
         binding.avaliateButton.setOnClickListener {
-            val movie = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster)
+            val movie = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster,
+                args.genres)
             movieScreenVm.saveMovie(movie)
 
             val action = MovieScreenFragmentDirections.actionMovieScreenFragmentToReviewFragment(args.poster?:"", args.releaseDate, args.title, args.genres, args.id)
@@ -66,14 +68,16 @@ class MovieScreenFragment : Fragment() {
                 R.string.watchlist_status_watched.toString() -> WatchStatus.WATCHED
                 else -> WatchStatus.WANT_TO_WATCH
             }
-            val movie  = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster)
+            val movie  = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster, args.genres)
             movieScreenVm.addToWatchList(movie = movie, constant)
         }
 
-        movieScreenVm.message.observe(viewLifecycleOwner) { messageId ->
-            if (messageId != null) {
-                Toast.makeText(requireContext(), getString(messageId), Toast.LENGTH_SHORT).show()
+        }
+        fun setObservers(){
+            movieScreenVm.message.observe(viewLifecycleOwner) { messageId ->
+                if (messageId != null) {
+                    Toast.makeText(requireContext(), getString(messageId), Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
-}
