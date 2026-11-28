@@ -33,4 +33,7 @@ interface ReviewDao {
 
     @Query("SELECT m.* FROM review r INNER JOIN movie m ON m.id = r.movieId WHERE r.userId = :userId")
     fun getReviewedMovies(userId: String): LiveData<List<MovieEntity>>
+
+    @Query("DELETE FROM review WHERE userId = :userId AND movieId = :movieId")
+    fun deleteByMovieId(userId: String, movieId: Long)
 }

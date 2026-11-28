@@ -39,6 +39,7 @@ class DiaryRepository(context: Context) {
     fun removeFromWatchList(movieId: Long, onSuccess: () -> Unit, onFailure: () -> Unit) {
         try {
             watchListDao.deleteByMovieId(userId, movieId)
+            reviewDao.deleteByMovieId(userId, movieId)
             onSuccess()
         } catch (e: Exception) {
             onFailure()
@@ -47,10 +48,6 @@ class DiaryRepository(context: Context) {
 
     fun getWatchListEntry(movieId: Long): LiveData<WatchListEntity?> {
         return watchListDao.getEntryByMovieId(userId, movieId)
-    }
-
-    fun getWatchListByStatus(status: WatchStatus): LiveData<List<WatchListItem>>{
-       return watchListDao.getWatchListByStatus(userId, status)
     }
 
     fun saveReview(
@@ -108,5 +105,9 @@ class DiaryRepository(context: Context) {
             onFailure()
         }
     }
+    fun getWatchListByStringAndStatus(status: WatchStatus, string: String): LiveData<List<WatchListItem>> {
+        return watchListDao.getWatchListByStringAndStatus(userId, status, string)
+    }
+
 
 }

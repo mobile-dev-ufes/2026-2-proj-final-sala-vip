@@ -172,4 +172,10 @@
     <string name="empty_search">Busca vazia! Digite algo.</string>
     <string name="missing_fields_error">Preencha todos os campos</string>
     <string name="incompatible_passwords_error"> Senhas incompativéis</string>
+    <string name="watchlist_search_hint">busque pelo nome</string>
+    <string name="watchlist_remove_title">Remover filme</string>
+    <string name="watchlist_remove_message">Remover %1$s da sua lista? A sua avaliação deste filme também será apagada.</string>
+    <string name="watchlist_remove_confirm">Remover</string>
+    <string name="cancel">Cancelar</string>
+    <string name="watchlist_removed">Filme removido com sucesso</string>
 </resources>
