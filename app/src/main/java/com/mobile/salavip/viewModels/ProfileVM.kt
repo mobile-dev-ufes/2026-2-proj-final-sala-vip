@@ -13,8 +13,8 @@ import com.mobile.salavip.data.repository.SettingsRepository
 import com.mobile.salavip.data.repository.UserRepository
 
 class ProfileVM(application: Application) : AndroidViewModel(application) {
-    private val userRepository = UserRepository()
-    private val authRepository = AuthRepository()
+    private val userRepository = UserRepository(application)
+    private val authRepository = AuthRepository(application)
 
     private val _profile = MutableLiveData<UserProfile>()
     val profile: LiveData<UserProfile> get() = _profile

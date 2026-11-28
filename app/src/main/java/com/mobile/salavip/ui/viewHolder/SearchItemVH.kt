@@ -5,9 +5,9 @@ import com.bumptech.glide.Glide
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.response.MovieDto
 import com.mobile.salavip.databinding.ItemResultSearchBinding
-import com.mobile.salavip.ui.listener.SearchItemListener
 
-class SearchItemVH(private val binding: ItemResultSearchBinding, private val listener: SearchItemListener) : RecyclerView.ViewHolder(binding.root){
+
+class SearchItemVH(private val binding: ItemResultSearchBinding,  private val onClick: (MovieDto) -> Unit) : RecyclerView.ViewHolder(binding.root){
 
     fun bindVH(searchMovie: MovieDto){
         binding.textMovieName.text = searchMovie.title
@@ -20,7 +20,7 @@ class SearchItemVH(private val binding: ItemResultSearchBinding, private val lis
             .error(R.drawable.ic_launcher_background)
             .into(binding.imageMoviePoster)
         binding.root.setOnClickListener {
-            listener.onClick(searchMovie)
+            onClick(searchMovie)
         }
 
     }

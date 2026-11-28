@@ -28,29 +28,18 @@ class MovieRepository(private val context: Context) {
     private val diskIO = Executors.newSingleThreadExecutor()
     private val mainThread = Handler(Looper.getMainLooper())
 
-    fun getMoviesFromTMDB(page: Int = 1, language: String = "pt-BR", onSucesso: (List<MovieDto>) -> Unit,
-                          onErro: (String) -> Unit){
-        service.getMovies(false, false,  language, page).enqueue(object : Callback<MovieResponse> {
-            override fun onResponse(call: Call<MovieResponse>, response: Response<MovieResponse>) {
-                val novos = response.body()?.movies
-                if (response.isSuccessful && novos != null) {
-                    onSucesso(novos)
-                } else {
-                    onErro("Erro HTTP: ${response.code()}")
-                }
-            }
-            override fun onFailure(call: Call<MovieResponse>, t: Throwable) {
-                onErro(context.getString(R.string.conection_error))
-            }
-        })
+    private val settingsRepository = SettingsRepository(context)
+    private fun currentLanguage() = when(settingsRepository.language()){
+        ("pt") -> "pt-BR"
+        ("en") -> "en-US"
+        else -> "pt-BR"
     }
-
-    fun getMoviesFromSearch(query: String, page: Int, language: String = "pt-BR",  onSucesso: (List<MovieDto>) -> Unit,
+    fun getMoviesFromSearch(query: String, page: Int, language: String = currentLanguage(),  onSucesso: (List<MovieDto>) -> Unit,
                             onErro: (String) -> Unit) {
         getGenres(
             language = language,
-            onSucesso = { listaGeneros ->
-                val mapa = listaGeneros.associateBy { it.id }
+            onSucesso = { genreList ->
+                val mapa = genreList.associateBy { it.id }
                 executeSearch(query, page, language, mapa, onSucesso, onErro)
             },
             onErro = {
@@ -58,7 +47,7 @@ class MovieRepository(private val context: Context) {
             }
         )
     }
-    fun executeSearch(query: String,page: Int = 1, language: String = "pt-BR", genreMap: Map<Long, GenresDto>,onSucesso: (List<MovieDto>) -> Unit,
+    fun executeSearch(query: String,page: Int = 1, language: String =currentLanguage(), genreMap: Map<Long, GenresDto>,onSucesso: (List<MovieDto>) -> Unit,
                           onErro: (String) -> Unit){
         service.getMoviesFromQuery(query,  language, page).enqueue(object : Callback<MovieResponse> {
             override fun onResponse(call: Call<MovieResponse>, response: Response<MovieResponse>) {
@@ -80,7 +69,7 @@ class MovieRepository(private val context: Context) {
                     onSucesso(genredMovies)
 
                 } else {
-                    onErro("Erro HTTP: ${response.code()}")
+                    onErro(context.getString(R.string.error_http, response.code()))
                 }
             }
             override fun onFailure(call: Call<MovieResponse>, t: Throwable) {
@@ -103,26 +92,25 @@ class MovieRepository(private val context: Context) {
         })
     }
 
-    fun getGenres(language: String = "pt-BR", onSucesso: (List<GenresDto>) -> Unit,
+    fun getGenres(language: String = currentLanguage(), onSucesso: (List<GenresDto>) -> Unit,
                   onErro: (String) -> Unit){
 
-        cachedGenres?.let { mapa ->
-            onSucesso(mapa.values.toList())
+        cachedGenres?.let { map ->
+            onSucesso(map.values.toList())
             return
         }
         service.getMovieGenres( language).enqueue(object : Callback<Genres> {
             override fun onResponse(call: Call<Genres>, response: Response<Genres>) {
-                val novos = response.body()?.genres
-                if (response.isSuccessful && novos != null) {
-                    cachedGenres = novos.associateBy { it.id }
-                    onSucesso(novos)
+                val new = response.body()?.genres
+                if (response.isSuccessful && new != null) {
+                    cachedGenres = new.associateBy { it.id }
+                    onSucesso(new)
                 } else {
-                    onErro("Erro HTTP: ${response.code()}")
+                    onErro(context.getString(R.string.error_http, response.code()))
                 }
             }
             override fun onFailure(call: Call<Genres>, t: Throwable) {
                 onErro(context.getString(R.string.conection_error))
-                Log.e("RetrofitDebug", "Erro: ${t.message}", t)
             }
         })
     }
