@@ -39,24 +39,24 @@ class LoginFragment : Fragment(){
             Toast.makeText(requireContext(), "Login realizado com sucesso", Toast.LENGTH_SHORT).show()
             val intent = Intent(requireContext(), MainActivity::class.java)
             startActivity(intent)
-            true
+            requireActivity().finish()
         }
-        binding!!.loginButton.setOnClickListener {
+        binding.loginButton.setOnClickListener {
             viewModel.loginUser(binding.emailBox.text.toString(), binding.passwordBox.text.toString())
         }
-        binding!!.subscribeHint.setOnClickListener({
+        binding.subscribeHint.setOnClickListener({
             findNavController().navigate(R.id.action_loginFragment_to_subscribeFragment)
         })
 
 
     }
     private fun observeViewModel() {
-        viewModel.msg.observe(this) { resultado ->
+        viewModel.msg.observe(viewLifecycleOwner) { resultado ->
             resultado.onSuccess {
                 Toast.makeText(requireContext(), "Login realizado com sucesso", Toast.LENGTH_SHORT).show()
                 val intent = Intent(requireContext(), MainActivity::class.java)
                 startActivity(intent)
-                true
+                requireActivity().finish()
 
             }.onFailure { erro ->
                 Toast.makeText(requireContext(), erro.message, Toast.LENGTH_SHORT).show()
