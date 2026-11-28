@@ -8,6 +8,7 @@ import androidx.lifecycle.application
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.response.MovieDto
 import com.mobile.salavip.data.repository.MovieRepository
+import com.mobile.salavip.data.repository.SettingsRepository
 
 class SearchVM(application: Application) : AndroidViewModel(application) {
 
@@ -32,8 +33,15 @@ class SearchVM(application: Application) : AndroidViewModel(application) {
     private val _loading = MutableLiveData<Boolean>()
 
     val loading: LiveData<Boolean> get() = _loading
+    private val settingsRepository = SettingsRepository(application)
 
-    fun searchMoviesWithString(query: String, language: String = "pt-BR", page: Int = 1 ){
+    private fun currentLanguage() = when(settingsRepository.language()){
+        ("pt") -> "pt-BR"
+        ("en") -> "en-US"
+        else -> "pt-BR"
+    }
+
+    fun searchMoviesWithString(query: String, language: String = currentLanguage() , page: Int = 1 ){
         if(query.isEmpty()){
             _msg.value = application.getString(R.string.empty_search)
         }
@@ -52,7 +60,7 @@ class SearchVM(application: Application) : AndroidViewModel(application) {
                 })
         }
     }
-    fun searchMoreMoviesWithString(query: String, language: String = "pt-BR", page: Int = 1 ){
+    fun searchMoreMoviesWithString(query: String, language: String = currentLanguage() , page: Int = 1 ){
 
         if(query.isEmpty()){
             _msg.value = application.getString(R.string.empty_search)

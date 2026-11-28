@@ -15,7 +15,7 @@ class AuthVM(application: Application) : AndroidViewModel(application) {
 
     val msg : LiveData<Result<Unit>> get() = _msg
 
-    private var authRepository = AuthRepository()
+    private var authRepository = AuthRepository(application)
     fun subscribeUser(name: String, email: String, password: String, checkPassword: String){
         if (email.isBlank() || password.isBlank() || name.isBlank() || checkPassword.isBlank()) {
             _msg.value = Result.failure(Exception(application.getString(R.string.missing_fields_error)))

@@ -1,5 +1,6 @@
 package com.mobile.salavip.data.repository
 
+import android.content.Context
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldPath
@@ -8,7 +9,7 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.UserProfile
 
-class UserRepository {
+class UserRepository(private val context: Context){
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 
@@ -16,7 +17,7 @@ class UserRepository {
     fun saveDisplayName(displayName: String, result: (Result<Unit>) -> Unit) {
         val currUserId = auth.currentUser?.uid
         if (currUserId == null) {
-            result(Result.failure(Exception("Usuário não está logado")))
+            result(Result.failure(Exception(context.getString(R.string.not_logged_in_exception))))
             return
         }
         val userMap = hashMapOf("displayName" to displayName)
@@ -25,7 +26,7 @@ class UserRepository {
             .set(userMap)
             .addOnSuccessListener { result(Result.success(Unit)) }
             .addOnFailureListener {
-                result(Result.failure(Exception("Conta criada, mas não foi possível salvar o nome")))
+                result(Result.failure(Exception(context.getString(R.string.unable_to_save_name_exception))))
             }
     }
 
@@ -44,7 +45,6 @@ class UserRepository {
         return db.collection("users").document(currUserId)
             .addSnapshotListener { snapshot, error ->
                 if (error != null) {
-                    Log.e("UserRepository", "Erro ao carregar perfil", error)
                     onError(R.string.error_load_profile)
                     return@addSnapshotListener
                 }

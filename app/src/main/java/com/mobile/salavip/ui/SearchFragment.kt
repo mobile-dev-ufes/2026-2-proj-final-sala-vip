@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobile.salavip.data.model.response.MovieDto
 import com.mobile.salavip.databinding.FragmentSearchBinding
 import com.mobile.salavip.ui.adapter.SearchItemAdapter
-import com.mobile.salavip.ui.listener.SearchItemListener
 import com.mobile.salavip.viewModels.SearchVM
 import kotlin.getValue
 
@@ -21,8 +20,7 @@ class SearchFragment : Fragment() {
 
     private val viewModel: SearchVM by viewModels();
 
-    private val adapter: SearchItemAdapter = SearchItemAdapter()
-
+    private val adapter = SearchItemAdapter(onClick = {item -> onClick(item)})
 
 
     override fun onCreateView(
@@ -37,13 +35,6 @@ class SearchFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        adapter.setListener(object : SearchItemListener {
-            override fun onClick(m: MovieDto) {
-                val action = SearchFragmentDirections.actionSearchFragmentToMovieScreenFragment(m.genres.toIntArray(), id = m.id, title = m.title, releaseDate = m.releaseDate ?: "",
-                    description = m.description, genres = m.genreNames ?: "", poster = m.posterPath, voting = m.voting)
-                findNavController().navigate(action)
-            }
-        })
         binding.recyclerSearch.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerSearch.adapter = adapter
         binding.btnSearch.setOnClickListener {
@@ -86,5 +77,10 @@ class SearchFragment : Fragment() {
             Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
 
         }
+    }
+    fun onClick(m: MovieDto) {
+        val action = SearchFragmentDirections.actionSearchFragmentToMovieScreenFragment(m.genres.toIntArray(), id = m.id, title = m.title, releaseDate = m.releaseDate ?: "",
+            description = m.description, genres = m.genreNames ?: "", poster = m.posterPath, voting = m.voting)
+        findNavController().navigate(action)
     }
 }

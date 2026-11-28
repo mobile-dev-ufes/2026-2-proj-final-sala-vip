@@ -179,4 +179,13 @@
     <string name="watchlist_remove_confirm">Remover</string>
     <string name="cancel">Cancelar</string>
     <string name="watchlist_removed">Filme removido com sucesso</string>
+    <string name ="invalid_credentials_exception">Digite um email válido</string>
+    <string name = "weak_password_exception"> Digite uma senha com no mínimo 6 caracteres</string>
+    <string name="user_collision_exception"> Este e-mail já foi cadastrado</string>
+    <string name="network_exception">Falha ao conectar com a internet</string>
+    <string name="auth_else">Houve algum problema no cadastro"</string>
+    <string name="invalid_user_exception">Este usuário não existe</string>
+    <string name="login_else">Houve algum problema no login, tente novamente</string>
+    <string name="not_logged_in_exception">Usuário não está logado</string>
+    <string name="unable_to_save_name_exception">Conta criada, mas não foi possível salvar o nome</string>
 </resources>
