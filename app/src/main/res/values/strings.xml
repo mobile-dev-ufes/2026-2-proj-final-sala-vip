@@ -115,7 +115,7 @@
     <string name="notification_name">Notificação Sala Vip</string>
     <string name="notification_description">Lembretes de sessões de cinema do clube</string>
     <string name="notification_title">Lembrete de sessão do clube</string>
-    <string name="notification_text">A sessão \"%1$s\" começa em 2 horas</string>
+    <string name="notification_text">%1$s começa em 2 horas</string>
     <string name="genre_action">Ação</string>
     <string name="genre_adventure">Aventura</string>
     <string name="genre_animation">Animação</string>
