@@ -71,6 +71,7 @@ class MovieScreenFragment : Fragment() {
             val movie  = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster, args.genres)
             movieScreenVm.addToWatchList(movie = movie, constant)
         }
+        setObservers()
 
         }
         fun setObservers(){

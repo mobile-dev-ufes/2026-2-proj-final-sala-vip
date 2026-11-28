@@ -28,9 +28,16 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setObservers()
         profileVm.loadProfile()
-
+        binding.switchTheme.isChecked = profileVm.isDark.value ?: true
+        binding.switchTheme.setOnCheckedChangeListener { _, bool ->
+            profileVm.SwitchTheme(bool)
+        }
         binding.logoutButton.setOnClickListener {
             profileVm.logout()
+        }
+        binding.switchNotifications.isChecked = profileVm.notifications.value ?: true
+        binding.switchNotifications.setOnCheckedChangeListener { _, bool ->
+            profileVm.setNotifications(bool)
         }
     }
 

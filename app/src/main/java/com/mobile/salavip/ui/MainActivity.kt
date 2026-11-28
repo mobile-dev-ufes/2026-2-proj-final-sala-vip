@@ -44,8 +44,8 @@ class MainActivity : AppCompatActivity() {
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHost.navController
         binding.bottomNav.setupWithNavController(navController)
-        binding.bottomNav.itemIconTintList = null
         binding.bottomNav.isItemActiveIndicatorEnabled = false
+
 
         val abas = setOf(
             R.id.watchListFragment3,

@@ -129,7 +129,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:text="@string/change_theme"
+        android:text="@string/notications_on"
         android:textColor="@color/text_primary"
         android:textSize="15dp"
         app:layout_constraintBottom_toBottomOf="@id/box_notification"
@@ -193,12 +193,11 @@
         android:paddingEnd="32dp"
         android:popupBackground="@drawable/bg_card"
         android:spinnerMode="dropdown"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark"
+        android:theme="@style/ThemeOverlay.App.Spinner"
         app:layout_constraintBottom_toBottomOf="@id/box_language"
         app:layout_constraintEnd_toEndOf="@id/box_language"
         app:layout_constraintTop_toTopOf="@id/box_language"
         app:layout_constraintWidth_percent="0.38" />
-
     <ImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -221,7 +220,9 @@
         android:layout_marginBottom="50dp"
         android:backgroundTint="@color/background"
         android:text="@string/logout"
+        android:textColor="@color/text_primary"
         app:cornerRadius="2dp"
+        app:iconTint="@color/icon_default"
         app:icon="@drawable/logout_svgrepo_com__1_"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintHeight_percent="0.07"
