@@ -32,7 +32,8 @@ interface WatchListDao {
         "SELECT m.*, w.status FROM watch_list w " +
                 "INNER JOIN movie m ON m.id = w.movieId " +
                 "WHERE w.userId = :userId AND w.status = :status " +
+                "AND m.title LIKE '%' || :string || '%' " +
                 "ORDER BY w.addedAt DESC"
     )
-    fun getWatchListByStatus(userId: String, status: WatchStatus): LiveData<List<WatchListItem>>
+    fun getWatchListByStringAndStatus(userId: String, status: WatchStatus, string: String): LiveData<List<WatchListItem>>
 }

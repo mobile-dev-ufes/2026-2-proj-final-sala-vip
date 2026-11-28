@@ -13,7 +13,7 @@ import com.mobile.salavip.data.model.ReviewEntity
 import com.mobile.salavip.data.model.WatchListEntity
 
 
-@Database(entities = [ReviewEntity::class, WatchListEntity::class, MovieEntity::class], version = 3)
+@Database(entities = [ReviewEntity::class, WatchListEntity::class, MovieEntity::class], version = 5)
 @TypeConverters(Converters::class)
 abstract class AppDatabase(): RoomDatabase() {
     abstract fun reviewDAO(): ReviewDao
