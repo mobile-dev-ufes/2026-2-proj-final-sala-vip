@@ -15,6 +15,7 @@ import com.mobile.salavip.data.model.Suggestion
 import com.mobile.salavip.data.model.response.MovieDto
 import com.mobile.salavip.data.repository.ClubRepository
 import com.mobile.salavip.data.repository.SessionRepository
+import com.mobile.salavip.notification.ReminderScheduler
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -101,7 +102,10 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         sessionRepository.createSession(clubId, title, timestamp) { result ->
             _creating.value = false
             result
-                .onSuccess { _created.value = true }
+                .onSuccess { session ->
+                    ReminderScheduler.schedule(getApplication(), session)
+                    _created.value = true
+                }
                 .onFailure { e ->
                     val err = (e as? DataException)?.error
                     _createError.value =
@@ -117,7 +121,12 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         if (sessionListener != null) return
         sessionListener = sessionRepository.observeSession(clubId) { result ->
             result
-                .onSuccess { _session.value = it }
+                .onSuccess { session ->
+                    _session.value = session
+                    if (session != null) {
+                        ReminderScheduler.schedule(getApplication(), session)
+                    }
+                }
                 .onFailure { _loadError.value = (it as? DataException)?.error.toMessageRes() }
         }
         clubListener = clubRepository.observeClub(clubId) { result ->

@@ -119,6 +119,8 @@ class SessionRepository {
         TODO("")
     }
 
+    //Ao encerrar a sessão, chama ReminderScheduler.cancel(getApplication(), sessionId) no VM
+    //para cancelar a notificação
     fun closeSession(clubId: String, sessionId: String, result: (Result<Session>) -> Unit) {
         TODO("")
     }
