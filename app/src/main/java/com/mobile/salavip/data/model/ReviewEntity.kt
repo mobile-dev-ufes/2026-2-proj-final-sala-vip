@@ -1,12 +1,11 @@
 package com.mobile.salavip.data.model
 
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 import java.time.LocalDate
 
-@Entity(tableName = "review")
+@Entity(tableName = "review", primaryKeys = ["userId", "movieId"])
 data class ReviewEntity(
-    @PrimaryKey
+    val userId: String,
     val movieId: Long,
     val rating: Float,
     val comment: String?,
