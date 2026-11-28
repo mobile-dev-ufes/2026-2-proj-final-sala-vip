@@ -13,6 +13,20 @@ interface MovieDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(movie: MovieEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun insertAll(movies: List<MovieEntity>)
+
     @Query("SELECT * FROM movie WHERE id = :movieId")
     fun getMovieById(movieId: Long): LiveData<MovieEntity?>
+
+    @Query("SELECT * FROM movie WHERE id = :movieId")
+    fun getMovieByIdSync(movieId: Long): MovieEntity?
+
+    @Query("SELECT * FROM movie")
+    fun getAllMoviesSync(): List<MovieEntity>
+
+    @Query("SELECT * FROM movie WHERE title LIKE '%' || :query || '%'")
+    fun searchMoviesSync(query: String): List<MovieEntity>
+
+
 }

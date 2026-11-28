@@ -11,7 +11,7 @@ class SearchItemVH(private val binding: ItemResultSearchBinding, private val lis
 
     fun bindVH(searchMovie: MovieDto){
         binding.textMovieName.text = searchMovie.title
-        binding.textMovieYear.text = searchMovie.releaseDate!!.split("-")[0]?: ""
+        binding.textMovieYear.text =searchMovie.releaseDate.let { searchMovie.releaseDate?.split("-")[0]} ?: ""
         binding.textRating.text = searchMovie.voting.toString().take(4)
         binding.textMovieGenres.text = searchMovie.genreNames
         Glide.with(itemView.context)

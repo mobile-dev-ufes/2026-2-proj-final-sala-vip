@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -73,8 +74,17 @@ class SearchFragment : Fragment() {
                 binding.buttonMoreMovies.visibility = View.VISIBLE
             }
         }
-    }
-    companion object {
 
+        viewModel.loading.observe(viewLifecycleOwner){ carregando ->
+            if(carregando == true){
+                binding.loadingContainer.visibility = View.VISIBLE
+            }else{
+                binding.loadingContainer.visibility = View.GONE
+            }
+        }
+        viewModel.msg.observe(viewLifecycleOwner){ message ->
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+
+        }
     }
 }
