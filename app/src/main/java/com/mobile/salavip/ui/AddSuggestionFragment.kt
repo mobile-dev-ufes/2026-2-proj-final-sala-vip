@@ -44,6 +44,17 @@ class AddSuggestionFragment : Fragment() {
             return
         }
 
+        binding.recyclerResults.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerResults.adapter = adapter
+
+        binding.btnBack.setOnClickListener { findNavController().popBackStack() }
+        binding.btnSearch.setOnClickListener { search() }
+        binding.editTextSearch.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) { search(); true } else false
+        }
+        binding.btnMoreResults.setOnClickListener {
+            searchVM.searchMoreMoviesWithString(binding.editTextSearch.text.toString().trim())
+        }
         adapter.setListener(object : SearchItemListener {
             override fun onClick(m: MovieDto) {
                 val year = m.releaseDate?.take(4)
@@ -58,17 +69,6 @@ class AddSuggestionFragment : Fragment() {
                     .show()
             }
         })
-        binding.recyclerResults.layoutManager = LinearLayoutManager(requireContext())
-        binding.recyclerResults.adapter = adapter
-
-        binding.btnBack.setOnClickListener { findNavController().popBackStack() }
-        binding.btnSearch.setOnClickListener { search() }
-        binding.editTextSearch.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) { search(); true } else false
-        }
-        binding.btnMoreResults.setOnClickListener {
-            searchVM.searchMoreMoviesWithString(binding.editTextSearch.text.toString().trim())
-        }
         setObservers()
     }
 

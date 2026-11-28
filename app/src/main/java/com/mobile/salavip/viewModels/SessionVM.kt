@@ -1,6 +1,7 @@
 package com.mobile.salavip.viewModels
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
@@ -21,6 +22,14 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
+
+// referente à votação
+data class SuggestionItem(
+    val suggestion: Suggestion,
+    val votes: Int,
+    val percent: Int,
+    val votedByMe: Boolean
+)
 
 class SessionVM(application: Application) : AndroidViewModel(application) {
 
@@ -55,6 +64,8 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
 
     private var sessionListener: ListenerRegistration? = null
     private var suggestionsListener: ListenerRegistration? = null
+    private var suggestionsSessionId: String? = null
+    private var votesSessionId: String? = null
 
     //  sugerir filme
     private val _suggesting = MutableLiveData(false)
@@ -70,6 +81,77 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
     val canClose = MediatorLiveData<Boolean>().apply {
         addSource(_session) { value = computeCanClose() }
         addSource(_ownerId) { value = computeCanClose() }
+    }
+
+    private val _votes = MutableLiveData<Map<String, String>>(emptyMap())   // uid -> suggestionId
+
+    // junta sugestões e votos numa lista pronta para o adapter
+    val suggestionItems = MediatorLiveData<List<SuggestionItem>>().apply {
+        addSource(_suggestions) { value = buildItems() }
+        addSource(_votes) { value = buildItems() }
+    }
+
+    private fun buildItems(): List<SuggestionItem> {
+        val suggestions = _suggestions.value.orEmpty()
+        val votes = _votes.value.orEmpty()
+        val myId = sessionRepository.currentUserId()
+        val counts = votes.values.groupingBy { it }.eachCount()
+        val total = votes.size
+
+        return suggestions.map { s ->
+            val n = counts[s.id] ?: 0
+            SuggestionItem(
+                suggestion = s,
+                votes = n,
+                percent = if (total == 0) 0 else n * 100 / total,
+                votedByMe = myId != null && votes[myId] == s.id
+            )
+        }
+    }
+
+    private var votesListener: ListenerRegistration? = null
+
+    fun observeVotes(clubId: String, sessionId: String) {
+        if (votesListener != null && votesSessionId == sessionId) return
+
+        votesListener?.remove()
+        _votes.value = emptyMap()
+
+        votesSessionId = sessionId
+        votesListener = sessionRepository.observeVotes(clubId, sessionId) { result ->
+            result
+                .onSuccess { _votes.value = it }
+                .onFailure { _loadError.value = (it as? DataException)?.error.toMessageRes() }
+        }
+    }
+
+    private val _voteError = MutableLiveData<Int?>()
+    val voteError: LiveData<Int?> = _voteError
+
+    fun vote(clubId: String, sessionId: String, suggestionId: String) {
+        val myId = sessionRepository.currentUserId() ?: return
+        if (_votes.value?.get(myId) == suggestionId) return   // já é o seu voto
+        sessionRepository.vote(clubId, sessionId, suggestionId) { result ->
+            result.onFailure { _voteError.value = (it as? DataException)?.error.toMessageRes() }
+        }
+    }
+
+    private val _closeError = MutableLiveData<Int?>()
+    val closeError: LiveData<Int?> = _closeError
+
+    fun closeVoting(clubId: String) {
+        val session = _session.value ?: return
+        val items = suggestionItems.value.orEmpty()
+        val maxVotes = items.maxOfOrNull { it.votes } ?: 0
+        if (maxVotes == 0) {
+            _closeError.value = R.string.error_no_votes
+            return
+        }
+        // a lista vem da sugestão mais antiga para a mais nova: no empate, vence a mais antiga
+        val winner = items.first { it.votes == maxVotes }.suggestion
+        sessionRepository.closeSession(clubId, session.id, winner.movieId, winner.title) { result ->
+            result.onFailure { _closeError.value = (it as? DataException)?.error.toMessageRes() }
+        }
     }
 
     // só o criador e o dono do clube podem encerrar a sessao
@@ -115,7 +197,7 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
 
     fun observeSession(clubId: String) {
         if (sessionListener != null) return
-        sessionListener = sessionRepository.observeSession(clubId) { result ->
+        sessionListener = sessionRepository.observeOpenSession(clubId) { result ->
             result
                 .onSuccess { _session.value = it }
                 .onFailure { _loadError.value = (it as? DataException)?.error.toMessageRes() }
@@ -130,12 +212,23 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         sessionListener = null
         suggestionsListener?.remove()
         suggestionsListener = null
+        suggestionsSessionId = null
         clubListener?.remove()
         clubListener = null
+        votesListener?.remove()
+        votesListener = null
+        votesSessionId = null
     }
 
     fun observeSuggestions(clubId: String, sessionId: String) {
-        if (suggestionsListener != null) return
+        // já está escutando esta mesma sessão: nada a fazer
+        if (suggestionsListener != null && suggestionsSessionId == sessionId) return
+
+        // era outra sessão: solta o listener antigo e limpa os dados
+        suggestionsListener?.remove()
+        _suggestions.value = emptyList()
+
+        suggestionsSessionId = sessionId
         suggestionsListener = sessionRepository.observeSuggestions(clubId, sessionId) { result ->
             result
                 .onSuccess { _suggestions.value = it }

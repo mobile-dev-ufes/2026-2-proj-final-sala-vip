@@ -170,5 +170,13 @@
     <string name="suggest_confirm_title">Sugerir este filme?</string>
     <string name="suggest_confirm_message">Adicionar “%1$s” às sugestões da sessão?</string>
     <string name="suggest_confirm_yes">Sugerir</string>
+    <plurals name="session_votes_count">
+        <item quantity="one">%1$d voto</item>
+        <item quantity="other">%1$d votos</item>
+    </plurals>
+    <string name="error_no_votes">Ninguém votou ainda. Peça ao clube para votar antes de encerrar</string>
+    <string name="close_voting_title">Encerrar a votação?</string>
+    <string name="close_voting_message">O filme mais votado vence, e não será mais possível votar nesta sessão.</string>
+    <string name="close_voting_yes">Encerrar</string>
 
 </resources>
