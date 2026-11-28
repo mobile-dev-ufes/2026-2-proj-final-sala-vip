@@ -61,6 +61,12 @@
         <action
             android:id="@+id/action_clubFragment_to_myClubsFragment"
             app:destination="@id/myClubsFragment" />
+        <action
+            android:id="@+id/action_clubFragment_to_createSessionFragment"
+            app:destination="@id/createSessionFragment" />
+        <action
+            android:id="@+id/action_clubFragment_to_sessionFragment"
+            app:destination="@id/sessionFragment" />
     </fragment>
     <fragment
         android:id="@+id/createClubFragment"
@@ -171,4 +177,21 @@
             android:id="@+id/action_profileFragment2_to_myClubsFragment"
             app:destination="@id/myClubsFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/createSessionFragment"
+        android:name="com.mobile.salavip.ui.CreateSessionFragment"
+        android:label="fragment_create_session"
+        tools:layout="@layout/fragment_create_session" />
+    <fragment
+        android:id="@+id/sessionFragment"
+        android:name="com.mobile.salavip.ui.SessionFragment"
+        android:label="fragment_session"
+        tools:layout="@layout/fragment_session" />
+
+    <fragment
+        android:id="@+id/addSuggestionFragment"
+        android:name="com.mobile.salavip.ui.AddSuggestionFragment"
+        android:label="Sugerir filme"
+        tools:layout="@layout/fragment_add_suggestion" />/>
+
 </navigation>

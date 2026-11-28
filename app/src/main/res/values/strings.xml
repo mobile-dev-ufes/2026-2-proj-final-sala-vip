@@ -169,4 +169,33 @@
     <string name="rate_session_saved">Nota enviada para o clube</string>
     <string name="rate_session_error_save">Não foi possível enviar a nota</string>
     <string name="rate_session_title">Nota da sessão</string>
+    <string name="create_session_title">Nova sessão</string>
+    <string name="create_session_confirm">Criar sessão</string>
+    <string name="session_date_label">Data</string>
+    <string name="session_date_hint">Escolher a data</string>
+    <string name="session_time_label">Horário</string>
+    <string name="session_time_hint">Escolher o horário</string>
+    <string name="session_date_empty_error">Escolha a data da sessão</string>
+    <string name="session_time_empty_error">Escolha o horário da sessão</string>
+    <string name="session_past_error">A sessão precisa ser em um horário futuro</string>
+    <string name="session_created_test">Sessão criada (teste)</string>
+    <string name="session_voting_title">Votação</string>
+    <string name="session_title">Sessão</string>
+    <string name="session_suggest_movie">Sugerir outro filme</string>
+    <string name="session_close_voting">Encerrar votação</string>
+    <string name="session_no_suggestions">Nenhum filme sugerido ainda</string>
+    <string name="session_vote">Votar</string>
+    <string name="session_voted">Votado</string>
+    <string name="error_already_exists">Já existe</string>
+    <string name="error_already_suggested">Sugestão já existe!</string>
+    <string name="error_session_already_open">Já existe uma sessão aberta</string>
+    <string name="session_default_title">Sessão de %1$s</string>
+    <string name="no_open_session">Nenhuma sessão aberta</string>
+    <string name="no_open_session_hint">Marque uma data e deixe o clube votar no filme</string>
+    <string name="new_session_btn">Nova sessão</string>
+    <string name="suggest_hint">Toque em um filme para sugerir</string>
+    <string name="suggest_confirm_title">Sugerir este filme?</string>
+    <string name="suggest_confirm_message">Adicionar “%1$s” às sugestões da sessão?</string>
+    <string name="suggest_confirm_yes">Sugerir</string>
+
 </resources>
