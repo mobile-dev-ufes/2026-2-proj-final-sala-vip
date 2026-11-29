@@ -23,6 +23,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
 
+
 // referente à votação
 data class SuggestionItem(
     val suggestion: Suggestion,

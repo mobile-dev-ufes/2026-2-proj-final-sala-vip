@@ -181,5 +181,6 @@
     <string name="invite_share_chooser">Compartilhar convite</string>
     <string name="invite_share_message">Entre no meu clube \"%1$s\" no SalaVIP! Código: %2$s</string>
     <string name="last_session_winner">Último vencedor: %1$s</string>
+    <string name="my_club_next_session">Próxima sessão: %1$s · votação aberta</string>
 
 </resources>

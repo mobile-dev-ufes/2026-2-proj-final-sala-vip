@@ -159,10 +159,7 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
-    fun observeLatestClosedSession(
-        clubId: String,
-        result: (Result<Session?>) -> Unit
-    ): ListenerRegistration {
+    fun observeLatestClosedSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
         return sessionsRef(clubId).whereEqualTo("status", "closed")
             .addSnapshotListener { snapshot, error ->
                 if (error != null) {
@@ -173,9 +170,18 @@ class SessionRepository {
                     .mapNotNull { doc ->
                         doc.toObject(Session::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
                     }
-                    .maxByOrNull { it.date.seconds }
+                    .maxByOrNull { it.createdAt.seconds }
                 result(Result.success(latest))
             }
+    }
+
+    fun getOpenSession(clubId: String, result: (Result<Session?>) -> Unit) {
+        sessionsRef(clubId).whereEqualTo("status", "open").limit(1).get()
+            .addOnSuccessListener { snapshot ->
+                val session = snapshot.documents.firstOrNull()?.toObject(Session::class.java)
+                result(Result.success(session))
+            }
+            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
 }

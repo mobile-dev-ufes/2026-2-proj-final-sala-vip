@@ -10,9 +10,11 @@ import com.mobile.salavip.data.repository.ClubRepository
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.DataError
 import com.mobile.salavip.data.model.DataException
+import com.mobile.salavip.data.model.Session
+import com.mobile.salavip.data.repository.SessionRepository
 
 data class AvatarItem(val text: String, val isOverflow: Boolean = false)
-
+data class ClubItem(val club: Club, val nextSession: Session?)
 private const val MAX_AVATARS = 4
 
 class ClubVM(application: Application) : AndroidViewModel(application) {
@@ -53,6 +55,11 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
 
     private var clubListener: ListenerRegistration? = null
 
+    private val sessionRepository = SessionRepository()
+
+    private val _clubItems = MutableLiveData<List<ClubItem>>()
+    val clubItems: LiveData<List<ClubItem>> = _clubItems
+
 
     fun createClub(name: String) {
         if (_loading.value == true) return   // já está gravando: ignora o segundo clique
@@ -83,7 +90,24 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
     fun loadMyClubs() {
         clubRepository.getMyClubs { result ->
             result
-                .onSuccess { _clubs.value = it }
+                .onSuccess { clubs ->
+                    if (clubs.isEmpty()) {
+                        _clubItems.value = emptyList()
+                        return@onSuccess
+                    }
+                    val sessionsByClub = mutableMapOf<String, Session?>()
+                    var pending = clubs.size
+
+                    clubs.forEach { club ->
+                        sessionRepository.getOpenSession(club.id) { sessionResult ->
+                            sessionsByClub[club.id] = sessionResult.getOrNull()
+                            pending--
+                            if (pending == 0) {
+                                _clubItems.value = clubs.map { ClubItem(it, sessionsByClub[it.id]) }
+                            }
+                        }
+                    }
+                }
                 .onFailure { _listError.value = (it as? DataException)?.error.toMessageRes() }
         }
     }
