@@ -159,7 +159,6 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         // a lista vem da sugestão mais antiga para a mais nova: no empate, vence a mais antiga
         val winner = items.first { it.votes == maxVotes }.suggestion
         sessionRepository.closeSession(clubId, session.id, winner.movieId, winner.title) { result ->
-            result.onSuccess { ReminderScheduler.cancel(getApplication(), session.id) }
             result.onFailure { _closeError.value = (it as? DataException)?.error.toMessageRes() }
         }
     }
