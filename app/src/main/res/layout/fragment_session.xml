@@ -102,6 +102,7 @@
         android:layout_width="0dp"
         android:layout_height="56dp"
         android:layout_marginTop="18dp"
+        android:layout_marginBottom="20dp"
         android:stateListAnimator="@null"
         android:textColor="@color/text_primary"
         android:background="@drawable/bg_button_outline"
