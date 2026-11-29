@@ -13,16 +13,31 @@ import com.mobile.salavip.data.model.ReviewEntity
 import com.mobile.salavip.data.model.WatchListEntity
 
 
+/**
+ * Banco local do app, com as tabelas `review`, `watch_list` e `movie`.
+ *
+ */
 @Database(entities = [ReviewEntity::class, WatchListEntity::class, MovieEntity::class], version = 5)
 @TypeConverters(Converters::class)
 abstract class AppDatabase(): RoomDatabase() {
+
+    /** @return DAO da tabela `review`. */
     abstract fun reviewDAO(): ReviewDao
 
+    /** @return DAO da tabela `watch_list`. */
     abstract fun watchListDAO(): WatchListDao
 
+    /** @return DAO da tabela `movie`. */
     abstract fun movieDAO(): MovieDao
     companion object {
         private lateinit var INSTANCE: AppDatabase
+
+        /**
+         * Retorna a instância única do banco, criando-a na primeira chamada.
+         *
+         * @param context contexto usado para criar o banco na primeira chamada.
+         * @return a instância do banco.
+         */
         fun getDatabase(context: Context): AppDatabase {
 
             if(!::INSTANCE.isInitialized) {

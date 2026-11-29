@@ -3,7 +3,18 @@ package com.mobile.salavip.util
 import android.content.Context
 import com.mobile.salavip.R
 
+/**
+ * Traduz os ids de gênero do TMDB para nomes.
+ */
 object GenreNames {
+
+    /**
+     * Retorna o nome do gênero baseado no Id.
+     *
+     * @param context contexto usado para ler o texto do `strings.xml`.
+     * @param genreId id do gênero no TMDB, por exemplo `28` para ação.
+     * @return o nome do gênero, ou o texto de "outro" se o id não for conhecido.
+     */
     fun getName(context: Context, genreId: Int): String {
         val resId = when (genreId) {
             28 -> R.string.genre_action

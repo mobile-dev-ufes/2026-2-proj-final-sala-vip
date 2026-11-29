@@ -9,14 +9,33 @@ import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.data.repository.DiaryRepository
 import com.mobile.salavip.util.GenreNames
 
+/**
+ * ViewModel da tela Estatísticas.
+ *
+ * Calcula as estatisticas do usuário a partir do banco local. Todos os valores são
+ * [LiveData] e se atualizam sozinhos quando o usuário avalia ou remove um filme.
+ *
+ * @param application usada para abrir o banco e ler os nomes dos gêneros.
+ */
 class StatsVM(application: Application) : AndroidViewModel(application) {
 
     private val diaryRepository = DiaryRepository(application)
 
+    /** Quantos filmes o usuário viu, contando os filmes que ele avaliou. */
     val watchedCount: LiveData<Int> = diaryRepository.countReviews()
+
+    /** Média das notas do usuário, ou `null` se ele não tiver avaliações. */
     val averageRating: LiveData<Double?> = diaryRepository.getAverageRating()
+
+    /** Quantos filmes o usuário tem na aba "Quero ver". */
     val wantToWatchCount: LiveData<Int> = diaryRepository.countByStatus(WatchStatus.WANT_TO_WATCH)
 
+    /**
+     * Quantas avaliações o usuário deu para cada nota, de 0,5 a 5.
+     *
+     * Sempre tem as 10 notas possíveis, em ordem crescente. As notas que o usuário nunca
+     * deu aparecem com total zero, para o gráfico mostrar todas as barras.
+     */
     val ratingDistribution: LiveData<List<RatingCount>> =
         diaryRepository.getRatingDistribution().map { counts ->
             (1..10).map { step ->
@@ -26,6 +45,12 @@ class StatsVM(application: Application) : AndroidViewModel(application) {
             }
         }
 
+    /**
+     * Os 5 gêneros mais frequentes entre os filmes avaliados, do mais para o menos frequente.
+     *
+     * Cada item tem o nome do gênero no idioma do aparelho e quantos filmes avaliados têm
+     * esse gênero. Um filme com vários gêneros conta uma vez em cada um deles.
+     */
     val topGenres: LiveData<List<Pair<String, Int>>> =
         diaryRepository.getReviewedMovies().map { movies ->
             movies.flatMap { it.genres }

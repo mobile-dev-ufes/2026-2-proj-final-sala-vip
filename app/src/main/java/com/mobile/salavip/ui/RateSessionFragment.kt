@@ -15,6 +15,14 @@ import com.mobile.salavip.ui.viewHolder.WatchListVH
 import com.mobile.salavip.viewModels.RateSessionVM
 
 
+/**
+ * Tela de avaliação pós-sessão: o membro do clube dá nota e comenta o filme vencedor
+ * de uma sessão.
+ *
+ * A avaliação é gravada no Firestore, no clube, e entra no ranking de filmes do clube.
+ * Recebe pela navegação os ids do clube, da sessão e do filme, o título e o pôster.
+ * Fecha sozinha depois de salvar.
+ */
 class RateSessionFragment : Fragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentRateSessionBinding
@@ -46,6 +54,13 @@ class RateSessionFragment : Fragment(), View.OnClickListener {
         return binding.root
     }
 
+    /**
+     * Trata o toque no botão Salvar: envia a nota e o comentário para o [RateSessionVM].
+     *
+     * Um comentário em branco é enviado como `null`.
+     *
+     * @param v view tocada.
+     */
     override fun onClick(v: View) {
         if (v.id == R.id.button_save_review) {
             val comment = binding.editTextComment.text.toString().ifBlank { null }
@@ -56,6 +71,10 @@ class RateSessionFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    /**
+     * Observa o [RateSessionVM]: mostra os erros e, quando a avaliação é salva, mostra a
+     * confirmação e volta para a tela anterior.
+     */
     private fun setObservers() {
         rateSessionVM.error.observe(viewLifecycleOwner) { errorId ->
             if (errorId != null) {
