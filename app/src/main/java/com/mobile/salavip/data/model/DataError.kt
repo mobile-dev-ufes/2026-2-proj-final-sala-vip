@@ -8,6 +8,7 @@ enum class DataError {
     NOT_FOUND,
     ALREADY_MEMBER,
     NO_PERMISSION,
+    ALREADY_EXISTS,
     UNKNOWN
 }
 

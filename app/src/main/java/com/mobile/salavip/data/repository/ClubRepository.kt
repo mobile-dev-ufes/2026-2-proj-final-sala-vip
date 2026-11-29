@@ -11,7 +11,6 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.mobile.salavip.data.model.Club
 import com.mobile.salavip.data.model.DataError
 import com.mobile.salavip.data.model.DataException
-import com.mobile.salavip.data.model.Rating
 import com.mobile.salavip.data.model.Session
 import com.mobile.salavip.data.model.Suggestion
 import com.mobile.salavip.data.model.UserProfile
@@ -29,6 +28,7 @@ class ClubRepository {
 
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
+    fun currentUserId(): String? = auth.currentUser?.uid
 
     private fun generateInviteCode(): String {
         // Caracteres sem ambiguidade visual (sem 0, O, 1, I, L)
@@ -41,7 +41,7 @@ class ClubRepository {
     }
 
     fun createClub(name: String, result: (Result<Club>) -> Unit) {
-        val uid = auth.currentUser?.uid
+        val uid = currentUserId()
         if (uid == null) {
             result(Result.failure(DataException(DataError.NO_PERMISSION)))
             return
@@ -79,19 +79,8 @@ class ClubRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
-    private fun Exception.toDataError(): DataError {
-        val code = (this as? FirebaseFirestoreException)?.code
-        return when (code) {
-            FirebaseFirestoreException.Code.PERMISSION_DENIED -> DataError.NO_PERMISSION
-            FirebaseFirestoreException.Code.NOT_FOUND -> DataError.NOT_FOUND
-            FirebaseFirestoreException.Code.UNAVAILABLE,
-            FirebaseFirestoreException.Code.DEADLINE_EXCEEDED -> DataError.NETWORK_FAIL
-            else -> DataError.UNKNOWN
-        }
-    }
-
     fun joinClubByCode(code: String, result: (Result<Club>) -> Unit) {
-        val uid = auth.currentUser?.uid
+        val uid = currentUserId()
         if (uid == null) {
             result(Result.failure(DataException(DataError.NO_PERMISSION)))
             return
@@ -141,7 +130,7 @@ class ClubRepository {
     }
 
     fun getMyClubs(result: (Result<List<Club>>) -> Unit) {
-        val uid = auth.currentUser?.uid
+        val uid = currentUserId()
         if (uid == null) {
             result(Result.failure(DataException(DataError.NO_PERMISSION)))
             return
@@ -156,10 +145,6 @@ class ClubRepository {
                 result(Result.success(clubs))
             }
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
-    }
-
-    fun observeMyClubs(result: (Result<List<Club>>) -> Unit): ListenerRegistration {
-        TODO("")
     }
 
     fun observeClub(clubId: String, result: (Result<Club>) -> Unit): ListenerRegistration {
@@ -196,89 +181,34 @@ class ClubRepository {
     }
 
     fun leaveClub(clubId: String, result: (Result<Unit>) -> Unit) {
-        TODO("")
-    }
-
-    fun observeNextSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
-
-    fun createSession(clubId: String, title: String, date: Timestamp, result: (Result<Session>) -> Unit) {
-        TODO("")
-    }
-
-    fun observeSessions(clubId: String, result: (Result<List<Session>>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
-
-    fun addSuggestion(clubId: String, sessionId: String, suggestion: Suggestion, result: (Result<Unit>) -> Unit) {
-        TODO("")
-    }
-
-    fun observeSuggestions(clubId: String, sessionId: String, result: (Result<List<Suggestion>>) -> Unit
-    ): ListenerRegistration {
-        TODO("")
-    }
-
-    fun vote(clubId: String, sessionId: String, suggestionId: String, result: (Result<Unit>) -> Unit) {
-        TODO("")
-    }
-
-    fun observeVotes(clubId: String, sessionId: String, result: (Result<List<Vote>>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
-
-    fun closeSession(clubId: String, sessionId: String, result: (Result<Session>) -> Unit) {
-        TODO("")
-    }
-
-    // Registra a nota do usuário logado para o filme, em
-    // `clubs/{clubId}/ratings/{sessionId}_{uid}`.
-    fun submitRating(
-        clubId: String,
-        sessionId: String,
-        movieId: Long,
-        title: String,
-        posterPath: String?,
-        rating: Float,
-        comment: String?,
-        result: (Result<Unit>) -> Unit
-    ) {
-        val uid = auth.currentUser?.uid
+        val uid = currentUserId()
         if (uid == null) {
             result(Result.failure(DataException(DataError.NO_PERMISSION)))
             return
         }
+        val clubRef = db.collection("clubs").document(clubId)
 
-        val newRating = Rating(
-            uid = uid,
-            sessionId = sessionId,
-            movieId = movieId,
-            title = title,
-            posterPath = posterPath,
-            rating = rating,
-            comment = comment,
-            createdAt = Timestamp.now()
-        )
+        // transação: lê a lista atual e grava a nova, sem outra pessoa mudar no meio
+        db.runTransaction { transaction ->
+            val snapshot = transaction.get(clubRef)
+            val members = (snapshot.get("memberIds") as? List<*>)
+                ?.filterIsInstance<String>().orEmpty()
+            if (uid !in members) {
+                throw FirebaseFirestoreException(
+                    "Não é membro", FirebaseFirestoreException.Code.PERMISSION_DENIED
+                )
+            }
 
-        db.collection("clubs").document(clubId)
-            .collection("ratings").document("${sessionId}_$uid")
-            .set(newRating)
+            val remaining = members.filter { it != uid }
+            val updates = mutableMapOf<String, Any>("memberIds" to remaining)
+            // se o dono sai, o membro mais antigo que ficou vira o dono
+            if (snapshot.getString("ownerId") == uid && remaining.isNotEmpty()) {
+                updates["ownerId"] = remaining.first()
+            }
+            transaction.update(clubRef, updates)
+            null
+        }
             .addOnSuccessListener { result(Result.success(Unit)) }
-            .addOnFailureListener {
-                result(Result.failure(DataException(it.toDataError())))
-            }
-    }
-
-    fun observeRatings(clubId: String, result: (Result<List<Rating>>) -> Unit): ListenerRegistration {
-        return db.collection("clubs").document(clubId).collection("ratings")
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    result(Result.failure(DataException(error.toDataError())))
-                    return@addSnapshotListener
-                }
-                val ratings = snapshot?.toObjects(Rating::class.java) ?: emptyList()
-                result(Result.success(ratings))
-            }
+            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 }

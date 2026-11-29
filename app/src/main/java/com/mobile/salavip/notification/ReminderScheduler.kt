@@ -28,4 +28,7 @@ object ReminderScheduler {
             request
         )
     }
+    fun cancel(context: Context, sessionId: String) {
+        WorkManager.getInstance(context).cancelUniqueWork("reminder_$sessionId")
+    }
 }

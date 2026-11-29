@@ -28,11 +28,13 @@
     <color name="avatar_member_2">#2F5D62</color>
     <color name="avatar_member_3">#6B4A3A</color>
     <color name="avatar_member_4">#3E5C3A</color>
+    <color name="avatar_member_5">#BFB76D</color>
+    <color name="avatar_member_6">#9D6675</color>
 
     <!-- ÍCONES -->
     <color name="icon_default">#FF3A3A4C</color>
     <color name="icon_active">#FFB3202E</color>
     <color name="icon_on_accent">#FFFFFFFF</color>
     <color name="star_filled">#F5C227</color>
-    <color name="star_empty">#FF14141C</color>
+    <color name="star_empty">#FFFFFFFF</color>
 </resources>
