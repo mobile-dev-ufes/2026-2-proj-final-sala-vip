@@ -5,11 +5,11 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.mobile.salavip.R
-import com.mobile.salavip.data.repository.ClubRepository
+import com.mobile.salavip.data.repository.SessionRepository
 
 class RateSessionVM(application: Application) : AndroidViewModel(application) {
 
-    private val clubRepository = ClubRepository()
+    private val sessionRepository = SessionRepository()
 
     private val _error = MutableLiveData<Int?>()
     val error: LiveData<Int?> = _error
@@ -26,7 +26,7 @@ class RateSessionVM(application: Application) : AndroidViewModel(application) {
             return
         }
 
-        clubRepository.submitRating(
+        sessionRepository.submitRating(
             clubId, sessionId, movieId, title, posterPath, rating, comment
         ) { result ->
             result.onSuccess { _saved.value = true }

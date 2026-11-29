@@ -159,6 +159,56 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
+    // Registra a nota do usuário logado para o filme, em
+    // `clubs/{clubId}/ratings/{sessionId}_{uid}`.
+    fun submitRating(
+        clubId: String,
+        sessionId: String,
+        movieId: Long,
+        title: String,
+        posterPath: String?,
+        rating: Float,
+        comment: String?,
+        result: (Result<Unit>) -> Unit
+    ) {
+        val uid = auth.currentUser?.uid
+        if (uid == null) {
+            result(Result.failure(DataException(DataError.NO_PERMISSION)))
+            return
+        }
+
+        val newRating = Rating(
+            uid = uid,
+            sessionId = sessionId,
+            movieId = movieId,
+            title = title,
+            posterPath = posterPath,
+            rating = rating,
+            comment = comment,
+            createdAt = Timestamp.now()
+        )
+
+        db.collection("clubs").document(clubId)
+            .collection("ratings").document("${sessionId}_$uid")
+            .set(newRating)
+            .addOnSuccessListener { result(Result.success(Unit)) }
+            .addOnFailureListener {
+                result(Result.failure(DataException(it.toDataError())))
+            }
+    }
+
+    fun observeRatings(clubId: String, result: (Result<List<Rating>>) -> Unit): ListenerRegistration {
+        return db.collection("clubs").document(clubId).collection("ratings")
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    result(Result.failure(DataException(error.toDataError())))
+                    return@addSnapshotListener
+                }
+                val ratings = snapshot?.toObjects(Rating::class.java) ?: emptyList()
+                result(Result.success(ratings))
+            }
+    }
+
     fun observeLatestClosedSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
         return sessionsRef(clubId).whereEqualTo("status", "closed")
             .addSnapshotListener { snapshot, error ->
