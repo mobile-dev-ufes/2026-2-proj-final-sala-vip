@@ -7,12 +7,26 @@ import com.mobile.salavip.data.model.WatchListItem
 import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.databinding.ItemWatchListBinding
 
+/**
+ * Exibe um filme na lista da tela Minha lista: pôster, título, ano e status.
+ *
+ * É criado pelo [com.mobile.salavip.ui.adapter.WatchListAdapter].
+ *
+ * @param binding views do layout `item_watch_list`.
+ * @param onItemClick chamada ao tocar no filme; recebe o item tocado.
+ * @param onItemLongClick chamada ao segurar o dedo no filme; recebe o item segurado.
+ */
 class WatchListVH(
     private val binding: ItemWatchListBinding,
     private val onItemClick: (WatchListItem) -> Unit,
     private val onItemLongClick: (WatchListItem) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
 
+    /**
+     * Preenche as views com os dados do filme e liga o click e o long click a ele.
+     *
+     * @param item filme a exibir.
+     */
     fun bind(item: WatchListItem) {
         val context = binding.root.context
 
@@ -37,6 +51,8 @@ class WatchListVH(
     }
 
     companion object {
+
+        /** Endereço base dos pôsteres do TMDB, no tamanho de 185 px de largura. */
         const val TMDB_IMAGE_URL = "https://image.tmdb.org/t/p/w185"
     }
 }

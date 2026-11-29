@@ -19,6 +19,14 @@ import com.mobile.salavip.databinding.FragmentStatsBinding
 import com.mobile.salavip.viewModels.StatsVM
 import java.util.Locale
 
+/**
+ * Tela Estatísticas: resume o diário do usuário com contadores e dois gráficos.
+ *
+ * Mostra quantos filmes o usuário viu, a média das notas, quantos filmes quer ver, a
+ * distribuição das notas e os gêneros mais vistos. O gráfico de gêneros depende dos
+ * filmes vistos e o de notas, das avaliações; sem nenhum filme visto, aparece uma
+ * mensagem de tela vazia.
+ */
 class StatsFragment : Fragment() {
 
     private lateinit var binding: FragmentStatsBinding
@@ -38,6 +46,13 @@ class StatsFragment : Fragment() {
         return binding.root
     }
 
+    /**
+     * Observa o [StatsVM] e atualiza os contadores e os gráficos sempre que os dados mudam.
+     *
+     * No gráfico de notas, só as notas inteiras ganham rótulo, para o eixo não ficar
+     * poluído. No gráfico de gêneros, a ordem é invertida porque o gráfico horizontal
+     * desenha o primeiro item embaixo; assim o gênero mais visto fica em cima.
+     */
     private fun setObservers() {
         statsVM.watchedCount.observe(viewLifecycleOwner) { count ->
             binding.textStatsWatchedValue.text = count.toString()
@@ -121,6 +136,12 @@ class StatsFragment : Fragment() {
         }
     }
 
+    /**
+     * Mostra o gráfico de gêneros quando há filmes vistos, ou a mensagem de tela vazia
+     * quando não há.
+     *
+     * @param hasWatched `true` se o usuário tiver pelo menos um filme na aba "Visto".
+     */
     private fun showGenres(hasWatched: Boolean) {
         binding.viewCardGenres.isVisible = hasWatched
         binding.textStatsGenresTitle.isVisible = hasWatched
@@ -129,6 +150,11 @@ class StatsFragment : Fragment() {
         binding.textStatsEmpty.isVisible = !hasWatched
     }
 
+    /**
+     * Mostra o gráfico de notas quando há avaliações e o esconde quando não há.
+     *
+     * @param hasReviews `true` se o usuário tiver avaliado pelo menos um filme.
+     */
     private fun showRatings(hasReviews: Boolean) {
         binding.viewCardRatings.isVisible = hasReviews
         binding.textStatsRatingsTitle.isVisible = hasReviews
@@ -136,6 +162,10 @@ class StatsFragment : Fragment() {
         binding.chartRatings.isVisible = hasReviews
     }
 
+    /**
+     * Configura a aparência do gráfico de notas: sem legenda, sem toque, eixo vertical
+     * começando em zero e contando de 1 em 1.
+     */
     private fun setupRatingsChart() {
         val chart = binding.chartRatings
         val textColor = ContextCompat.getColor(requireContext(), R.color.text_secondary)
@@ -156,6 +186,10 @@ class StatsFragment : Fragment() {
         chart.xAxis.textColor = textColor
     }
 
+    /**
+     * Configura a aparência do gráfico de gêneros: sem legenda, sem toque, sem eixo de
+     * valores e com o total escrito ao lado de cada barra.
+     */
     private fun setupGenresChart() {
         val chart = binding.chartGenres
         val textColor = ContextCompat.getColor(requireContext(), R.color.text_secondary)

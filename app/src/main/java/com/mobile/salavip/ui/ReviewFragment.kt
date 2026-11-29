@@ -24,6 +24,13 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlin.getValue
 
+/**
+ * Tela Avaliar: o usuário dá nota, escreve um comentário e escolhe a data em que
+ * assistiu ao filme.
+ *
+ * Recebe os dados do filme pela navegação. Se o filme já tiver avaliação, a tela abre
+ * preenchida com ela. Salvar marca o filme como visto na Minha lista.
+ */
 class ReviewFragment : Fragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentReviewBinding
@@ -67,6 +74,10 @@ class ReviewFragment : Fragment(), View.OnClickListener {
         setObservers()
     }
 
+    /**
+     * Observa o [ReviewVM]: mostra erros e a confirmação de salvamento, e preenche a
+     * tela com a avaliação já existente, se houver.
+     */
     private fun setObservers() {
         reviewVm.error.observe(viewLifecycleOwner) { errorId ->
             if (errorId != null) {
@@ -88,6 +99,12 @@ class ReviewFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    /**
+     * Trata os toques da tela: o botão Salvar grava a avaliação e volta para a tela
+     * anterior; o campo de data abre o calendário.
+     *
+     * @param v view tocada.
+     */
     override fun onClick(v: View) {
         if (v.id == binding.buttonSaveReview.id) {
             reviewVm.save(
@@ -102,6 +119,12 @@ class ReviewFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    /**
+     * Abre o calendário para escolher a data em que o filme foi assistido.
+     *
+     * Só permite datas até hoje. A data escolhida é guardada em [selectedDate] e
+     * exibida no campo de data.
+     */
     private fun openDatePicker() {
         val constraints = CalendarConstraints.Builder()
             .setValidator(DateValidatorPointBackward.now())

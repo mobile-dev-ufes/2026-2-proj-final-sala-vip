@@ -23,6 +23,12 @@ import com.mobile.salavip.util.GenreNames
 import com.mobile.salavip.viewModels.WatchListVM
 
 
+/**
+ * Tela Minha lista: mostra os filmes do usuário separados em abas por status.
+ *
+ * Cada aba mostra quantos filmes tem. O campo de busca filtra a aba aberta pelo título.
+ * Tocar num filme abre a página dele; segurar o dedo pede confirmação para removê-lo da lista.
+ */
 class WatchListFragment : Fragment(), View.OnClickListener {
 
     private lateinit var binding: FragmentWatchListBinding
@@ -64,6 +70,12 @@ class WatchListFragment : Fragment(), View.OnClickListener {
         setObservers()
     }
 
+    /**
+     * Trata os toques da tela: os botões de aba trocam o status exibido, e o botão "+"
+     * sai da tela para o usuário procurar um filme.
+     *
+     * @param v view tocada.
+     */
     override fun onClick(v: View) {
         if (v.id == binding.buttonWantWatch.id) {
             watchListVM.selectStatus(WatchStatus.WANT_TO_WATCH)
@@ -76,6 +88,13 @@ class WatchListFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    /**
+     * Observa o [WatchListVM]: pinta a aba selecionada, atualiza os contadores das abas,
+     * mostra as mensagens de remoção e preenche a lista.
+     *
+     * As mensagens são limpas no ViewModel depois de exibidas, para não aparecerem de novo
+     * quando o usuário volta para a tela.
+     */
     private fun setObservers() {
         watchListVM.selectedStatus.observe(viewLifecycleOwner) { status ->
             updateTabs(status)
@@ -110,18 +129,37 @@ class WatchListFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    /**
+     * Destaca o botão da aba selecionada e apaga os outros.
+     *
+     * @param selected status da aba aberta.
+     */
     private fun updateTabs(selected: WatchStatus) {
         paintTab(binding.buttonWantWatch, selected == WatchStatus.WANT_TO_WATCH)
         paintTab(binding.buttonWatching, selected == WatchStatus.WATCHING)
         paintTab(binding.buttonWatched, selected == WatchStatus.WATCHED)
     }
 
+    /**
+     * Pinta um botão de aba com a cor de destaque, se estiver selecionado, ou com a cor
+     * de fundo, se não estiver.
+     *
+     * @param button botão a pintar.
+     * @param isSelected `true` se for a aba aberta.
+     */
     private fun paintTab(button: Button, isSelected: Boolean) {
         val color = if (isSelected) R.color.accent else R.color.surface
         button.backgroundTintList =
             ColorStateList.valueOf(ContextCompat.getColor(requireContext(), color))
     }
 
+    /**
+     * Pergunta se o usuário quer remover o filme da lista e, se ele confirmar, remove.
+     *
+     * A remoção também apaga a avaliação do filme.
+     *
+     * @param item filme segurado na lista.
+     */
     private fun confirmRemove(item: WatchListItem) {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.watchlist_remove_title)
@@ -133,6 +171,13 @@ class WatchListFragment : Fragment(), View.OnClickListener {
             .show()
     }
 
+    /**
+     * Abre a página do filme, passando os dados dele pela navegação.
+     *
+     * Os ids de gênero são convertidos para nomes antes de serem enviados.
+     *
+     * @param item filme tocado na lista.
+     */
     private fun openMoviePage(item: WatchListItem){
         val movie = item.movie
 

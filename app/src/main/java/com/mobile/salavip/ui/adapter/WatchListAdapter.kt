@@ -7,6 +7,14 @@ import com.mobile.salavip.data.model.WatchListItem
 import com.mobile.salavip.databinding.ItemWatchListBinding
 import com.mobile.salavip.ui.viewHolder.WatchListVH
 
+/**
+ * Adapter da lista de filmes da tela Minha lista.
+ *
+ * Cada item é exibido por um [WatchListVH].
+ *
+ * @param onItemClick chamada ao tocar num filme; recebe o item tocado.
+ * @param onItemLongClick chamada ao segurar o dedo num filme; recebe o item segurado.
+ */
 class WatchListAdapter(
     private val onItemClick: (WatchListItem) -> Unit,
     private val onItemLongClick: (WatchListItem) -> Unit
@@ -27,6 +35,11 @@ class WatchListAdapter(
 
     override fun getItemCount(): Int = items.size
 
+    /**
+     * Troca os filmes exibidos e redesenha a lista inteira.
+     *
+     * @param newItems filmes a exibir, na ordem em que devem aparecer.
+     */
     fun updateList(newItems: List<WatchListItem>) {
         items = newItems
         notifyDataSetChanged()
