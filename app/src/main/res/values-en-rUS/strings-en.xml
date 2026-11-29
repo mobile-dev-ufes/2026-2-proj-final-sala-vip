@@ -42,9 +42,9 @@
     <string name="stats_genres_title">Most watched genres</string>
     <string name="stats_ratings_title">Your ratings</string>
     <string name="stats_empty">Rate some movies to see your stats here.</string>
-    <string name="watchlist_tab_want_to_watch">Want to watch · %1$d</string>
+    <string name="watchlist_tab_want_to_watch">To watch · %1$d</string>
     <string name="watchlist_tab_watching">Watching · %1$d</string>
-    <string name="watchlist_tab_watched">Watched · %1$d</string>
+    <string name="watchlist_tab_watched">Seen · %1$d</string>
     <string name="review_error_rating">Choose a rating</string>
     <string name="review_error_post_date">Date cannot be in the future</string>
     <string name="review_error_date_null">Choose a date</string>
