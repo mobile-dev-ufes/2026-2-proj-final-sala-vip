@@ -5,7 +5,14 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <style name="Theme.SalaVip" parent="Base.Theme.SalaVip" />
-
+    <style name="Theme.SalaVip" parent="Base.Theme.SalaVip">
+         <item name="android:statusBarColor">@color/background</item>
+         <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="ThemeOverlay.App.Spinner" parent="">
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+    </style>
 
 </resources>

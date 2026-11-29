@@ -8,6 +8,55 @@
     android:background="@color/background"
     tools:context="com.mobile.salavip.ui.WatchListFragment" >
 
+    <TextView
+        android:id="@+id/text_watchlist_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="30dp"
+        android:text="@string/watchlist_title"
+        android:textColor="@color/text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/button_add_movie" />
+
+    <ImageButton
+        android:id="@+id/button_add_movie"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="20dp"
+        android:padding="2dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/watchlist_add_movie"
+        android:src="@drawable/filled_add_circle_24"
+        android:scaleType="fitCenter"
+        app:tint="@color/accent"
+        app:layout_constraintTop_toTopOf="@id/text_watchlist_title"
+        app:layout_constraintBottom_toBottomOf="@id/text_watchlist_title"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/edit_watchlist_search"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card"
+        android:hint="@string/watchlist_search_hint"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLines="1"
+        android:paddingHorizontal="15dp"
+        android:paddingVertical="10dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/text_secondary"
+        app:layout_constraintTop_toBottomOf="@id/text_watchlist_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
     <Button
         android:id="@+id/button_want_watch"
         android:layout_width="wrap_content"
@@ -18,7 +67,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         style="@style/SalaVip.Button"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edit_watchlist_search"
         app:layout_constraintStart_toStartOf="parent"
         >
     </Button>

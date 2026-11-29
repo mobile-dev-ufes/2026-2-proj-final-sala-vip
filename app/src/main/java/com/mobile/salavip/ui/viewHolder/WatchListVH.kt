@@ -7,9 +7,10 @@ import com.mobile.salavip.data.model.WatchListItem
 import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.databinding.ItemWatchListBinding
 
-class WatchListViewHolder(
+class WatchListVH(
     private val binding: ItemWatchListBinding,
-    private val onItemClick: (WatchListItem) -> Unit
+    private val onItemClick: (WatchListItem) -> Unit,
+    private val onItemLongClick: (WatchListItem) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
 
     fun bind(item: WatchListItem) {
@@ -27,6 +28,12 @@ class WatchListViewHolder(
         binding.textItemStatus.text = context.getString(statusText)
 
         binding.root.setOnClickListener { onItemClick(item) }
+
+        binding.root.setOnLongClickListener {
+            onItemLongClick(item)
+            true
+        }
+
     }
 
     companion object {

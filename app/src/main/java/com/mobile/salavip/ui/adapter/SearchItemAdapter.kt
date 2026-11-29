@@ -4,18 +4,16 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.mobile.salavip.data.model.response.MovieDto
 import com.mobile.salavip.databinding.ItemResultSearchBinding
-import com.mobile.salavip.ui.listener.SearchItemListener
 import com.mobile.salavip.ui.viewHolder.SearchItemVH
 
-class SearchItemAdapter: RecyclerView.Adapter<SearchItemVH>() {
-    private lateinit var listener: SearchItemListener;
+class SearchItemAdapter(  private val onClick: (MovieDto) -> Unit): RecyclerView.Adapter<SearchItemVH>() {
     private var searchMovieList: List<MovieDto> = listOf()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SearchItemVH {
         val item = ItemResultSearchBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,false)
-        return SearchItemVH(item, listener)
+        return SearchItemVH(item, onClick)
     }
 
     override fun onBindViewHolder(holder: SearchItemVH, position: Int) {
@@ -29,8 +27,5 @@ class SearchItemAdapter: RecyclerView.Adapter<SearchItemVH>() {
     fun updateSearchMovieList(list: List<MovieDto>) {
         searchMovieList = list
         notifyDataSetChanged()
-    }
-    fun setListener(searchListener: SearchItemListener) {
-        listener = searchListener
     }
 }

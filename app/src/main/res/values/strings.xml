@@ -4,7 +4,7 @@
     <string name="email">Digite o seu e-mail</string>
     <string name="password">Digite a sua senha</string>
     <string name="name">Digite o seu nome</string>
-    <string name="email_value"></string>
+    <string name="email_value">fulano@email.com</string>
     <string name="password_value"></string>
     <string name="login">Entrar</string>
     <string name="subscribe_hint">Não tem conta? Cadastre-se</string>
@@ -12,6 +12,10 @@
     <string name="successful_subscribing">Cadastro realizado com sucesso</string>
     <string name="password_check">Confirme sua senha</string>
     <string name="watchlist_title">Minha lista</string>
+    <string name="watchlist_add_movie">Adicionar filme</string>
+    <string name="watchlist_added">Filme adicionado à lista</string>
+    <string name="error_save_database">Não foi possível salvar. Tente novamente.</string>
+    <string name="error_remove_database">Não foi possível remover o filme.</string>
     <string name="watchlist_want_watch_button">Quero ver -</string>
     <string name="watching_button">Vendo -</string>
     <string name="watched_button">Visto -</string>
@@ -29,6 +33,7 @@
     <string name="button_save_review">Salvar avaliação</string>
     <string name="review_movie_info">%1$d · %2$s</string>
     <string name="review_poster_description">Pôster do filme</string>
+    <string name="stats_title">Estatísticas</string>
     <string name="stats_value_empty">–</string>
     <string name="stats_watched_label">filmes vistos</string>
     <string name="stats_average_label">nota média</string>
@@ -142,6 +147,47 @@
     </plurals>
     <string name="no_next_session">Nenhuma sessão agendada</string>
     <string name="error_invalid_code">Código inválido</string>
+    <string name="profile">Perfil</string>
+    <string name="name_value">Fulano</string>
+    <string name="tmdb_warning">Este app usa a API do TMDB, mas não é endossado nem certificado por ela.</string>
+    <string name="logout">Sair da conta</string>
+    <string name="change_theme"> Tema escuro</string>
+    <string name="notications_on">Lembretes da sessão</string>
+    <string name="language_value">Idioma</string>
+    <string name="initials">ML</string>
+    <string-array name="languages">
+        <item>Português</item>
+        <item>Inglês</item>
+    </string-array>
+    <string name="conection_error_database">Erro de conexão. Verifique sua internet.</string>
+    <string name="error_user_not_logged">Usuário não está logado.</string>
+    <string name="error_load_profile">Problema ao carregar o perfil.</string>
+    <string name="error_profile_not_found">Perfil não encontrado.</string>
+    <string name="error_http">Erro no servidor: %1$d</string>
+    <string name="error_load_members">Falha ao carregar membros</string>
+    <string name="ranking_position">#%1$d</string>
+    <string name="rate_session_saved">Nota enviada para o clube</string>
+    <string name="rate_session_error_save">Não foi possível enviar a nota</string>
+    <string name="rate_session_title">Nota da sessão</string>
+    <string name="empty_search">Busca vazia! Digite algo.</string>
+    <string name="missing_fields_error">Preencha todos os campos</string>
+    <string name="incompatible_passwords_error"> Senhas incompativéis</string>
+    <string name="loading_movies">Encontrando filmes</string>
+    <string name="watchlist_search_hint">busque pelo nome</string>
+    <string name="watchlist_remove_title">Remover filme</string>
+    <string name="watchlist_remove_message">Remover %1$s da sua lista? A sua avaliação deste filme também será apagada.</string>
+    <string name="watchlist_remove_confirm">Remover</string>
+    <string name="cancel">Cancelar</string>
+    <string name="watchlist_removed">Filme removido com sucesso</string>
+    <string name ="invalid_credentials_exception">Digite um email válido</string>
+    <string name = "weak_password_exception"> Digite uma senha com no mínimo 6 caracteres</string>
+    <string name="user_collision_exception"> Este e-mail já foi cadastrado</string>
+    <string name="network_exception">Falha ao conectar com a internet</string>
+    <string name="auth_else">Houve algum problema no cadastro"</string>
+    <string name="invalid_user_exception">Este usuário não existe</string>
+    <string name="login_else">Houve algum problema no login, tente novamente</string>
+    <string name="not_logged_in_exception">Usuário não está logado</string>
+    <string name="unable_to_save_name_exception">Conta criada, mas não foi possível salvar o nome</string>
     <string name="create_session_title">Nova sessão</string>
     <string name="create_session_confirm">Criar sessão</string>
     <string name="session_date_label">Data</string>

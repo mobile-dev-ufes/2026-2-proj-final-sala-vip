@@ -1,6 +1,7 @@
 package com.mobile.salavip.data.repository
 
 import android.content.Context
+import com.google.firebase.auth.FirebaseAuth
 import androidx.lifecycle.LiveData
 import com.mobile.salavip.data.model.MovieEntity
 import com.mobile.salavip.data.model.RatingCount
@@ -21,46 +22,67 @@ class DiaryRepository(context: Context) {
 
     private val movieDao = database.movieDAO()
 
-    fun addToWatchList(movie: MovieEntity, status: WatchStatus) {
-        movieDao.insert(movie)
-        val watchList = WatchListEntity(movie.id, status, addedAt = System.currentTimeMillis())
-        watchListDao.insert(watchList)
+    private val userId: String
+        get() = FirebaseAuth.getInstance().currentUser?.uid ?: ""
+
+    fun addToWatchList(movie: MovieEntity, status: WatchStatus, onSuccess: () -> Unit, onFailure: () -> Unit) {
+        try {
+            movieDao.insert(movie)
+            val watchList = WatchListEntity(userId, movie.id, status, addedAt = System.currentTimeMillis())
+            watchListDao.insert(watchList)
+            onSuccess()
+        } catch (e: Exception) {
+            onFailure()
+        }
     }
 
-    fun removeFromWatchList(movieId: Long) {
-        watchListDao.deleteByMovieId(movieId)
+    fun removeFromWatchList(movieId: Long, onSuccess: () -> Unit, onFailure: () -> Unit) {
+        try {
+            watchListDao.deleteByMovieId(userId, movieId)
+            reviewDao.deleteByMovieId(userId, movieId)
+            onSuccess()
+        } catch (e: Exception) {
+            onFailure()
+        }
     }
 
     fun getWatchListEntry(movieId: Long): LiveData<WatchListEntity?> {
-        return watchListDao.getEntryByMovieId(movieId)
+        return watchListDao.getEntryByMovieId(userId, movieId)
     }
 
-    fun getWatchListByStatus(status: WatchStatus): LiveData<List<WatchListItem>>{
-       return watchListDao.getWatchListByStatus(status)
-    }
-
-    fun saveReview(movieId: Long,rating: Float,comment: String?,watchedAt: LocalDate = LocalDate.now()){
-        val review = ReviewEntity(movieId,rating,comment,watchedAt)
-        val watchList = WatchListEntity(movieId, WatchStatus.WATCHED,addedAt = System.currentTimeMillis())
-
-        reviewDao.insert(review)
-        watchListDao.insert(watchList)
+    fun saveReview(
+        movieId: Long,
+        rating: Float,
+        comment: String?,
+        watchedAt: LocalDate = LocalDate.now(),
+        onSuccess: () -> Unit,
+        onFailure: () -> Unit
+    ) {
+        try {
+            val review = ReviewEntity(userId, movieId, rating, comment, watchedAt)
+            val watchList = WatchListEntity(userId, movieId, WatchStatus.WATCHED, addedAt = System.currentTimeMillis())
+            reviewDao.insert(review)
+            watchListDao.insert(watchList)
+            onSuccess()
+        } catch (e: Exception) {
+            onFailure()
+        }
     }
 
     fun getReview(movieId: Long): LiveData<ReviewEntity?>{
-        return reviewDao.getReviewByMovieId(movieId)
+        return reviewDao.getReviewByMovieId(userId, movieId)
     }
 
     fun countReviews(): LiveData<Int>{
-        return reviewDao.countReviews()
+        return reviewDao.countReviews(userId)
     }
 
     fun getAverageRating(): LiveData<Double?>{
-        return reviewDao.averageRating()
+        return reviewDao.averageRating(userId)
     }
 
     fun countByStatus(status: WatchStatus): LiveData<Int>{
-        return watchListDao.countByStatus(status)
+        return watchListDao.countByStatus(userId, status)
     }
 
     fun getMovie(movieId: Long): LiveData<MovieEntity?> {
@@ -68,11 +90,24 @@ class DiaryRepository(context: Context) {
     }
 
     fun getRatingDistribution(): LiveData<List<RatingCount>>{
-        return reviewDao.ratingDistribution()
+        return reviewDao.ratingDistribution(userId)
     }
 
     fun getReviewedMovies():LiveData<List<MovieEntity>>{
-        return reviewDao.getReviewedMovies()
+        return reviewDao.getReviewedMovies(userId)
     }
+
+    fun saveMovie(movie: MovieEntity, onSuccess: () -> Unit, onFailure: () -> Unit) {
+        try {
+            movieDao.insert(movie)
+            onSuccess()
+        } catch (e: Exception) {
+            onFailure()
+        }
+    }
+    fun getWatchListByStringAndStatus(status: WatchStatus, string: String): LiveData<List<WatchListItem>> {
+        return watchListDao.getWatchListByStringAndStatus(userId, status, string)
+    }
+
 
 }

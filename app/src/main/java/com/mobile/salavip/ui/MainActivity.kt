@@ -10,9 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.navOptions
 import androidx.navigation.ui.setupWithNavController
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.ActivityMainBinding
@@ -36,7 +34,7 @@ class MainActivity : AppCompatActivity() {
                 systemBars.left,
                 systemBars.top,
                 systemBars.right,
-                maxOf(ime.bottom)
+                maxOf(systemBars.bottom, ime.bottom)
             )
             insets
         }
@@ -46,14 +44,15 @@ class MainActivity : AppCompatActivity() {
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHost.navController
         binding.bottomNav.setupWithNavController(navController)
-        binding.bottomNav.itemIconTintList = null
         binding.bottomNav.isItemActiveIndicatorEnabled = false
+
 
         val abas = setOf(
             R.id.watchListFragment3,
             R.id.searchFragment,
             R.id.myClubsFragment,
-            R.id.statsFragment
+            R.id.statsFragment,
+            R.id.profileFragment
         )
         navController.addOnDestinationChangedListener { _, destination, _ ->
             binding.bottomNav.visibility =

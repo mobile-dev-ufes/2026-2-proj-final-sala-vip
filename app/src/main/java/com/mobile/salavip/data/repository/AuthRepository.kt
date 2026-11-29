@@ -1,44 +1,50 @@
 package com.mobile.salavip.data.repository
 
+import android.content.Context
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
+import com.mobile.salavip.R
 
-class AuthRepository {
+class AuthRepository(private val context: Context) {
     private val auth = FirebaseAuth.getInstance()
 
-    fun registerUser(email: String, senha: String, result: (Result<Unit>) -> Unit){
-        auth.createUserWithEmailAndPassword(email, senha).addOnCompleteListener { it ->
+    private val userRepository = UserRepository(context)
+
+    fun registerUser(email: String, password: String,name: String, result: (Result<Unit>) -> Unit){
+        auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener { it ->
                 if (it.isSuccessful) {
-                    result(Result.success(Unit))
+                    userRepository.saveDisplayName(name){ msg ->
+                       result(msg)
+                    }
                 }
 
             }
             .addOnFailureListener {
             val msg = when (it) {
-                is FirebaseAuthInvalidCredentialsException -> "Digite um email válido"
-                is FirebaseAuthWeakPasswordException -> "Digite uma senha com no mínimo 6 caracteres"
-                is FirebaseAuthUserCollisionException -> "Este e-mail já foi cadastrado"
-                is FirebaseNetworkException -> "Falha ao conectar com a internet"
-                else -> "Houve algum problema no cadastro"
+                is FirebaseAuthInvalidCredentialsException -> context.getString(R.string.invalid_credentials_exception)
+                is FirebaseAuthWeakPasswordException -> context.getString(R.string.weak_password_exception)
+                is FirebaseAuthUserCollisionException -> context.getString(R.string.user_collision_exception)
+                is FirebaseNetworkException -> context.getString(R.string.network_exception)
+                else -> context.getString(R.string.auth_else)
             }
             result(Result.failure(Exception(msg)))
         }
     }
-    fun loginUser(email: String, senha: String, result: (Result<Unit>) -> Unit){
-        auth.signInWithEmailAndPassword(email, senha).addOnCompleteListener { it ->
+    fun loginUser(email: String, password: String, result: (Result<Unit>) -> Unit){
+        auth.signInWithEmailAndPassword(email, password).addOnCompleteListener { it ->
             if (it.isSuccessful) {
                 result(Result.success(Unit))
             }
         }
             .addOnFailureListener {
                 val msg = when (it) {
-                    is FirebaseAuthInvalidUserException  -> "Este usuário não existe"
-                    is FirebaseNetworkException -> "Falha ao conectar com a internet"
-                    else -> "Houve algum problema no login, tente novamente"
+                    is FirebaseAuthInvalidUserException  -> context.getString(R.string.invalid_user_exception)
+                    is FirebaseNetworkException -> context.getString(R.string.network_exception)
+                    else -> context.getString(R.string.login_else)
                 }
                 result(Result.failure(Exception(msg)))
             }

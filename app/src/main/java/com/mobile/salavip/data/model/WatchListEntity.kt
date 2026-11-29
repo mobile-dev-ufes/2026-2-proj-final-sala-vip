@@ -1,12 +1,10 @@
 package com.mobile.salavip.data.model
 
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 
-
-@Entity(tableName = "watch_list")
+@Entity(tableName = "watch_list", primaryKeys = ["userId", "movieId"])
 data class WatchListEntity (
-    @PrimaryKey
+    val userId: String,
     val movieId: Long,
     val status: WatchStatus,
     val addedAt: Long
