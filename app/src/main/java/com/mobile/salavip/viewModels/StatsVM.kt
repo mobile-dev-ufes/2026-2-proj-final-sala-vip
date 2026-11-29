@@ -21,8 +21,11 @@ class StatsVM(application: Application) : AndroidViewModel(application) {
 
     private val diaryRepository = DiaryRepository(application)
 
-    /** Quantos filmes o usuário viu, contando os filmes que ele avaliou. */
-    val watchedCount: LiveData<Int> = diaryRepository.countReviews()
+    /** Quantos filmes o usuário tem na aba "Visto", avaliados ou não. */
+    val watchedCount: LiveData<Int> = diaryRepository.countByStatus(WatchStatus.WATCHED)
+
+    /** Quantos filmes o usuário avaliou. Decide se o gráfico de notas aparece. */
+    val reviewCount: LiveData<Int> = diaryRepository.countReviews()
 
     /** Média das notas do usuário, ou `null` se ele não tiver avaliações. */
     val averageRating: LiveData<Double?> = diaryRepository.getAverageRating()
@@ -46,14 +49,15 @@ class StatsVM(application: Application) : AndroidViewModel(application) {
         }
 
     /**
-     * Os 5 gêneros mais frequentes entre os filmes avaliados, do mais para o menos frequente.
+     * Os 5 gêneros mais frequentes entre os filmes da aba "Visto", do mais para o menos
+     * frequente.
      *
-     * Cada item tem o nome do gênero no idioma do aparelho e quantos filmes avaliados têm
-     * esse gênero. Um filme com vários gêneros conta uma vez em cada um deles.
+     * Cada item tem o nome do gênero no idioma do aparelho e quantos filmes vistos têm esse
+     * gênero. Um filme com vários gêneros conta uma vez em cada um deles.
      */
     val topGenres: LiveData<List<Pair<String, Int>>> =
-        diaryRepository.getReviewedMovies().map { movies ->
-            movies.flatMap { it.genres }
+        diaryRepository.getWatchListByStringAndStatus(WatchStatus.WATCHED, "").map { items ->
+            items.flatMap { it.movie.genres }
                 .groupingBy { it }
                 .eachCount()
                 .entries

@@ -41,7 +41,7 @@
     <string name="stats_hours_label">want to watch</string>
     <string name="stats_genres_title">Most watched genres</string>
     <string name="stats_ratings_title">Your ratings</string>
-    <string name="stats_empty">Rate some movies to see your stats here.</string>
+    <string name="stats_empty">Mark movies as watched to see your stats here.</string>
     <string name="watchlist_tab_want_to_watch">To watch · %1$d</string>
     <string name="watchlist_tab_watching">Watching · %1$d</string>
     <string name="watchlist_tab_watched">Seen · %1$d</string>
@@ -170,6 +170,7 @@
     <string name="rate_session_saved">Rating sent to the club</string>
     <string name="rate_session_error_save">Could not send rating</string>
     <string name="rate_session_title">Session rating</string>
+    <string name="rate_session_btn">Rate session movie</string>
     <string name="empty_search">Empty search! Type something.</string>
     <string name="missing_fields_error">Fill in all fields</string>
     <string name="incompatible_passwords_error"> Passwords do not match</string>

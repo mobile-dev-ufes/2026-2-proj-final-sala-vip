@@ -114,6 +114,16 @@ class SessionRepository {
             }
     }
 
+    fun getSuggestionPoster(clubId: String, sessionId: String, movieId: Long, result: (Result<String?>) -> Unit) {
+        sessionsRef(clubId).document(sessionId).collection("suggestions")
+            .whereEqualTo("movieId", movieId).limit(1).get()
+            .addOnSuccessListener { snapshot ->
+                val suggestion = snapshot.documents.firstOrNull()?.toObject(Suggestion::class.java)
+                result(Result.success(suggestion?.posterPath))
+            }
+            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
+    }
+
     fun observeVotes(clubId: String, sessionId: String, result: (Result<Map<String, String>>) -> Unit
     ): ListenerRegistration {
         return sessionsRef(clubId).document(sessionId).collection("votes")

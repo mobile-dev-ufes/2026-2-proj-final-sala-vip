@@ -23,8 +23,9 @@ import java.util.Locale
  * Tela Estatísticas: resume o diário do usuário com contadores e dois gráficos.
  *
  * Mostra quantos filmes o usuário viu, a média das notas, quantos filmes quer ver, a
- * distribuição das notas e os gêneros mais vistos. Sem avaliações, os gráficos são
- * escondidos e aparece uma mensagem de lista vazia.
+ * distribuição das notas e os gêneros mais vistos. O gráfico de gêneros depende dos
+ * filmes vistos e o de notas, das avaliações; sem nenhum filme visto, aparece uma
+ * mensagem de tela vazia.
  */
 class StatsFragment : Fragment() {
 
@@ -55,7 +56,11 @@ class StatsFragment : Fragment() {
     private fun setObservers() {
         statsVM.watchedCount.observe(viewLifecycleOwner) { count ->
             binding.textStatsWatchedValue.text = count.toString()
-            showContent(count > 0)
+            showGenres(count > 0)
+        }
+
+        statsVM.reviewCount.observe(viewLifecycleOwner) { count ->
+            showRatings(count > 0)
         }
 
         statsVM.averageRating.observe(viewLifecycleOwner) { average ->
@@ -132,20 +137,29 @@ class StatsFragment : Fragment() {
     }
 
     /**
-     * Mostra os gráficos quando há avaliações, ou a mensagem de lista vazia quando não há.
+     * Mostra o gráfico de gêneros quando há filmes vistos, ou a mensagem de tela vazia
+     * quando não há.
      *
-     * @param hasReviews `true` se o usuário tiver pelo menos um filme visto.
+     * @param hasWatched `true` se o usuário tiver pelo menos um filme na aba "Visto".
      */
-    private fun showContent(hasReviews: Boolean) {
-        binding.viewCardGenres.isVisible = hasReviews
-        binding.textStatsGenresTitle.isVisible = hasReviews
-        binding.chartGenres.isVisible = hasReviews
+    private fun showGenres(hasWatched: Boolean) {
+        binding.viewCardGenres.isVisible = hasWatched
+        binding.textStatsGenresTitle.isVisible = hasWatched
+        binding.chartGenres.isVisible = hasWatched
+
+        binding.textStatsEmpty.isVisible = !hasWatched
+    }
+
+    /**
+     * Mostra o gráfico de notas quando há avaliações e o esconde quando não há.
+     *
+     * @param hasReviews `true` se o usuário tiver avaliado pelo menos um filme.
+     */
+    private fun showRatings(hasReviews: Boolean) {
         binding.viewCardRatings.isVisible = hasReviews
         binding.textStatsRatingsTitle.isVisible = hasReviews
         binding.textStatsRatingsSummary.isVisible = hasReviews
         binding.chartRatings.isVisible = hasReviews
-
-        binding.textStatsEmpty.isVisible = !hasReviews
     }
 
     /**

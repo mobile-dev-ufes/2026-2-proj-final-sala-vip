@@ -63,6 +63,9 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
 
     private var closedSessionListener: ListenerRegistration? = null
 
+    private val _winnerPoster = MutableLiveData<String?>()
+    val winnerPoster: LiveData<String?> = _winnerPoster
+
     private val _suggestions = MutableLiveData<List<Suggestion>>()
     val suggestions: LiveData<List<Suggestion>> = _suggestions
 
@@ -220,10 +223,24 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
                 .onFailure { _loadError.value = (it as? DataException)?.error.toMessageRes() }
         }
         closedSessionListener = sessionRepository.observeLatestClosedSession(clubId) { result ->
-            result.onSuccess { _lastClosedSession.value = it }
+            result.onSuccess { closed ->
+                _lastClosedSession.value = closed
+                loadWinnerPoster(clubId, closed)
+            }
         }
         clubListener = clubRepository.observeClub(clubId) { result ->
             result.onSuccess { _ownerId.value = it.ownerId }
+        }
+    }
+
+    private fun loadWinnerPoster(clubId: String, closed: Session?) {
+        val movieId = closed?.winnerMovieId
+        if (closed == null || movieId == null) {
+            _winnerPoster.value = null
+            return
+        }
+        sessionRepository.getSuggestionPoster(clubId, closed.id, movieId) { result ->
+            _winnerPoster.value = result.getOrNull()
         }
     }
 

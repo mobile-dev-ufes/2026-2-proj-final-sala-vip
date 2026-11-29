@@ -40,7 +40,7 @@
     <string name="stats_hours_label">quero ver</string>
     <string name="stats_genres_title">Gêneros mais vistos</string>
     <string name="stats_ratings_title">Suas notas</string>
-    <string name="stats_empty">Avalie alguns filmes para ver suas estatísticas aqui.</string>
+    <string name="stats_empty">Marque filmes como vistos para ver suas estatísticas aqui.</string>
     <string name="watchlist_tab_want_to_watch">Quero ver · %1$d</string>
     <string name="watchlist_tab_watching">Vendo · %1$d</string>
     <string name="watchlist_tab_watched">Visto · %1$d</string>
@@ -169,6 +169,7 @@
     <string name="rate_session_saved">Nota enviada para o clube</string>
     <string name="rate_session_error_save">Não foi possível enviar a nota</string>
     <string name="rate_session_title">Nota da sessão</string>
+    <string name="rate_session_btn">Avaliar filme da sessão</string>
     <string name="empty_search">Busca vazia! Digite algo.</string>
     <string name="missing_fields_error">Preencha todos os campos</string>
     <string name="incompatible_passwords_error"> Senhas incompativéis</string>
