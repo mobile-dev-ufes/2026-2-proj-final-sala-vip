@@ -41,7 +41,11 @@ class StatsFragment : Fragment() {
     private fun setObservers() {
         statsVM.watchedCount.observe(viewLifecycleOwner) { count ->
             binding.textStatsWatchedValue.text = count.toString()
-            showContent(count > 0)
+            showGenres(count > 0)
+        }
+
+        statsVM.reviewCount.observe(viewLifecycleOwner) { count ->
+            showRatings(count > 0)
         }
 
         statsVM.averageRating.observe(viewLifecycleOwner) { average ->
@@ -117,16 +121,19 @@ class StatsFragment : Fragment() {
         }
     }
 
-    private fun showContent(hasReviews: Boolean) {
-        binding.viewCardGenres.isVisible = hasReviews
-        binding.textStatsGenresTitle.isVisible = hasReviews
-        binding.chartGenres.isVisible = hasReviews
+    private fun showGenres(hasWatched: Boolean) {
+        binding.viewCardGenres.isVisible = hasWatched
+        binding.textStatsGenresTitle.isVisible = hasWatched
+        binding.chartGenres.isVisible = hasWatched
+
+        binding.textStatsEmpty.isVisible = !hasWatched
+    }
+
+    private fun showRatings(hasReviews: Boolean) {
         binding.viewCardRatings.isVisible = hasReviews
         binding.textStatsRatingsTitle.isVisible = hasReviews
         binding.textStatsRatingsSummary.isVisible = hasReviews
         binding.chartRatings.isVisible = hasReviews
-
-        binding.textStatsEmpty.isVisible = !hasReviews
     }
 
     private fun setupRatingsChart() {

@@ -13,6 +13,7 @@ import androidx.navigation.fragment.findNavController
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentClubBinding
 import com.mobile.salavip.ui.adapter.MemberAvatarAdapter
+import com.mobile.salavip.ui.adapter.RankingAdapter
 import com.mobile.salavip.viewModels.ClubVM
 import com.mobile.salavip.viewModels.SessionVM
 import java.text.SimpleDateFormat
@@ -23,6 +24,7 @@ class ClubFragment : Fragment() {
     private lateinit var sessionVM: SessionVM
     private lateinit var binding: FragmentClubBinding
     private lateinit var avatarAdapter: MemberAvatarAdapter
+    private val rankingAdapter = RankingAdapter()
     private var clubId = ""
 
     override fun onCreateView(
@@ -45,6 +47,7 @@ class ClubFragment : Fragment() {
 
         avatarAdapter = MemberAvatarAdapter()
         binding.recyclerMemberAvatars.adapter = avatarAdapter
+        binding.recyclerRanking.adapter = rankingAdapter
 
         binding.btnBack.setOnClickListener { findNavController().popBackStack() }
         binding.btnInvite.setOnClickListener { shareInvite() }
@@ -76,6 +79,7 @@ class ClubFragment : Fragment() {
             binding.textClubName.text = club.name
         }
         clubVM.avatars.observe(viewLifecycleOwner) { avatarAdapter.updateList(it) }
+        clubVM.ranking.observe(viewLifecycleOwner) { rankingAdapter.updateList(it) }
         clubVM.leaving.observe(viewLifecycleOwner) { binding.btnLeaveClub.isEnabled = !it }
         clubVM.leaveError.observe(viewLifecycleOwner) { resId ->
             if (resId != null) Toast.makeText(requireContext(), resId, Toast.LENGTH_SHORT).show()
@@ -112,6 +116,7 @@ class ClubFragment : Fragment() {
             binding.btnVote.setOnClickListener {
                 findNavController().navigate(R.id.sessionFragment, Bundle().apply { putString("clubId", clubId) })
             }
+            binding.btnRateSession.visibility = View.GONE
         } else {
             binding.textSessionDate.setText(R.string.no_next_session)
             binding.textSessionStatus.text = closed?.winnerTitle?.let {
@@ -120,6 +125,22 @@ class ClubFragment : Fragment() {
             binding.btnVote.setText(R.string.new_session_btn)
             binding.btnVote.setOnClickListener {
                 findNavController().navigate(R.id.createSessionFragment, Bundle().apply { putString("clubId", clubId) })
+            }
+            val winnerMovieId = closed?.winnerMovieId
+            val winnerTitle = closed?.winnerTitle
+            if (closed != null && winnerMovieId != null && winnerTitle != null) {
+                binding.btnRateSession.visibility = View.VISIBLE
+                binding.btnRateSession.setOnClickListener {
+                    findNavController().navigate(R.id.rateSessionFragment, Bundle().apply {
+                        putString("clubId", clubId)
+                        putString("sessionId", closed.id)
+                        putLong("movieId", winnerMovieId)
+                        putString("title", winnerTitle)
+                        putString("posterPath", sessionVM.winnerPoster.value)
+                    })
+                }
+            } else {
+                binding.btnRateSession.visibility = View.GONE
             }
         }
     }

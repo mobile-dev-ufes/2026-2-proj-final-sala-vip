@@ -13,7 +13,8 @@ class StatsVM(application: Application) : AndroidViewModel(application) {
 
     private val diaryRepository = DiaryRepository(application)
 
-    val watchedCount: LiveData<Int> = diaryRepository.countReviews()
+    val watchedCount: LiveData<Int> = diaryRepository.countByStatus(WatchStatus.WATCHED)
+    val reviewCount: LiveData<Int> = diaryRepository.countReviews()
     val averageRating: LiveData<Double?> = diaryRepository.getAverageRating()
     val wantToWatchCount: LiveData<Int> = diaryRepository.countByStatus(WatchStatus.WANT_TO_WATCH)
 
@@ -27,8 +28,8 @@ class StatsVM(application: Application) : AndroidViewModel(application) {
         }
 
     val topGenres: LiveData<List<Pair<String, Int>>> =
-        diaryRepository.getReviewedMovies().map { movies ->
-            movies.flatMap { it.genres }
+        diaryRepository.getWatchListByStringAndStatus(WatchStatus.WATCHED, "").map { items ->
+            items.flatMap { it.movie.genres }
                 .groupingBy { it }
                 .eachCount()
                 .entries

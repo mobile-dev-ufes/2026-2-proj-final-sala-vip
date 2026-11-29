@@ -10,9 +10,11 @@ import com.mobile.salavip.data.repository.ClubRepository
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.DataError
 import com.mobile.salavip.data.model.DataException
+import com.mobile.salavip.data.model.RankingItem
 import com.mobile.salavip.data.model.Session
 import com.mobile.salavip.data.model.UserProfile
 import com.mobile.salavip.data.repository.SessionRepository
+import com.mobile.salavip.util.RankingBuilder
 
 data class AvatarItem(val uid: String = "", val text: String, val isOverflow: Boolean = false)
 data class ClubItem(val club: Club, val nextSession: Session?)
@@ -69,6 +71,11 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
 
     private val _leaveError = MutableLiveData<Int?>()
     val leaveError: LiveData<Int?> = _leaveError
+
+    private val _ranking = MutableLiveData<List<RankingItem>>()
+    val ranking: LiveData<List<RankingItem>> = _ranking
+
+    private var ratingsListener: ListenerRegistration? = null
 
     fun isOwner(): Boolean = _club.value?.ownerId == clubRepository.currentUserId()
 
@@ -163,11 +170,18 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
                 }
                 .onFailure { _clubError.value = (it as? DataException)?.error.toMessageRes() }
         }
+        ratingsListener = sessionRepository.observeRatings(clubId) { result ->
+            result
+                .onSuccess { ratings -> _ranking.value = RankingBuilder.build(ratings) }
+                .onFailure { _clubError.value = (it as? DataException)?.error.toMessageRes() }
+        }
     }
 
     fun stopObserving() {
         clubListener?.remove()
         clubListener = null
+        ratingsListener?.remove()
+        ratingsListener = null
     }
 
     override fun onCleared() {
