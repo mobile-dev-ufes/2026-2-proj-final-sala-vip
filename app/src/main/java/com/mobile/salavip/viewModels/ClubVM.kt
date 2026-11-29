@@ -11,9 +11,10 @@ import com.mobile.salavip.R
 import com.mobile.salavip.data.model.DataError
 import com.mobile.salavip.data.model.DataException
 import com.mobile.salavip.data.model.Session
+import com.mobile.salavip.data.model.UserProfile
 import com.mobile.salavip.data.repository.SessionRepository
 
-data class AvatarItem(val text: String, val isOverflow: Boolean = false)
+data class AvatarItem(val uid: String = "", val text: String, val isOverflow: Boolean = false)
 data class ClubItem(val club: Club, val nextSession: Session?)
 private const val MAX_AVATARS = 4
 
@@ -161,15 +162,15 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         stopObserving()
     }
 
+
     private fun loadAvatars(memberIds: List<String>) {
         val visibleIds = memberIds.take(MAX_AVATARS)
         val extra = memberIds.size - visibleIds.size
 
         clubRepository.getProfiles(visibleIds) { result ->
-            // se a busca falhar, os avatares aparecem com "?"
-            val names = result.getOrNull()?.map { it.displayName } ?: visibleIds.map { "" }
-            val items = names.map { AvatarItem(initialsOf(it)) }.toMutableList()
-            if (extra > 0) items.add(AvatarItem("+$extra", isOverflow = true))
+            val profiles = result.getOrNull() ?: visibleIds.map { UserProfile(uid = it) }
+            val items = profiles.map { AvatarItem(it.uid, initialsOf(it.displayName)) }.toMutableList()
+            if (extra > 0) items.add(AvatarItem(text = "+$extra", isOverflow = true))
             _avatars.value = items
         }
     }

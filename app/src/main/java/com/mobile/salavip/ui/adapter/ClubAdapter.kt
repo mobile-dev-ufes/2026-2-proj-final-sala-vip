@@ -2,6 +2,7 @@ package com.mobile.salavip.ui.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.Club
@@ -14,6 +15,15 @@ class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapte
 
     private var items: List<ClubItem> = emptyList()
     private val dateFormat = SimpleDateFormat("EEE dd/MM 'às' HH:mm", Locale.forLanguageTag("pt-BR"))
+
+    private val coverColors = intArrayOf(
+        R.color.avatar_member_1,
+        R.color.avatar_member_2,
+        R.color.avatar_member_3,
+        R.color.avatar_member_4,
+        R.color.avatar_member_5,
+        R.color.avatar_member_6
+    )
 
     class ClubViewHolder(val binding: ItemMyClubsBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -34,6 +44,9 @@ class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapte
         val membersCount = club.memberIds.size
 
         holder.binding.textClubName.text = club.name
+        val colorRes = coverColors[Math.floorMod(club.id.hashCode(), coverColors.size)]
+        holder.binding.imageClubCover.background.mutate()
+            .setTint(ContextCompat.getColor(context, colorRes))
         holder.binding.textMembers.text = context.resources.getQuantityString(
             R.plurals.club_members_plural, membersCount, membersCount
         )
