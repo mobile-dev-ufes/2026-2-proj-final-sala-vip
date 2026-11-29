@@ -159,4 +159,23 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
+    fun observeLatestClosedSession(
+        clubId: String,
+        result: (Result<Session?>) -> Unit
+    ): ListenerRegistration {
+        return sessionsRef(clubId).whereEqualTo("status", "closed")
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    result(Result.failure(DataException(error.toDataError())))
+                    return@addSnapshotListener
+                }
+                val latest = snapshot?.documents.orEmpty()
+                    .mapNotNull { doc ->
+                        doc.toObject(Session::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
+                    }
+                    .maxByOrNull { it.date.seconds }
+                result(Result.success(latest))
+            }
+    }
+
 }

@@ -56,6 +56,11 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
     private val _session = MutableLiveData<Session?>()
     val session: LiveData<Session?> = _session
 
+    private val _lastClosedSession = MutableLiveData<Session?>()
+    val lastClosedSession: LiveData<Session?> = _lastClosedSession
+
+    private var closedSessionListener: ListenerRegistration? = null
+
     private val _suggestions = MutableLiveData<List<Suggestion>>()
     val suggestions: LiveData<List<Suggestion>> = _suggestions
 
@@ -84,6 +89,8 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
     }
 
     private val _votes = MutableLiveData<Map<String, String>>(emptyMap())   // uid -> suggestionId
+
+
 
     // junta sugestões e votos numa lista pronta para o adapter
     val suggestionItems = MediatorLiveData<List<SuggestionItem>>().apply {
@@ -202,6 +209,9 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
                 .onSuccess { _session.value = it }
                 .onFailure { _loadError.value = (it as? DataException)?.error.toMessageRes() }
         }
+        closedSessionListener = sessionRepository.observeLatestClosedSession(clubId) { result ->
+            result.onSuccess { _lastClosedSession.value = it }
+        }
         clubListener = clubRepository.observeClub(clubId) { result ->
             result.onSuccess { _ownerId.value = it.ownerId }
         }
@@ -210,6 +220,8 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
     fun stopObserving() {
         sessionListener?.remove()
         sessionListener = null
+        closedSessionListener?.remove()
+        closedSessionListener = null
         suggestionsListener?.remove()
         suggestionsListener = null
         suggestionsSessionId = null
