@@ -61,6 +61,16 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
     private val _clubItems = MutableLiveData<List<ClubItem>>()
     val clubItems: LiveData<List<ClubItem>> = _clubItems
 
+    private val _leaving = MutableLiveData(false)
+    val leaving: LiveData<Boolean> = _leaving
+
+    private val _left = MutableLiveData(false)
+    val left: LiveData<Boolean> = _left
+
+    private val _leaveError = MutableLiveData<Int?>()
+    val leaveError: LiveData<Int?> = _leaveError
+
+    fun isOwner(): Boolean = _club.value?.ownerId == clubRepository.currentUserId()
 
     fun createClub(name: String) {
         if (_loading.value == true) return   // já está gravando: ignora o segundo clique
@@ -130,9 +140,11 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
                 .onSuccess { _joinedClub.value = it }
                 .onFailure { exception ->
                     val dataError = (exception as? DataException)?.error
-                    _joinError.value =
-                        if (dataError == DataError.NOT_FOUND) R.string.error_invalid_code
-                        else dataError.toMessageRes()
+                    _joinError.value = when (dataError) {
+                        DataError.NOT_FOUND -> R.string.error_invalid_code
+                        DataError.NO_PERMISSION -> R.string.error_club_closed
+                        else -> dataError.toMessageRes()
+                    }
                 }
         }
     }
@@ -162,7 +174,6 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         stopObserving()
     }
 
-
     private fun loadAvatars(memberIds: List<String>) {
         val visibleIds = memberIds.take(MAX_AVATARS)
         val extra = memberIds.size - visibleIds.size
@@ -181,6 +192,17 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
             words.isEmpty() -> "?"
             words.size == 1 -> words[0].take(2).uppercase()
             else -> (words.first().take(1) + words.last().take(1)).uppercase()
+        }
+    }
+
+    fun leaveClub(clubId: String) {
+        if (_leaving.value == true) return
+        _leaving.value = true
+        clubRepository.leaveClub(clubId) { result ->
+            _leaving.value = false
+            result
+                .onSuccess { _left.value = true }
+                .onFailure { _leaveError.value = (it as? DataException)?.error.toMessageRes() }
         }
     }
 

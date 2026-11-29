@@ -227,6 +227,12 @@
     <string name="close_voting_yes">Close</string>
     <string name="invite_share_chooser">Share invite</string>
     <string name="invite_share_message">Join my club \"%1$s\" on SalaVIP! Code: %2$s</string>
-    <string name="last_session_winner">Last winner: %1$s</string>
+    <string name="last_session_winner">Last session winner (%1$s): %2$s</string>
     <string name="my_club_next_session">Next session: %1$s · voting open</string>
+    <string name="leave_club_btn">Leave club</string>
+    <string name="leave_club_title">Leave club?</string>
+    <string name="leave_club_message">You will no longer see sessions and rankings for this club.</string>
+    <string name="leave_club_owner_message">You are the club owner. If you leave, the oldest member will become the new owner.</string>
+    <string name="leave_club_yes">Leave</string>
+    <string name="error_club_closed">This club is not accepting new members</string>
 </resources>

@@ -29,6 +29,7 @@ class ClubRepository {
 
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
+    fun currentUserId(): String? = auth.currentUser?.uid
 
     private fun generateInviteCode(): String {
         // Caracteres sem ambiguidade visual (sem 0, O, 1, I, L)
@@ -41,7 +42,7 @@ class ClubRepository {
     }
 
     fun createClub(name: String, result: (Result<Club>) -> Unit) {
-        val uid = auth.currentUser?.uid
+        val uid = currentUserId()
         if (uid == null) {
             result(Result.failure(DataException(DataError.NO_PERMISSION)))
             return
@@ -80,7 +81,7 @@ class ClubRepository {
     }
 
     fun joinClubByCode(code: String, result: (Result<Club>) -> Unit) {
-        val uid = auth.currentUser?.uid
+        val uid = currentUserId()
         if (uid == null) {
             result(Result.failure(DataException(DataError.NO_PERMISSION)))
             return
@@ -130,7 +131,7 @@ class ClubRepository {
     }
 
     fun getMyClubs(result: (Result<List<Club>>) -> Unit) {
-        val uid = auth.currentUser?.uid
+        val uid = currentUserId()
         if (uid == null) {
             result(Result.failure(DataException(DataError.NO_PERMISSION)))
             return
@@ -145,10 +146,6 @@ class ClubRepository {
                 result(Result.success(clubs))
             }
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
-    }
-
-    fun observeMyClubs(result: (Result<List<Club>>) -> Unit): ListenerRegistration {
-        TODO("")
     }
 
     fun observeClub(clubId: String, result: (Result<Club>) -> Unit): ListenerRegistration {
@@ -185,7 +182,35 @@ class ClubRepository {
     }
 
     fun leaveClub(clubId: String, result: (Result<Unit>) -> Unit) {
-        TODO("")
+        val uid = currentUserId()
+        if (uid == null) {
+            result(Result.failure(DataException(DataError.NO_PERMISSION)))
+            return
+        }
+        val clubRef = db.collection("clubs").document(clubId)
+
+        // transação: lê a lista atual e grava a nova, sem outra pessoa mudar no meio
+        db.runTransaction { transaction ->
+            val snapshot = transaction.get(clubRef)
+            val members = (snapshot.get("memberIds") as? List<*>)
+                ?.filterIsInstance<String>().orEmpty()
+            if (uid !in members) {
+                throw FirebaseFirestoreException(
+                    "Não é membro", FirebaseFirestoreException.Code.PERMISSION_DENIED
+                )
+            }
+
+            val remaining = members.filter { it != uid }
+            val updates = mutableMapOf<String, Any>("memberIds" to remaining)
+            // se o dono sai, o membro mais antigo que ficou vira o dono
+            if (snapshot.getString("ownerId") == uid && remaining.isNotEmpty()) {
+                updates["ownerId"] = remaining.first()
+            }
+            transaction.update(clubRef, updates)
+            null
+        }
+            .addOnSuccessListener { result(Result.success(Unit)) }
+            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
     // Registra a nota do usuário logado para o filme, em
@@ -200,7 +225,7 @@ class ClubRepository {
         comment: String?,
         result: (Result<Unit>) -> Unit
     ) {
-        val uid = auth.currentUser?.uid
+        val uid = currentUserId()
         if (uid == null) {
             result(Result.failure(DataException(DataError.NO_PERMISSION)))
             return

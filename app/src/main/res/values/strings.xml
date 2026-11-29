@@ -226,7 +226,13 @@
     <string name="close_voting_yes">Encerrar</string>
     <string name="invite_share_chooser">Compartilhar convite</string>
     <string name="invite_share_message">Entre no meu clube \"%1$s\" no SalaVIP! Código: %2$s</string>
-    <string name="last_session_winner">Último vencedor: %1$s</string>
+    <string name="last_session_winner">Vencedor da última sessão (%1$s): %2$s</string>
     <string name="my_club_next_session">Próxima sessão: %1$s · votação aberta</string>
+    <string name="leave_club_btn">Sair do clube</string>
+    <string name="leave_club_title">Sair do clube?</string>
+    <string name="leave_club_message">Você deixará de ver as sessões e o ranking deste clube.</string>
+    <string name="leave_club_owner_message">Você é o dono do clube. Ao sair, o membro mais antigo passa a ser o novo dono.</string>
+    <string name="leave_club_yes">Sair</string>
+    <string name="error_club_closed">Este clube não aceita novos membros</string>
 
 </resources>

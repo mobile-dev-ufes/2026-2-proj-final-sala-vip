@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.mobile.salavip.R
@@ -47,6 +48,7 @@ class ClubFragment : Fragment() {
 
         binding.btnBack.setOnClickListener { findNavController().popBackStack() }
         binding.btnInvite.setOnClickListener { shareInvite() }
+        binding.btnLeaveClub.setOnClickListener { confirmLeave() }
 
         setObserver()
         clubVM.startObserving(clubId)
@@ -74,18 +76,34 @@ class ClubFragment : Fragment() {
             binding.textClubName.text = club.name
         }
         clubVM.avatars.observe(viewLifecycleOwner) { avatarAdapter.updateList(it) }
-        clubVM.clubError.observe(viewLifecycleOwner) { resId ->
+        clubVM.leaving.observe(viewLifecycleOwner) { binding.btnLeaveClub.isEnabled = !it }
+        clubVM.leaveError.observe(viewLifecycleOwner) { resId ->
             if (resId != null) Toast.makeText(requireContext(), resId, Toast.LENGTH_SHORT).show()
+        }
+        clubVM.left.observe(viewLifecycleOwner) { left ->
+            if (left == true) findNavController().popBackStack()
+        }
+        clubVM.clubError.observe(viewLifecycleOwner) { resId ->
+            if (resId != null && !isLeaving()) {
+                Toast.makeText(requireContext(), resId, Toast.LENGTH_SHORT).show()
+            }
         }
 
         sessionVM.session.observe(viewLifecycleOwner) { updateCard() }
         sessionVM.lastClosedSession.observe(viewLifecycleOwner) { updateCard() }
+        sessionVM.loadError.observe(viewLifecycleOwner) { resId ->
+            if (resId != null && !isLeaving()) {
+                Toast.makeText(requireContext(), resId, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun updateCard() {
         val open = sessionVM.session.value
         val closed = sessionVM.lastClosedSession.value
-        val format = SimpleDateFormat("EEE, dd/MM 'às' HH:mm", Locale.forLanguageTag("pt-BR"))
+        val locale = Locale.forLanguageTag("pt-BR")
+        val format = SimpleDateFormat("EEE, dd/MM 'às' HH:mm", locale)
+        val shortFormat = SimpleDateFormat("dd/MM", locale)
 
         if (open != null) {
             binding.textSessionDate.text = format.format(open.date.toDate())
@@ -96,11 +114,26 @@ class ClubFragment : Fragment() {
             }
         } else {
             binding.textSessionDate.setText(R.string.no_next_session)
-            binding.textSessionStatus.text = closed?.winnerTitle?.let { getString(R.string.last_session_winner, it) }.orEmpty()
+            binding.textSessionStatus.text = closed?.winnerTitle?.let {
+                getString(R.string.last_session_winner, shortFormat.format(closed.date.toDate()), it)
+            }.orEmpty()
             binding.btnVote.setText(R.string.new_session_btn)
             binding.btnVote.setOnClickListener {
                 findNavController().navigate(R.id.createSessionFragment, Bundle().apply { putString("clubId", clubId) })
             }
         }
+    }
+
+    private fun isLeaving() = clubVM.leaving.value == true || clubVM.left.value == true
+
+    private fun confirmLeave() {
+        val message = if (clubVM.isOwner()) R.string.leave_club_owner_message
+        else R.string.leave_club_message
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.leave_club_title)
+            .setMessage(message)
+            .setPositiveButton(R.string.leave_club_yes) { _, _ -> clubVM.leaveClub(clubId) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 }
