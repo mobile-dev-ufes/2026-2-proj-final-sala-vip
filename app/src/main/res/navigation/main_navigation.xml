@@ -185,7 +185,7 @@
     <fragment
         android:id="@+id/addSuggestionFragment"
         android:name="com.mobile.salavip.ui.AddSuggestionFragment"
-        android:label="Sugerir filme"
-        tools:layout="@layout/fragment_add_suggestion" />/>
+        android:label="@string/session_suggest_movie"
+        tools:layout="@layout/fragment_add_suggestion" />
 
 </navigation>

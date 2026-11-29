@@ -12,10 +12,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobile.salavip.R
-import com.mobile.salavip.data.model.response.MovieDto
 import com.mobile.salavip.databinding.FragmentAddSuggestionBinding
 import com.mobile.salavip.ui.adapter.SearchItemAdapter
-import com.mobile.salavip.ui.listener.SearchItemListener
 import com.mobile.salavip.viewModels.SearchVM
 import com.mobile.salavip.viewModels.SessionVM
 
@@ -23,7 +21,7 @@ class AddSuggestionFragment : Fragment() {
     private lateinit var binding: FragmentAddSuggestionBinding
     private lateinit var searchVM: SearchVM
     private lateinit var sessionVM: SessionVM
-    private val adapter = SearchItemAdapter()
+    private lateinit var adapter: SearchItemAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -44,6 +42,19 @@ class AddSuggestionFragment : Fragment() {
             return
         }
 
+        adapter = SearchItemAdapter { m ->
+            val year = m.releaseDate?.take(4)
+            val name = if (year.isNullOrEmpty()) m.title else "${m.title} ($year)"
+            AlertDialog.Builder(requireContext())
+                .setTitle(R.string.suggest_confirm_title)
+                .setMessage(getString(R.string.suggest_confirm_message, name))
+                .setPositiveButton(R.string.suggest_confirm_yes) { _, _ ->
+                    sessionVM.suggest(clubId, sessionId, m)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+
         binding.recyclerResults.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerResults.adapter = adapter
 
@@ -55,20 +66,9 @@ class AddSuggestionFragment : Fragment() {
         binding.btnMoreResults.setOnClickListener {
             searchVM.searchMoreMoviesWithString(binding.editTextSearch.text.toString().trim())
         }
-        adapter.setListener(object : SearchItemListener {
-            override fun onClick(m: MovieDto) {
-                val year = m.releaseDate?.take(4)
-                val name = if (year.isNullOrEmpty()) m.title else "${m.title} ($year)"
-                AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.suggest_confirm_title)
-                    .setMessage(getString(R.string.suggest_confirm_message, name))
-                    .setPositiveButton(R.string.suggest_confirm_yes) { _, _ ->
-                        sessionVM.suggest(clubId, sessionId, m)
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
-            }
-        })
+
+        binding.recyclerResults.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerResults.adapter = adapter
         setObservers()
     }
 
