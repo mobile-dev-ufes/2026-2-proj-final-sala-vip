@@ -52,9 +52,9 @@ class MyClubsFragment : Fragment() {
     }
 
     private fun setObserver() {
-        clubVM.clubs.observe(viewLifecycleOwner) { clubs ->
-            adapter.updateList(clubs)
-            binding.textEmptyClubs.visibility = if (clubs.isEmpty()) View.VISIBLE else View.GONE
+        clubVM.clubItems.observe(viewLifecycleOwner) { items ->
+            adapter.updateList(items)
+            binding.textEmptyClubs.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
         }
 
         clubVM.listError.observe(viewLifecycleOwner) { resId ->

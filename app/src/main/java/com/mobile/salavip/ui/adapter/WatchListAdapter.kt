@@ -8,7 +8,8 @@ import com.mobile.salavip.databinding.ItemWatchListBinding
 import com.mobile.salavip.ui.viewHolder.WatchListVH
 
 class WatchListAdapter(
-    private val onItemClick: (WatchListItem) -> Unit
+    private val onItemClick: (WatchListItem) -> Unit,
+    private val onItemLongClick: (WatchListItem) -> Unit
 ) : RecyclerView.Adapter<WatchListVH>() {
 
     private var items: List<WatchListItem> = listOf()
@@ -17,7 +18,7 @@ class WatchListAdapter(
         val binding = ItemWatchListBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
-        return WatchListVH(binding, onItemClick)
+        return WatchListVH(binding, onItemClick,onItemLongClick)
     }
 
     override fun onBindViewHolder(holder: WatchListVH, position: Int) {

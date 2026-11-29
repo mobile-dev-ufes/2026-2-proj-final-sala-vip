@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -15,6 +16,8 @@ class ProfileFragment : Fragment() {
     private lateinit var binding: FragmentProfileBinding
 
     private val profileVm: ProfileVM by viewModels()
+
+    private val languageOptions = listOf("pt", "en")
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -28,9 +31,24 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setObservers()
         profileVm.loadProfile()
-
+        binding.switchTheme.isChecked = profileVm.isDark.value ?: true
+        binding.switchTheme.setOnCheckedChangeListener { _, bool ->
+            profileVm.SwitchTheme(bool)
+        }
         binding.logoutButton.setOnClickListener {
             profileVm.logout()
+        }
+        binding.switchNotifications.isChecked = profileVm.notifications.value ?: true
+        binding.switchNotifications.setOnCheckedChangeListener { _, bool ->
+            profileVm.setNotifications(bool)
+        }
+        binding.languageSwitcher.setSelection(languageOptions.indexOf(profileVm.language.value).coerceAtLeast(0))
+
+        binding.languageSwitcher.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
+                profileVm.setLanguage(languageOptions[pos])
+            }
+            override fun onNothingSelected(p: AdapterView<*>?) {}
         }
     }
 

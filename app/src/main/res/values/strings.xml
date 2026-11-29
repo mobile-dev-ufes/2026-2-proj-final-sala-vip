@@ -149,7 +149,7 @@
     <string name="error_invalid_code">Código inválido</string>
     <string name="profile">Perfil</string>
     <string name="name_value">Fulano</string>
-    <string name="tmdb_warning">ESte app usa a API do TMDB, mas não é endossado nem certificadp por ele</string>
+    <string name="tmdb_warning">Este app usa a API do TMDB, mas não é endossado nem certificado por ela.</string>
     <string name="logout">Sair da conta</string>
     <string name="change_theme"> Tema escuro</string>
     <string name="notications_on">Lembretes da sessão</string>
@@ -164,11 +164,30 @@
     <string name="error_load_profile">Problema ao carregar o perfil.</string>
     <string name="error_profile_not_found">Perfil não encontrado.</string>
     <string name="error_http">Erro no servidor: %1$d</string>
-    <string name="error_load_members">Failed to load club members.</string>
+    <string name="error_load_members">Falha ao carregar membros</string>
     <string name="ranking_position">#%1$d</string>
     <string name="rate_session_saved">Nota enviada para o clube</string>
     <string name="rate_session_error_save">Não foi possível enviar a nota</string>
     <string name="rate_session_title">Nota da sessão</string>
+    <string name="empty_search">Busca vazia! Digite algo.</string>
+    <string name="missing_fields_error">Preencha todos os campos</string>
+    <string name="incompatible_passwords_error"> Senhas incompativéis</string>
+    <string name="loading_movies">Encontrando filmes</string>
+    <string name="watchlist_search_hint">busque pelo nome</string>
+    <string name="watchlist_remove_title">Remover filme</string>
+    <string name="watchlist_remove_message">Remover %1$s da sua lista? A sua avaliação deste filme também será apagada.</string>
+    <string name="watchlist_remove_confirm">Remover</string>
+    <string name="cancel">Cancelar</string>
+    <string name="watchlist_removed">Filme removido com sucesso</string>
+    <string name ="invalid_credentials_exception">Digite um email válido</string>
+    <string name = "weak_password_exception"> Digite uma senha com no mínimo 6 caracteres</string>
+    <string name="user_collision_exception"> Este e-mail já foi cadastrado</string>
+    <string name="network_exception">Falha ao conectar com a internet</string>
+    <string name="auth_else">Houve algum problema no cadastro"</string>
+    <string name="invalid_user_exception">Este usuário não existe</string>
+    <string name="login_else">Houve algum problema no login, tente novamente</string>
+    <string name="not_logged_in_exception">Usuário não está logado</string>
+    <string name="unable_to_save_name_exception">Conta criada, mas não foi possível salvar o nome</string>
     <string name="create_session_title">Nova sessão</string>
     <string name="create_session_confirm">Criar sessão</string>
     <string name="session_date_label">Data</string>
@@ -197,5 +216,23 @@
     <string name="suggest_confirm_title">Sugerir este filme?</string>
     <string name="suggest_confirm_message">Adicionar “%1$s” às sugestões da sessão?</string>
     <string name="suggest_confirm_yes">Sugerir</string>
+    <plurals name="session_votes_count">
+        <item quantity="one">%1$d voto</item>
+        <item quantity="other">%1$d votos</item>
+    </plurals>
+    <string name="error_no_votes">Ninguém votou ainda. Peça ao clube para votar antes de encerrar</string>
+    <string name="close_voting_title">Encerrar a votação?</string>
+    <string name="close_voting_message">O filme mais votado vence, e não será mais possível votar nesta sessão.</string>
+    <string name="close_voting_yes">Encerrar</string>
+    <string name="invite_share_chooser">Compartilhar convite</string>
+    <string name="invite_share_message">Entre no meu clube \"%1$s\" no SalaVIP! Código: %2$s</string>
+    <string name="last_session_winner">Vencedor da última sessão (%1$s): %2$s</string>
+    <string name="my_club_next_session">Próxima sessão: %1$s · votação aberta</string>
+    <string name="leave_club_btn">Sair do clube</string>
+    <string name="leave_club_title">Sair do clube?</string>
+    <string name="leave_club_message">Você deixará de ver as sessões e o ranking deste clube.</string>
+    <string name="leave_club_owner_message">Você é o dono do clube. Ao sair, o membro mais antigo passa a ser o novo dono.</string>
+    <string name="leave_club_yes">Sair</string>
+    <string name="error_club_closed">Este clube não aceita novos membros</string>
 
 </resources>

@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -15,15 +16,23 @@ import com.mobile.salavip.data.model.MovieEntity
 import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.databinding.FragmentMovieScreenBinding
 import com.mobile.salavip.ui.viewHolder.SearchItemVH
+import com.mobile.salavip.util.GenreNames
 import com.mobile.salavip.viewModels.MovieScreenVM
 import com.mobile.salavip.viewModels.ReviewVM
+import kotlin.getValue
 
 
 class MovieScreenFragment : Fragment() {
     private lateinit var binding: FragmentMovieScreenBinding
     private val args: MovieScreenFragmentArgs by navArgs()
 
-    private lateinit var movieScreenVm: MovieScreenVM
+    private val movieScreenVm: MovieScreenVM by viewModels()
+
+    private val statusByPosition = listOf(
+        WatchStatus.WANT_TO_WATCH,
+        WatchStatus.WATCHING,
+        WatchStatus.WATCHED
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -35,7 +44,7 @@ class MovieScreenFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        movieScreenVm = ViewModelProvider(this).get(MovieScreenVM::class.java)
+
         binding.textMovieTitle.text = args.title
         binding.textMovieYear.text = args.releaseDate.take(4)
         binding.textMovieGenres.text = args.genres
@@ -52,7 +61,8 @@ class MovieScreenFragment : Fragment() {
             findNavController().navigateUp()
         }
         binding.avaliateButton.setOnClickListener {
-            val movie = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster)
+            val movie = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster,
+                args.genres)
             movieScreenVm.saveMovie(movie)
 
             val action = MovieScreenFragmentDirections.actionMovieScreenFragmentToReviewFragment(args.poster?:"", args.releaseDate, args.title, args.genres, args.id)
@@ -60,20 +70,44 @@ class MovieScreenFragment : Fragment() {
         }
         binding.addToListButton.setOnClickListener {
             val selectedStatus = binding.watchStatus.selectedItem.toString()
-            val constant = when(selectedStatus){
-                R.string.watchlist_status_want_to_watch.toString() -> WatchStatus.WANT_TO_WATCH
-                R.string.watchlist_status_want_to_watch.toString() -> WatchStatus.WATCHING
-                R.string.watchlist_status_watched.toString() -> WatchStatus.WATCHED
-                else -> WatchStatus.WANT_TO_WATCH
-            }
-            val movie  = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster)
+            val constant = statusByPosition[binding.watchStatus.selectedItemPosition]
+            val movie  = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster, args.genres)
             movieScreenVm.addToWatchList(movie = movie, constant)
         }
 
-        movieScreenVm.message.observe(viewLifecycleOwner) { messageId ->
-            if (messageId != null) {
-                Toast.makeText(requireContext(), getString(messageId), Toast.LENGTH_SHORT).show()
+        movieScreenVm.loadReview(args.id)
+        movieScreenVm.loadStatus(args.id)
+        setObservers()
+
+        }
+        fun setObservers(){
+            movieScreenVm.message.observe(viewLifecycleOwner) { messageId ->
+                if (messageId != null) {
+                    Toast.makeText(requireContext(), getString(messageId), Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            movieScreenVm.review.observe((viewLifecycleOwner)){ review ->
+                if(review != null){
+                    binding.textUnrated.visibility = View.GONE
+                    binding.viewYourRating.visibility = View.VISIBLE
+                    binding.textPersonalRating.visibility = View.VISIBLE
+                    binding.imgStarUser.visibility = View.VISIBLE
+                    binding.textPersonalRating.text = review.rating.toString()
+                }else{
+                    binding.textUnrated.visibility = View.VISIBLE
+                    binding.textPersonalRating.visibility = View.GONE
+                    binding.imgStarUser.visibility = View.GONE
+                }
+
+            }
+            movieScreenVm.watchListEntry.observe((viewLifecycleOwner)){ watchListEntry ->
+                if(watchListEntry != null){
+                    binding.watchStatus.setSelection(statusByPosition.indexOf(watchListEntry.status))
+                }else{
+                    binding.watchStatus.setSelection(statusByPosition.indexOf( WatchStatus.WANT_TO_WATCH))
+                }
+
             }
         }
     }
-}

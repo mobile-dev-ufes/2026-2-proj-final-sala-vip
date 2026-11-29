@@ -1,7 +1,9 @@
 package com.mobile.salavip.data.repository
 
+import android.util.Log
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
@@ -10,15 +12,10 @@ import com.mobile.salavip.data.model.DataException
 import com.mobile.salavip.data.model.Rating
 import com.mobile.salavip.data.model.Session
 import com.mobile.salavip.data.model.Suggestion
-import com.mobile.salavip.data.model.Vote
 
 class SessionRepository {
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
-
-    fun observeNextSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
 
     fun currentUserId(): String? = auth.currentUser?.uid
     private fun sessionsRef(clubId: String) =
@@ -55,15 +52,18 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
-    fun observeSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
+    fun observeOpenSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
         return sessionsRef(clubId).whereEqualTo("status", "open")
             .addSnapshotListener { snapshot, error ->
                 if (error != null) {
                     result(Result.failure(DataException(error.toDataError())))
                     return@addSnapshotListener
                 }
-                val session = snapshot?.toObjects(Session::class.java)
-                    ?.maxByOrNull { it.createdAt?.seconds ?: Long.MAX_VALUE }
+                val session = snapshot?.documents.orEmpty()
+                    .mapNotNull { doc ->
+                        doc.toObject(Session::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
+                    }
+                    .maxByOrNull { it.createdAt.seconds }
                 result(Result.success(session))
             }
     }
@@ -105,24 +105,58 @@ class SessionRepository {
                     result(Result.failure(DataException(error.toDataError())))
                     return@addSnapshotListener
                 }
-                val list = snapshot?.toObjects(Suggestion::class.java).orEmpty()
-                    .sortedBy { it.createdAt?.seconds ?: Long.MAX_VALUE }
+                val list = snapshot?.documents.orEmpty()
+                    .mapNotNull { doc ->
+                        doc.toObject(Suggestion::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
+                    }
+                    .sortedBy { it.createdAt.seconds }
                 result(Result.success(list))
             }
     }
 
+    fun observeVotes(clubId: String, sessionId: String, result: (Result<Map<String, String>>) -> Unit
+    ): ListenerRegistration {
+        return sessionsRef(clubId).document(sessionId).collection("votes")
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    result(Result.failure(DataException(error.toDataError())))
+                    return@addSnapshotListener
+                }
+                val votes = snapshot?.documents.orEmpty()
+                    .mapNotNull { doc -> doc.getString("suggestionId")?.let { doc.id to it } }
+                    .toMap()
+                result(Result.success(votes))
+            }
+    }
+
+    // votar e trocar de voto são a mesma gravação: o documento é o seu uid
     fun vote(clubId: String, sessionId: String, suggestionId: String, result: (Result<Unit>) -> Unit) {
-        TODO("")
+        val uid = currentUserId()
+        if (uid == null) {
+            result(Result.failure(DataException(DataError.NO_PERMISSION)))
+            return
+        }
+        val data = mapOf(
+            "suggestionId" to suggestionId,
+            "createdAt" to FieldValue.serverTimestamp()
+        )
+        sessionsRef(clubId).document(sessionId).collection("votes").document(uid).set(data)
+            .addOnSuccessListener { result(Result.success(Unit)) }
+            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
-    fun observeVotes(clubId: String, sessionId: String, result: (Result<List<Vote>>) -> Unit): ListenerRegistration {
-        TODO("")
-    }
-
-    //Ao encerrar a sessão, chama ReminderScheduler.cancel(getApplication(), sessionId) no VM
-    //para cancelar a notificação
-    fun closeSession(clubId: String, sessionId: String, result: (Result<Session>) -> Unit) {
-        TODO("")
+    // só muda os três campos que as regras permitem
+    fun closeSession(clubId: String, sessionId: String, winnerMovieId: Long, winnerTitle: String, result: (Result<Unit>) -> Unit) {
+        sessionsRef(clubId).document(sessionId)
+            .update(
+                mapOf(
+                    "status" to "closed",
+                    "winnerMovieId" to winnerMovieId,
+                    "winnerTitle" to winnerTitle
+                )
+            )
+            .addOnSuccessListener { result(Result.success(Unit)) }
+            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
     // Registra a nota do usuário logado para o filme, em
@@ -174,4 +208,30 @@ class SessionRepository {
                 result(Result.success(ratings))
             }
     }
+
+    fun observeLatestClosedSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
+        return sessionsRef(clubId).whereEqualTo("status", "closed")
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    result(Result.failure(DataException(error.toDataError())))
+                    return@addSnapshotListener
+                }
+                val latest = snapshot?.documents.orEmpty()
+                    .mapNotNull { doc ->
+                        doc.toObject(Session::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
+                    }
+                    .maxByOrNull { it.createdAt.seconds }
+                result(Result.success(latest))
+            }
+    }
+
+    fun getOpenSession(clubId: String, result: (Result<Session?>) -> Unit) {
+        sessionsRef(clubId).whereEqualTo("status", "open").limit(1).get()
+            .addOnSuccessListener { snapshot ->
+                val session = snapshot.documents.firstOrNull()?.toObject(Session::class.java)
+                result(Result.success(session))
+            }
+            .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
+    }
+
 }

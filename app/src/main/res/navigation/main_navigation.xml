@@ -9,9 +9,6 @@
         android:name="com.mobile.salavip.ui.ReviewFragment"
         android:label="fragment_review"
         tools:layout="@layout/fragment_review" >
-        <action
-            android:id="@+id/action_reviewFragment_to_watchListFragment3"
-            app:destination="@id/watchListFragment3" />
         <argument
             android:name="title"
             app:argType="string"
@@ -46,9 +43,6 @@
         <action
             android:id="@+id/action_watchListFragment3_to_reviewFragment"
             app:destination="@id/reviewFragment" />
-        <action
-            android:id="@+id/action_watchListFragment3_to_searchFragment"
-            app:destination="@id/searchFragment" />
         <action
             android:id="@+id/action_watchListFragment3_to_movieScreenFragment"
             app:destination="@id/movieScreenFragment" />
@@ -191,7 +185,7 @@
     <fragment
         android:id="@+id/addSuggestionFragment"
         android:name="com.mobile.salavip.ui.AddSuggestionFragment"
-        android:label="Sugerir filme"
-        tools:layout="@layout/fragment_add_suggestion" />/>
+        android:label="@string/session_suggest_movie"
+        tools:layout="@layout/fragment_add_suggestion" />
 
 </navigation>

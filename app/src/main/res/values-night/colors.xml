@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="red">#B72626</color>
+    <color name="yellow">#F5C227</color>">
+
+    <!-- Fundos e superficies -->
+    <color name="background">#FF121218</color>
+    <color name="surface">#FF1E1E27</color>
+    <color name="surface_variant">#FF2A2A35</color>
+    <color name="outline">#FF3A3A48</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#FFF2F2F5</color>
+    <color name="text_secondary">#FFA3A3B2</color>
+
+    <!-- Botões e coisas de destaque -->
+    <color name="accent">#FFB3202E</color>
+    <color name="on_accent">#FFFFFFFF</color>
+    <color name="accent_light">#FFF36A72</color>
+
+    <!-- Mensagem de erro -->
+    <color name="error">#FFFF9B8F</color>
+
+    <!-- Cor dos avatares dos membros do clube-->
+    <color name="avatar_member_1">#62457A</color>
+    <color name="avatar_member_2">#2F5D62</color>
+    <color name="avatar_member_3">#6B4A3A</color>
+    <color name="avatar_member_4">#3E5C3A</color>
+    <color name="avatar_member_5">#BFB76D</color>
+    <color name="avatar_member_6">#9D6675</color>
+
+    <!-- ÍCONES -->
+    <color name="icon_default">#FFD0D0DC</color>
+    <color name="icon_active">#FFF36A72</color>
+    <color name="icon_on_accent">#FFFFFFFF</color>
+    <color name="star_filled">#F5C227</color>
+    <color name="star_empty">#FFFFFFFF</color>
+</resources>
