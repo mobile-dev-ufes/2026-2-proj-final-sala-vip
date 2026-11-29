@@ -34,5 +34,5 @@
     <color name="icon_active">#FFB3202E</color>
     <color name="icon_on_accent">#FFFFFFFF</color>
     <color name="star_filled">#F5C227</color>
-    <color name="star_empty">#FF14141C</color>
+    <color name="star_empty">#FFFFFFFF</color>
 </resources>

@@ -233,6 +233,7 @@
     app:iconTint="@color/icon_default"
     android:text="@string/add_to_list"
     app:layout_constraintBottom_toBottomOf="parent"
+    android:textColor="@color/white"
     />
     <Button
         android:id="@+id/avaliate_button"
@@ -246,7 +247,9 @@
         android:layout_marginLeft="20dp"
         app:layout_constraintStart_toEndOf="@id/add_to_list_button"
         app:icon="@drawable/star_svg"
+        app:iconTint="@color/star_empty"
         android:text="@string/avaliate_button"
+        android:textColor="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         />
