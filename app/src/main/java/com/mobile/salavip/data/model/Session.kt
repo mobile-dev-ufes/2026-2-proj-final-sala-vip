@@ -21,7 +21,7 @@ data class Session(
     val date: Timestamp = Timestamp.now(),
     val status: String = SessionStatus.OPEN,
     val createdBy: String = "",
-    val winnerMovieId: Int? = null,
+    val winnerMovieId: Long? = null,
     val winnerTitle: String? = null,
     val createdAt: Timestamp = Timestamp.now()
 )

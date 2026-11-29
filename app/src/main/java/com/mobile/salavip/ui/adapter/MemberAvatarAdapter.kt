@@ -18,7 +18,9 @@ class MemberAvatarAdapter : RecyclerView.Adapter<MemberAvatarAdapter.AvatarViewH
         R.color.avatar_member_1,
         R.color.avatar_member_2,
         R.color.avatar_member_3,
-        R.color.avatar_member_4
+        R.color.avatar_member_4,
+        R.color.avatar_member_5,
+        R.color.avatar_member_6
     )
 
     fun updateList(newList: List<AvatarItem>) {
@@ -42,7 +44,7 @@ class MemberAvatarAdapter : RecyclerView.Adapter<MemberAvatarAdapter.AvatarViewH
         val colorRes = if (item.isOverflow) {
             R.color.surface_variant
         } else {
-            palette[position % palette.size]
+            palette[Math.floorMod(item.uid.hashCode(), palette.size)]
         }
         val color = ContextCompat.getColor(holder.itemView.context, colorRes)
 

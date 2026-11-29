@@ -20,7 +20,7 @@ import com.google.firebase.firestore.DocumentId
  */
 data class Suggestion(
     @DocumentId var id: String = "",
-    val movieId: Int = 0,
+    val movieId: Long = 0,
     val title: String = "",
     val year: Int? = null,
     val posterPath: String? = null,

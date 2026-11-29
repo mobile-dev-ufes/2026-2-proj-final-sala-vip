@@ -14,8 +14,11 @@
         android:id="@+id/image_club_cover"
         android:layout_width="60dp"
         android:layout_height="60dp"
-        android:background="@color/surface_variant"
+        android:background="@drawable/bg_club_cover"
         android:contentDescription="@string/club_cover_description"
+        android:padding="16dp"
+        android:src="@drawable/ic_club_cover"
+        app:tint="@color/text_primary"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

@@ -10,9 +10,12 @@ import com.mobile.salavip.data.repository.ClubRepository
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.DataError
 import com.mobile.salavip.data.model.DataException
+import com.mobile.salavip.data.model.Session
+import com.mobile.salavip.data.model.UserProfile
+import com.mobile.salavip.data.repository.SessionRepository
 
-data class AvatarItem(val text: String, val isOverflow: Boolean = false)
-
+data class AvatarItem(val uid: String = "", val text: String, val isOverflow: Boolean = false)
+data class ClubItem(val club: Club, val nextSession: Session?)
 private const val MAX_AVATARS = 4
 
 class ClubVM(application: Application) : AndroidViewModel(application) {
@@ -53,6 +56,21 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
 
     private var clubListener: ListenerRegistration? = null
 
+    private val sessionRepository = SessionRepository()
+
+    private val _clubItems = MutableLiveData<List<ClubItem>>()
+    val clubItems: LiveData<List<ClubItem>> = _clubItems
+
+    private val _leaving = MutableLiveData(false)
+    val leaving: LiveData<Boolean> = _leaving
+
+    private val _left = MutableLiveData(false)
+    val left: LiveData<Boolean> = _left
+
+    private val _leaveError = MutableLiveData<Int?>()
+    val leaveError: LiveData<Int?> = _leaveError
+
+    fun isOwner(): Boolean = _club.value?.ownerId == clubRepository.currentUserId()
 
     fun createClub(name: String) {
         if (_loading.value == true) return   // já está gravando: ignora o segundo clique
@@ -83,7 +101,24 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
     fun loadMyClubs() {
         clubRepository.getMyClubs { result ->
             result
-                .onSuccess { _clubs.value = it }
+                .onSuccess { clubs ->
+                    if (clubs.isEmpty()) {
+                        _clubItems.value = emptyList()
+                        return@onSuccess
+                    }
+                    val sessionsByClub = mutableMapOf<String, Session?>()
+                    var pending = clubs.size
+
+                    clubs.forEach { club ->
+                        sessionRepository.getOpenSession(club.id) { sessionResult ->
+                            sessionsByClub[club.id] = sessionResult.getOrNull()
+                            pending--
+                            if (pending == 0) {
+                                _clubItems.value = clubs.map { ClubItem(it, sessionsByClub[it.id]) }
+                            }
+                        }
+                    }
+                }
                 .onFailure { _listError.value = (it as? DataException)?.error.toMessageRes() }
         }
     }
@@ -105,9 +140,11 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
                 .onSuccess { _joinedClub.value = it }
                 .onFailure { exception ->
                     val dataError = (exception as? DataException)?.error
-                    _joinError.value =
-                        if (dataError == DataError.NOT_FOUND) R.string.error_invalid_code
-                        else dataError.toMessageRes()
+                    _joinError.value = when (dataError) {
+                        DataError.NOT_FOUND -> R.string.error_invalid_code
+                        DataError.NO_PERMISSION -> R.string.error_club_closed
+                        else -> dataError.toMessageRes()
+                    }
                 }
         }
     }
@@ -142,10 +179,9 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         val extra = memberIds.size - visibleIds.size
 
         clubRepository.getProfiles(visibleIds) { result ->
-            // se a busca falhar, os avatares aparecem com "?"
-            val names = result.getOrNull()?.map { it.displayName } ?: visibleIds.map { "" }
-            val items = names.map { AvatarItem(initialsOf(it)) }.toMutableList()
-            if (extra > 0) items.add(AvatarItem("+$extra", isOverflow = true))
+            val profiles = result.getOrNull() ?: visibleIds.map { UserProfile(uid = it) }
+            val items = profiles.map { AvatarItem(it.uid, initialsOf(it.displayName)) }.toMutableList()
+            if (extra > 0) items.add(AvatarItem(text = "+$extra", isOverflow = true))
             _avatars.value = items
         }
     }
@@ -156,6 +192,17 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
             words.isEmpty() -> "?"
             words.size == 1 -> words[0].take(2).uppercase()
             else -> (words.first().take(1) + words.last().take(1)).uppercase()
+        }
+    }
+
+    fun leaveClub(clubId: String) {
+        if (_leaving.value == true) return
+        _leaving.value = true
+        clubRepository.leaveClub(clubId) { result ->
+            _leaving.value = false
+            result
+                .onSuccess { _left.value = true }
+                .onFailure { _leaveError.value = (it as? DataException)?.error.toMessageRes() }
         }
     }
 
