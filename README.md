@@ -16,7 +16,7 @@ Ele oferece duas funcionalidades principais para o usuário:
 
 ## Propósito e público-alvo
 
-**Propósito:** O propósito do app é facilar a organização para grupos de amigos e familiares na hora
+**Propósito:** O propósito do app é facilitar a organização para grupos de amigos e familiares na hora
 de escolher um filme para assistir. Além disso, permite que pessoas planejem o que querem assistir ou
 deixar salvo o que estão vendo e já assistiram.
 
@@ -238,11 +238,14 @@ da conta.
    git clone git@github.com:mobile-dev-ufes/2026-2-proj-final-sala-vip.git
    ```
 2. Crie uma conta no [TMDB](https://www.themoviedb.org/settings/api) e copie o seu **Token de Leitura da API** (API Read Access Token).
-3. No arquivo `local.properties` (na raiz do projeto, não versionado), adicione:
+3. Crie o arquivo `local.properties` (na raiz do projeto, não versionado), adicione as variavéis:
    ```properties
-   TMDB_READ_KEY=seu_token_de_leitura
+   TMBD_KEY = bb2fb436a3d2e29d34f7b2a10295bb7b
+   TMDB_READ_KEY = eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiYjJmYjQzNmEzZDJlMjlkMzRmN2IyYTEwMjk1YmI3YiIsIm5iZiI6MTc5NDk0ODMzNy42MDE5OTk4LCJzdWIiOiI2YWZjYmNmMThmZmNhM2QyOGU2MDQ4YzciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.Dw4uoXwsbDnm-ft49ZTRehyqq-1aADBmo1vy-9qp6xQ
    ```
 4. Abra o projeto no Android Studio, sincronize o Gradle e execute o módulo `app`.
+
+5. Para o perfil pronto do read.me, use as credenciais de email: fbcs2003@gmail.com e senha: 123123.
 
 ---
 
