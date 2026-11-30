@@ -13,14 +13,18 @@ import com.mobile.salavip.data.model.Rating
 import com.mobile.salavip.data.model.Session
 import com.mobile.salavip.data.model.Suggestion
 
+/** Acesso às sessões de um clube no Firestore, com as sugestões, os votos e as notas. */
 class SessionRepository {
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 
+    /** uid do usuário logado, ou `null` se ninguém estiver logado. */
     fun currentUserId(): String? = auth.currentUser?.uid
+    /** Coleção de sessões do clube [clubId]. */
     private fun sessionsRef(clubId: String) =
         db.collection("clubs").document(clubId).collection("sessions")
 
+    /** Cria uma sessão aberta; falha com [DataError.ALREADY_EXISTS] se o clube já tiver uma. */
     fun createSession(clubId: String, title: String, date: Timestamp, result: (Result<Session>) -> Unit) {
         val uid = currentUserId()
         if (uid == null) {
@@ -28,7 +32,6 @@ class SessionRepository {
             return
         }
 
-        // só pode haver uma sessão aberta por vez
         sessionsRef(clubId).whereEqualTo("status", "open").limit(1).get()
             .addOnSuccessListener { open ->
                 if (!open.isEmpty) {
@@ -52,6 +55,7 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
+    /** Acompanha a sessão aberta do clube; o valor é `null` se não houver. */
     fun observeOpenSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
         return sessionsRef(clubId).whereEqualTo("status", "open")
             .addSnapshotListener { snapshot, error ->
@@ -68,6 +72,7 @@ class SessionRepository {
             }
     }
 
+    /** Sugere o filme [suggestion] na sessão; falha com [DataError.ALREADY_EXISTS] se ele já foi sugerido. */
     fun addSuggestion(clubId: String, sessionId: String, suggestion: Suggestion, result: (Result<Unit>) -> Unit) {
         val uid = currentUserId()
         if (uid == null) {
@@ -76,7 +81,6 @@ class SessionRepository {
         }
         val ref = sessionsRef(clubId).document(sessionId).collection("suggestions")
 
-        // evita o mesmo filme duas vezes na sessão
         ref.whereEqualTo("movieId", suggestion.movieId).limit(1).get()
             .addOnSuccessListener { existing ->
                 if (!existing.isEmpty) {
@@ -98,6 +102,7 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
+    /** Acompanha as sugestões da sessão, da mais antiga para a mais nova. */
     fun observeSuggestions(clubId: String, sessionId: String, result: (Result<List<Suggestion>>) -> Unit): ListenerRegistration {
         return sessionsRef(clubId).document(sessionId).collection("suggestions")
             .addSnapshotListener { snapshot, error ->
@@ -114,6 +119,7 @@ class SessionRepository {
             }
     }
 
+    /** Busca o pôster do filme [movieId] entre as sugestões da sessão. */
     fun getSuggestionPoster(clubId: String, sessionId: String, movieId: Long, result: (Result<String?>) -> Unit) {
         sessionsRef(clubId).document(sessionId).collection("suggestions")
             .whereEqualTo("movieId", movieId).limit(1).get()
@@ -124,6 +130,7 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
+    /** Acompanha os votos da sessão, como um mapa do uid de quem votou para a sugestão votada. */
     fun observeVotes(clubId: String, sessionId: String, result: (Result<Map<String, String>>) -> Unit
     ): ListenerRegistration {
         return sessionsRef(clubId).document(sessionId).collection("votes")
@@ -139,7 +146,7 @@ class SessionRepository {
             }
     }
 
-    // votar e trocar de voto são a mesma gravação: o documento é o seu uid
+    /** Registra o voto do usuário logado em [suggestionId], substituindo o voto anterior dele. */
     fun vote(clubId: String, sessionId: String, suggestionId: String, result: (Result<Unit>) -> Unit) {
         val uid = currentUserId()
         if (uid == null) {
@@ -155,7 +162,7 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
-    // só muda os três campos que as regras permitem
+    /** Encerra a votação da sessão e grava o filme vencedor. */
     fun closeSession(clubId: String, sessionId: String, winnerMovieId: Long, winnerTitle: String, result: (Result<Unit>) -> Unit) {
         sessionsRef(clubId).document(sessionId)
             .update(
@@ -169,8 +176,10 @@ class SessionRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
-    // Registra a nota do usuário logado para o filme, em
-    // `clubs/{clubId}/ratings/{sessionId}_{uid}`.
+    /**
+     * Grava em `clubs/{clubId}/ratings/{sessionId}_{uid}` a nota do usuário logado, substituindo a
+     * anterior.
+     */
     fun submitRating(
         clubId: String,
         sessionId: String,
@@ -207,6 +216,7 @@ class SessionRepository {
             }
     }
 
+    /** Acompanha todas as notas dadas no clube, usadas no ranking. */
     fun observeRatings(clubId: String, result: (Result<List<Rating>>) -> Unit): ListenerRegistration {
         return db.collection("clubs").document(clubId).collection("ratings")
             .addSnapshotListener { snapshot, error ->
@@ -219,6 +229,7 @@ class SessionRepository {
             }
     }
 
+    /** Acompanha a última sessão encerrada do clube; o valor é `null` se não houver. */
     fun observeLatestClosedSession(clubId: String, result: (Result<Session?>) -> Unit): ListenerRegistration {
         return sessionsRef(clubId).whereEqualTo("status", "closed")
             .addSnapshotListener { snapshot, error ->
@@ -235,6 +246,7 @@ class SessionRepository {
             }
     }
 
+    /** Busca uma única vez a sessão aberta do clube, ou `null` se não houver. */
     fun getOpenSession(clubId: String, result: (Result<Session?>) -> Unit) {
         sessionsRef(clubId).whereEqualTo("status", "open").limit(1).get()
             .addOnSuccessListener { snapshot ->

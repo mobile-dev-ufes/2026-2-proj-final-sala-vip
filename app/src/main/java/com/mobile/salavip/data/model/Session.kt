@@ -26,6 +26,7 @@ data class Session(
     val createdAt: Timestamp = Timestamp.now()
 )
 
+/** Valores possíveis do campo `status` de uma [Session]. */
 object SessionStatus {
     const val OPEN = "open"
     const val CLOSED = "closed"

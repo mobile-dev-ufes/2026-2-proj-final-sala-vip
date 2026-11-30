@@ -28,10 +28,11 @@ class ClubRepository {
 
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
+    /** uid do usuário logado, ou `null` se ninguém estiver logado. */
     fun currentUserId(): String? = auth.currentUser?.uid
 
+    /** Gera um código de convite de 6 caracteres. */
     private fun generateInviteCode(): String {
-        // Caracteres sem ambiguidade visual (sem 0, O, 1, I, L)
         val caracteres = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
         val random = SecureRandom()
 
@@ -40,6 +41,7 @@ class ClubRepository {
             .joinToString("")
     }
 
+    /** Cria o clube [name] com o usuário logado como dono e único membro, e reserva um código de convite. */
     fun createClub(name: String, result: (Result<Club>) -> Unit) {
         val uid = currentUserId()
         if (uid == null) {
@@ -49,6 +51,7 @@ class ClubRepository {
         tryCreateClub(name, uid, MAX_ATTEMPTS, result)
     }
 
+    /** Tenta criar o clube com um código novo, repetindo enquanto houver [attemptsLeft]. */
     private fun tryCreateClub(name: String, uid: String, attemptsLeft: Int, result: (Result<Club>) -> Unit) {
         if (attemptsLeft == 0) {
             result(Result.failure(DataException(DataError.UNKNOWN)))
@@ -61,7 +64,6 @@ class ClubRepository {
         inviteRef.get()
             .addOnSuccessListener { snapshot ->
                 if (snapshot.exists()) {
-                    // código já usado: tenta de novo com outro
                     tryCreateClub(name, uid, attemptsLeft - 1, result)
                     return@addOnSuccessListener
                 }
@@ -79,6 +81,10 @@ class ClubRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
+    /**
+     * Coloca o usuário logado no clube do convite [code]; falha com [DataError.NOT_FOUND] se o código
+     * não existir.
+     */
     fun joinClubByCode(code: String, result: (Result<Club>) -> Unit) {
         val uid = currentUserId()
         if (uid == null) {
@@ -98,10 +104,10 @@ class ClubRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
+    /** Adiciona [uid] aos membros do clube; falha com [DataError.ALREADY_MEMBER] se ele já participar. */
     private fun joinClub(clubId: String, uid: String, result: (Result<Club>) -> Unit) {
         val clubRef = db.collection("clubs").document(clubId)
 
-        // As regras só deixam membros lerem o clube: se a leitura funciona, já é membro
         clubRef.get()
             .addOnSuccessListener {
                 result(Result.failure(DataException(DataError.ALREADY_MEMBER)))
@@ -113,10 +119,8 @@ class ClubRepository {
                     return@addOnFailureListener
                 }
 
-                // não é membro ainda: entra no clube
                 clubRef.update("memberIds", FieldValue.arrayUnion(uid))
                     .addOnSuccessListener {
-                        // agora é membro, então já pode ler o clube
                         clubRef.get()
                             .addOnSuccessListener { snapshot ->
                                 val club = snapshot.toObject(Club::class.java)
@@ -129,6 +133,7 @@ class ClubRepository {
             }
     }
 
+    /** Busca os clubes do usuário logado, do mais novo para o mais antigo. */
     fun getMyClubs(result: (Result<List<Club>>) -> Unit) {
         val uid = currentUserId()
         if (uid == null) {
@@ -147,6 +152,7 @@ class ClubRepository {
             .addOnFailureListener { result(Result.failure(DataException(it.toDataError()))) }
     }
 
+    /** Acompanha os dados do clube [clubId]. */
     fun observeClub(clubId: String, result: (Result<Club>) -> Unit): ListenerRegistration {
         return db.collection("clubs").document(clubId)
             .addSnapshotListener { snapshot, error ->
@@ -163,6 +169,7 @@ class ClubRepository {
             }
     }
 
+    /** Busca os perfis dos usuários [uids], na mesma ordem; quem não tiver perfil vem vazio. */
     fun getProfiles(uids: List<String>, result: (Result<List<UserProfile>>) -> Unit) {
         if (uids.isEmpty()) {
             result(Result.success(emptyList()))
@@ -180,6 +187,7 @@ class ClubRepository {
             }
     }
 
+    /** Tira o usuário logado do clube; se ele for o dono, o membro mais antigo vira o dono. */
     fun leaveClub(clubId: String, result: (Result<Unit>) -> Unit) {
         val uid = currentUserId()
         if (uid == null) {
@@ -188,7 +196,6 @@ class ClubRepository {
         }
         val clubRef = db.collection("clubs").document(clubId)
 
-        // transação: lê a lista atual e grava a nova, sem outra pessoa mudar no meio
         db.runTransaction { transaction ->
             val snapshot = transaction.get(clubRef)
             val members = (snapshot.get("memberIds") as? List<*>)
@@ -201,7 +208,6 @@ class ClubRepository {
 
             val remaining = members.filter { it != uid }
             val updates = mutableMapOf<String, Any>("memberIds" to remaining)
-            // se o dono sai, o membro mais antigo que ficou vira o dono
             if (snapshot.getString("ownerId") == uid && remaining.isNotEmpty()) {
                 updates["ownerId"] = remaining.first()
             }

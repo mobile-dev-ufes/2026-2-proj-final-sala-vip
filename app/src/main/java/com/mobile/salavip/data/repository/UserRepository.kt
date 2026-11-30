@@ -9,11 +9,17 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.UserProfile
 
+/**
+ * Acesso aos perfis dos usuários no Firestore, em `users/{uid}`.
+ *
+ * @property context usado para ler as mensagens do `strings.xml`.
+ */
 class UserRepository(private val context: Context){
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 
 
+    /** Salva [displayName] como nome do usuário logado e devolve o resultado em [result]. */
     fun saveDisplayName(displayName: String, result: (Result<Unit>) -> Unit) {
         val currUserId = auth.currentUser?.uid
         if (currUserId == null) {
@@ -30,6 +36,7 @@ class UserRepository(private val context: Context){
             }
     }
 
+    /** Acompanha o perfil do usuário logado; devolve o listener, ou `null` se ninguém estiver logado. */
     fun observeProfile(
         onSuccess: (UserProfile) -> Unit,
         onError: (Int) -> Unit
@@ -57,6 +64,7 @@ class UserRepository(private val context: Context){
                 }
             }
     }
+    /** Acompanha os perfis dos usuários [uids], como os membros de um clube. */
     fun observeProfiles(
         uids: List<String>,
         onSucess: (Result<List<UserProfile>>) -> Unit,
