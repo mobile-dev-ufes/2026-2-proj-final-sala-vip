@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
                 systemBars.left,
                 systemBars.top,
                 systemBars.right,
-                maxOf(systemBars.bottom, ime.bottom)
+                maxOf(systemBars.bottom)
             )
             insets
         }

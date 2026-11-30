@@ -6,6 +6,14 @@ import com.mobile.salavip.data.model.response.MovieDto
 import com.mobile.salavip.databinding.ItemResultSearchBinding
 import com.mobile.salavip.ui.viewHolder.SearchItemVH
 
+/**
+ * Adaptador de [RecyclerView] responsável por exibir os resultados da busca de filmes.
+ *
+ * Gerencia a lista de objetos [MovieDto] e delega a vinculação visual de cada item
+ * para o [SearchItemVH].
+ *
+ * @property onClick Callback acionado quando o usuário seleciona um filme da lista.
+ */
 class SearchItemAdapter(  private val onClick: (MovieDto) -> Unit): RecyclerView.Adapter<SearchItemVH>() {
     private var searchMovieList: List<MovieDto> = listOf()
 
@@ -24,6 +32,11 @@ class SearchItemAdapter(  private val onClick: (MovieDto) -> Unit): RecyclerView
         return searchMovieList.count()
     }
 
+    /**
+     * Atualiza a lista de filmes exibidos e avisa para a tela
+     *
+     * @param list de filmes
+     */
     fun updateSearchMovieList(list: List<MovieDto>) {
         searchMovieList = list
         notifyDataSetChanged()

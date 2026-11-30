@@ -1,7 +1,6 @@
 package com.mobile.salavip.ui
 
 import android.os.Bundle
-import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -14,10 +13,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentSessionBinding
 import com.mobile.salavip.ui.adapter.SuggestionAdapter
-import com.mobile.salavip.util.DataFormater
+import com.mobile.salavip.util.DateFormater
 import com.mobile.salavip.viewModels.SessionVM
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 class SessionFragment : Fragment() {
     private lateinit var binding: FragmentSessionBinding
@@ -76,7 +73,7 @@ class SessionFragment : Fragment() {
                 return@observe
             }
             binding.textSessionDate.text = session.date?.toDate()
-                ?.let { DataFormater.dateTime(requireContext(), it.time).replaceFirstChar { c -> c.uppercase() } }
+                ?.let { DateFormater.dateTime(requireContext(), it.time).replaceFirstChar { c -> c.uppercase() } }
                 ?: ""
             binding.textSessionStatus.setText(R.string.session_voting_open)
             binding.btnSuggestMovie.isEnabled = true

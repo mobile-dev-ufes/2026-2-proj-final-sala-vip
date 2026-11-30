@@ -15,6 +15,14 @@ import com.mobile.salavip.ui.adapter.SearchItemAdapter
 import com.mobile.salavip.viewModels.SearchVM
 import kotlin.getValue
 
+/**
+ * Fragmento responsável pela interface de busca de filmes na API do TMDB.
+ *
+ * Permite pesquisar obras por título, carregar páginas adicionais de resultados por meio
+ * da [SearchVM], exibir a listagem via [SearchItemAdapter] e navegar para a tela de detalhes
+ * em [MovieScreenFragment] ao selecionar um item.
+ */
+
 class SearchFragment : Fragment() {
     private lateinit var binding: FragmentSearchBinding
 
@@ -46,6 +54,13 @@ class SearchFragment : Fragment() {
         setObservers()
 
     }
+
+    /**
+     * Observa os estados da [SearchVM] e atualiza os componentes da interface.
+     *
+     * Gerencia a atualização da lista de filmes no [adapter], a exibição da mensagem de lista vazia,
+     * a visibilidade do botão de paginação, o indicador de carregamento e os alertas de erro.
+     */
     private fun setObservers(){
         viewModel.movies.observe(viewLifecycleOwner) { items ->
             if (items.isEmpty()){
@@ -78,6 +93,11 @@ class SearchFragment : Fragment() {
 
         }
     }
+    /**
+     * Trata o clique em um item da lista de resultados e navega para [MovieScreenFragment].
+     *
+     * @param m Objeto [MovieDto] contendo os metadados do filme selecionado a serem enviados via Safe Args.
+     */
     fun onClick(m: MovieDto) {
         val action = SearchFragmentDirections.actionSearchFragmentToMovieScreenFragment(m.genres.toIntArray(), id = m.id, title = m.title, releaseDate = m.releaseDate ?: "",
             description = m.description, genres = m.genreNames ?: "", poster = m.posterPath, voting = m.voting)

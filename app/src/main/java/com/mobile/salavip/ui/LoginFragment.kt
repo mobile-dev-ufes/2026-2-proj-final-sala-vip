@@ -9,11 +9,17 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.google.firebase.auth.FirebaseAuth
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentLoginBinding
 import com.mobile.salavip.viewModels.AuthVM
 
+/**
+ * Fragmento responsável pela interface de login do aplicativo.
+ *
+ * Verifica se há uma sessão ativa e valida as credenciais do usuário por meio da [AuthVM].
+ * Em caso de sucesso, redireciona para o fluxo principal em [MainActivity], ou permite
+ * navegar para o cadastro em [SubscribeFragment].
+ */
 class LoginFragment : Fragment(){
 
 
@@ -50,9 +56,16 @@ class LoginFragment : Fragment(){
 
 
     }
+
+    /**
+     * Verifica se o login foi realizado com falha ou sucesso.
+     *
+     * Se com falha exibe a respectiva mensagem de erro através de um toast,
+     * caso contrário dá mensagem de sucesso e começa a nova atividade.
+     */
     private fun observeViewModel() {
-        viewModel.msg.observe(viewLifecycleOwner) { resultado ->
-            resultado.onSuccess {
+        viewModel.msg.observe(viewLifecycleOwner) { result ->
+            result.onSuccess {
                 Toast.makeText(requireContext(), R.string.successful_login, Toast.LENGTH_SHORT).show()
                 val intent = Intent(requireContext(), MainActivity::class.java)
                 startActivity(intent)

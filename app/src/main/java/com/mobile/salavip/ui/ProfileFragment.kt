@@ -12,11 +12,18 @@ import androidx.fragment.app.viewModels
 import com.mobile.salavip.databinding.FragmentProfileBinding
 import com.mobile.salavip.viewModels.ProfileVM
 
+/**
+ * Tela de perfil do usuário responsável por mostrar suas informações básicas e o permitir fazer o gerenciamento de
+ * prefeêrncias  do app (idioma, tema e notificações), além disso permite o logout redirecionando para [AuthActivity].
+ */
 class ProfileFragment : Fragment() {
     private lateinit var binding: FragmentProfileBinding
 
     private val profileVm: ProfileVM by viewModels()
 
+    /**
+     * Códigos de idioma suportados, mapeados conforme a ordem das opções no seletor (`languageSwitcher`).
+     */
     private val languageOptions = listOf("pt", "en")
 
     override fun onCreateView(
@@ -42,16 +49,25 @@ class ProfileFragment : Fragment() {
         binding.switchNotifications.setOnCheckedChangeListener { _, bool ->
             profileVm.setNotifications(bool)
         }
-        binding.languageSwitcher.setSelection(languageOptions.indexOf(profileVm.language.value).coerceAtLeast(0))
+        binding.languageSwitcher.setSelection(
+            languageOptions.indexOf(profileVm.language.value).coerceAtLeast(0)
+        )
 
-        binding.languageSwitcher.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
-                profileVm.setLanguage(languageOptions[pos])
+        binding.languageSwitcher.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
+                    profileVm.setLanguage(languageOptions[pos])
+                }
+
+                override fun onNothingSelected(p: AdapterView<*>?) {}
             }
-            override fun onNothingSelected(p: AdapterView<*>?) {}
-        }
     }
 
+    /**
+     * Pega as informações do perfil do usuário e as coloca na tela, por meio do [ProfileVM];
+     * Observa e expõe a ocorrência de erro ao carregar o perfil.
+     * Executa o logout.
+     */
     private fun setObservers() {
         profileVm.profile.observe(viewLifecycleOwner) { profile ->
             binding.textUsername.text = profile.displayName
@@ -69,6 +85,13 @@ class ProfileFragment : Fragment() {
             }
         }
     }
+
+    /**
+     * Permite pegar até as duas primeiras iniciais do usuário para ser colocado no seu ícone de perfil.
+     *
+     * @param name Nome completo ou de exibição do usuário.
+     * @return Primeira letra do primeiro e do último nome (ou apenas uma letra, se houver um único nome).
+     */
     private fun initials(name: String): String {
         val parts = name.trim().split(" ").filter { it.isNotBlank() }
         return when {

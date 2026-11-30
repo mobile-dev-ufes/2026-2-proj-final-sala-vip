@@ -9,13 +9,6 @@ import retrofit2.Call
 /** Endpoints da API do TMDB usados pelo app. */
 interface TmdbService {
 
-    /** Busca a página [page] de filmes populares no idioma [language]. */
-    @GET("discover/movie")
-    fun getMovies(@Query("include_adult") includeAdult: Boolean = false,
-                  @Query("include_video") includeVideo: Boolean = false,
-                  @Query("language") language: String = "pt-BR",
-                  @Query("page")page: Int = 1): Call<MovieResponse>
-
     /** Busca a lista de gêneros de filmes no idioma [language]. */
     @GET("genre/movie/list")
     fun getMovieGenres(@Query("language") language: String = "pt-BR"): Call<Genres>

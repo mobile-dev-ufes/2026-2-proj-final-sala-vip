@@ -15,7 +15,7 @@ import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentClubBinding
 import com.mobile.salavip.ui.adapter.MemberAvatarAdapter
 import com.mobile.salavip.ui.adapter.RankingAdapter
-import com.mobile.salavip.util.DataFormater
+import com.mobile.salavip.util.DateFormater
 import com.mobile.salavip.viewModels.ClubVM
 import com.mobile.salavip.viewModels.ProfileVM
 import com.mobile.salavip.viewModels.SessionVM
@@ -125,7 +125,7 @@ class ClubFragment : Fragment() {
         if (open != null) {
 
             val context = requireContext()
-            binding.textSessionDate.text = DataFormater.dateTime(context, open.date.toDate().time)
+            binding.textSessionDate.text = DateFormater.dateTime(context, open.date.toDate().time)
             binding.textSessionStatus.setText(R.string.session_voting_open)
             binding.btnVote.setText(R.string.vote_movie_btn)
             binding.btnVote.setOnClickListener {
@@ -135,7 +135,7 @@ class ClubFragment : Fragment() {
         } else {
             binding.textSessionDate.setText(R.string.no_next_session)
             binding.textSessionStatus.text = closed?.winnerTitle?.let {
-                getString(R.string.last_session_winner, DataFormater.shortDate(requireContext(),closed.date.toDate().time), it)
+                getString(R.string.last_session_winner, DateFormater.shortDate(requireContext(),closed.date.toDate().time), it)
             }.orEmpty()
             binding.btnVote.setText(R.string.new_session_btn)
             binding.btnVote.setOnClickListener {

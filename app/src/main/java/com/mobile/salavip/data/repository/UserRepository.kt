@@ -64,37 +64,4 @@ class UserRepository(private val context: Context){
                 }
             }
     }
-    /** Acompanha os perfis dos usuários [uids], como os membros de um clube. */
-    fun observeProfiles(
-        uids: List<String>,
-        onSucess: (Result<List<UserProfile>>) -> Unit,
-        onError: (Int) -> Unit
-    ): ListenerRegistration {
-        val cleanUids = uids.filter { it.isNotBlank() }.distinct()
-
-        if (cleanUids.isEmpty()) {
-            onSucess(Result.success(emptyList()))
-            return ListenerRegistration { }
-        }
-
-        return db.collection("users")
-            .whereIn(FieldPath.documentId(), cleanUids)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    onError(R.string.error_load_members)
-                    return@addSnapshotListener
-                }
-
-                if (snapshot != null) {
-                    val profiles = snapshot.documents.map { doc ->
-                        UserProfile(
-                            uid = doc.id,
-                            displayName = doc.getString("displayName").orEmpty(),
-                            email = doc.getString("email").orEmpty()
-                        )
-                    }
-                   onSucess(Result.success(profiles))
-                }
-            }
-    }
 }
