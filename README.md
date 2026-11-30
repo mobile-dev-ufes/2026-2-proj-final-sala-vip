@@ -241,7 +241,7 @@ da conta.
 3. Crie o arquivo `local.properties` (na raiz do projeto, não versionado), adicione as variavéis:
    ```properties
    TMBD_KEY = bb2fb436a3d2e29d34f7b2a10295bb7b
-   TMDB_READ_KEY = eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiYjJmYjQzNmEzZDJlMjlkMzRmN2IyYTEwMjk1YmI3YiIsIm5iZiI6MTc5NDk0ODMzNy42MDE5OTk4LCJzdWIiOiI2YWZjYmNmMThmZmNhM2QyOGU2MDQ4YzciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.Dw4uoXwsbDnm-ft49ZTRehyqq-1aADBmo1vy-9qp6xQ
+   TMDB_READ_KEY = eyJhbGciOiJIUzI1NiJ9eyJhdWQiOiJiYjJmYjQzNmEzZDJlMjlkMzRmN2IyYTEwMjk1YmI3YiIsIm5iZiI6MTc5NDk0ODMzNy42MDE5OTk4LCJzdWIiOiI2YWZjYmNmMThmZmNhM2QyOGU2MDQ4YzciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.Dw4uoXwsbDnm-ft49ZTRehyqq-1aADBmo1vy-9qp6xQ
    ```
 4. Abra o projeto no Android Studio, sincronize o Gradle e execute o módulo `app`.
 
