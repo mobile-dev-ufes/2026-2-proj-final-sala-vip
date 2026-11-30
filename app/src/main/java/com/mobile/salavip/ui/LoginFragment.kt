@@ -36,7 +36,7 @@ class LoginFragment : Fragment(){
         observeViewModel()
 
         if(viewModel.isUserLoggedIn()){
-            Toast.makeText(requireContext(), "Login realizado com sucesso", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), R.string.successful_login, Toast.LENGTH_SHORT).show()
             val intent = Intent(requireContext(), MainActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
@@ -53,13 +53,13 @@ class LoginFragment : Fragment(){
     private fun observeViewModel() {
         viewModel.msg.observe(viewLifecycleOwner) { resultado ->
             resultado.onSuccess {
-                Toast.makeText(requireContext(), "Login realizado com sucesso", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.successful_login, Toast.LENGTH_SHORT).show()
                 val intent = Intent(requireContext(), MainActivity::class.java)
                 startActivity(intent)
                 requireActivity().finish()
 
-            }.onFailure { erro ->
-                Toast.makeText(requireContext(), erro.message, Toast.LENGTH_SHORT).show()
+            }.onFailure { error ->
+                Toast.makeText(requireContext(), error.message, Toast.LENGTH_SHORT).show()
             }
         }
     }

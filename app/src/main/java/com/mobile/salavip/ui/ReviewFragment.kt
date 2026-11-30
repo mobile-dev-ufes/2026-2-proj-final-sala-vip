@@ -61,7 +61,7 @@ class ReviewFragment : Fragment(), View.OnClickListener {
             .into(binding.imageMoviePoster)
         binding.editTextWatched.setText(selectedDate.format(formatter))
         binding.textMovieName.setText(args.title)
-        binding.textMovieInfo.text = "${args.releaseYear?.take(4)}  ${args.genres}"
+        binding.textMovieInfo.text = getString(R.string.movie_info_review,args.releaseYear?.take(4), args.genres)
         binding.ratingReview.setOnRatingBarChangeListener { _, rating, _ ->
             binding.textRatingValue.text = getString(R.string.review_rating_value, rating)
         }

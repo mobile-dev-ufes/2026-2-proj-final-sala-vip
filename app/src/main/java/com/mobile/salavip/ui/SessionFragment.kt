@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentSessionBinding
 import com.mobile.salavip.ui.adapter.SuggestionAdapter
+import com.mobile.salavip.util.DataFormater
 import com.mobile.salavip.viewModels.SessionVM
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -74,9 +75,9 @@ class SessionFragment : Fragment() {
                 binding.btnCloseVoting.visibility = View.GONE
                 return@observe
             }
-            val format = SimpleDateFormat("EEEE, dd/MM 'às' HH:mm", Locale.forLanguageTag("pt-BR"))
             binding.textSessionDate.text = session.date?.toDate()
-                ?.let { format.format(it).replaceFirstChar { c -> c.uppercase() } } ?: ""
+                ?.let { DataFormater.dateTime(requireContext(), it.time).replaceFirstChar { c -> c.uppercase() } }
+                ?: ""
             binding.textSessionStatus.setText(R.string.session_voting_open)
             binding.btnSuggestMovie.isEnabled = true
             sessionVM.observeSuggestions(clubId, session.id)

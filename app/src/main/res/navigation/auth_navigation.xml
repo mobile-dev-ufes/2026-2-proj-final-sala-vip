@@ -8,7 +8,7 @@
     <activity
         android:id="@+id/authActivity"
         android:name="com.mobile.salavip.ui.AuthActivity"
-        android:label="activity_auth"
+        android:label="@string/app_name"
         tools:layout="@layout/activity_auth" />
     <action
         android:id="@+id/action_authActivity_to_loginFragment"
@@ -16,7 +16,7 @@
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.mobile.salavip.ui.LoginFragment"
-        android:label="fragment_login"
+        android:label="@string/login"
         tools:layout="@layout/fragment_login">
         <action
             android:id="@+id/action_loginFragment_to_subscribeFragment"
@@ -25,7 +25,7 @@
     <fragment
         android:id="@+id/subscribeFragment"
         android:name="com.mobile.salavip.ui.SubscribeFragment"
-        android:label="fragment_subscribe"
+        android:label="@string/subscribe_screen"
         tools:layout="@layout/fragment_subscribe" >
         <action
             android:id="@+id/action_subscribeFragment_to_loginFragment"

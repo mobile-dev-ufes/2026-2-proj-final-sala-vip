@@ -44,7 +44,7 @@ class AddSuggestionFragment : Fragment() {
 
         adapter = SearchItemAdapter { m ->
             val year = m.releaseDate?.take(4)
-            val name = if (year.isNullOrEmpty()) m.title else "${m.title} ($year)"
+            val name = if (year.isNullOrEmpty()) m.title else getString(R.string.movie_info_suggestion, m.title, year)
             AlertDialog.Builder(requireContext())
                 .setTitle(R.string.suggest_confirm_title)
                 .setMessage(getString(R.string.suggest_confirm_message, name))

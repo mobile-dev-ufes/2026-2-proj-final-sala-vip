@@ -81,6 +81,7 @@
     </plurals>
     <string name="session_voting_deadline">encerra %1$s</string>
     <string name="session_date_time">%1$s · %2$s</string>
+    <string name="session_datetime">%1$s às %2$s</string>
     <string name="tmdb_rating">TMDB 8,5</string>
     <string name="rating">5</string>
     <string name="movie_year">2002</string>
@@ -235,5 +236,10 @@
     <string name="leave_club_owner_message">Você é o dono do clube. Ao sair, o membro mais antigo passa a ser o novo dono.</string>
     <string name="leave_club_yes">Sair</string>
     <string name="error_club_closed">Este clube não aceita novos membros</string>
-
+    <string name="successful_login">Login realizado com sucesso</string>
+    <string name="movie_info_review"> %1$s ·%2$s</string>
+    <string name="movie_info_suggestion">%2$s (%1$s)</string>
+    <string name="avatar_extra_clubVM">+%1$d</string>
+    <string name="club_screen_title">Clube</string>
+    <string name="movie_screen_title">Detalhes do filme</string>
 </resources>
