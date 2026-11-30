@@ -2,6 +2,7 @@ package com.mobile.salavip.ui
 
 import android.content.Intent
 import android.os.Bundle
+
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -14,18 +15,23 @@ import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentClubBinding
 import com.mobile.salavip.ui.adapter.MemberAvatarAdapter
 import com.mobile.salavip.ui.adapter.RankingAdapter
+import com.mobile.salavip.util.DataFormater
 import com.mobile.salavip.viewModels.ClubVM
+import com.mobile.salavip.viewModels.ProfileVM
 import com.mobile.salavip.viewModels.SessionVM
-import java.text.SimpleDateFormat
-import java.util.Locale
+
 
 class ClubFragment : Fragment() {
     private lateinit var clubVM: ClubVM
     private lateinit var sessionVM: SessionVM
+
+    private lateinit var profileVM: ProfileVM
     private lateinit var binding: FragmentClubBinding
     private lateinit var avatarAdapter: MemberAvatarAdapter
     private val rankingAdapter = RankingAdapter()
     private var clubId = ""
+
+    private lateinit var currentLanguage: String
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -39,6 +45,7 @@ class ClubFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         clubVM = ViewModelProvider(this).get(ClubVM::class.java)
         sessionVM = ViewModelProvider(this).get(SessionVM::class.java)
+        profileVM =  ViewModelProvider(this).get(ProfileVM::class.java)
 
         clubId = arguments?.getString("clubId") ?: run {
             findNavController().popBackStack()
@@ -62,6 +69,7 @@ class ClubFragment : Fragment() {
         super.onDestroyView()
         clubVM.stopObserving()
         sessionVM.stopObserving()
+
     }
 
     private fun shareInvite() {
@@ -100,17 +108,24 @@ class ClubFragment : Fragment() {
                 Toast.makeText(requireContext(), resId, Toast.LENGTH_SHORT).show()
             }
         }
+
+        profileVM.language.observe(viewLifecycleOwner){ language ->
+            currentLanguage = language
+            updateCard()
+        }
     }
 
     private fun updateCard() {
         val open = sessionVM.session.value
         val closed = sessionVM.lastClosedSession.value
-        val locale = Locale.forLanguageTag("pt-BR")
-        val format = SimpleDateFormat("EEE, dd/MM 'às' HH:mm", locale)
-        val shortFormat = SimpleDateFormat("dd/MM", locale)
+
+
+
 
         if (open != null) {
-            binding.textSessionDate.text = format.format(open.date.toDate())
+
+            val context = requireContext()
+            binding.textSessionDate.text = DataFormater.dateTime(context, open.date.toDate().time)
             binding.textSessionStatus.setText(R.string.session_voting_open)
             binding.btnVote.setText(R.string.vote_movie_btn)
             binding.btnVote.setOnClickListener {
@@ -120,7 +135,7 @@ class ClubFragment : Fragment() {
         } else {
             binding.textSessionDate.setText(R.string.no_next_session)
             binding.textSessionStatus.text = closed?.winnerTitle?.let {
-                getString(R.string.last_session_winner, shortFormat.format(closed.date.toDate()), it)
+                getString(R.string.last_session_winner, DataFormater.shortDate(requireContext(),closed.date.toDate().time), it)
             }.orEmpty()
             binding.btnVote.setText(R.string.new_session_btn)
             binding.btnVote.setOnClickListener {

@@ -63,6 +63,18 @@
             <LayoutPositions>
               <option name="myPositions">
                 <map>
+                  <entry key="addSuggestionFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="12" />
+                            <option name="y" value="368" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
                   <entry key="clubFragment">
                     <value>
                       <LayoutPositions>
@@ -74,7 +86,17 @@
                         </option>
                         <option name="myPositions">
                           <map>
+                            <entry key="action_clubFragment_to_createSessionFragment">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
                             <entry key="action_clubFragment_to_myClubsFragment">
+                              <value>
+                                <LayoutPositions />
+                              </value>
+                            </entry>
+                            <entry key="action_clubFragment_to_sessionFragment">
                               <value>
                                 <LayoutPositions />
                               </value>
@@ -101,6 +123,18 @@
                               </value>
                             </entry>
                           </map>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="createSessionFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="12" />
+                            <option name="y" value="12" />
+                          </Point>
                         </option>
                       </LayoutPositions>
                     </value>
@@ -214,15 +248,6 @@
                             <option name="y" value="-1584" />
                           </Point>
                         </option>
-                        <option name="myPositions">
-                          <map>
-                            <entry key="action_reviewFragment_to_watchListFragment3">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
-                          </map>
-                        </option>
                       </LayoutPositions>
                     </value>
                   </entry>
@@ -257,6 +282,18 @@
                       </LayoutPositions>
                     </value>
                   </entry>
+                  <entry key="sessionFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="256" />
+                            <option name="y" value="12" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
                   <entry key="statsFragment">
                     <value>
                       <LayoutPositions>
@@ -286,11 +323,6 @@
                               </value>
                             </entry>
                             <entry key="action_watchListFragment3_to_reviewFragment">
-                              <value>
-                                <LayoutPositions />
-                              </value>
-                            </entry>
-                            <entry key="action_watchListFragment3_to_searchFragment">
                               <value>
                                 <LayoutPositions />
                               </value>

@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.application
 import com.google.firebase.firestore.ListenerRegistration
 import com.mobile.salavip.data.model.Club
 import com.mobile.salavip.data.repository.ClubRepository
@@ -195,7 +196,8 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         clubRepository.getProfiles(visibleIds) { result ->
             val profiles = result.getOrNull() ?: visibleIds.map { UserProfile(uid = it) }
             val items = profiles.map { AvatarItem(it.uid, initialsOf(it.displayName)) }.toMutableList()
-            if (extra > 0) items.add(AvatarItem(text = "+$extra", isOverflow = true))
+            val label = application.getString(R.string.avatar_extra_clubVM, extra)
+            if (extra > 0) items.add(AvatarItem(text = label, isOverflow = true))
             _avatars.value = items
         }
     }

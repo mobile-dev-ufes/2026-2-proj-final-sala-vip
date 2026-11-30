@@ -7,7 +7,7 @@
     <fragment
         android:id="@+id/reviewFragment"
         android:name="com.mobile.salavip.ui.ReviewFragment"
-        android:label="fragment_review"
+        android:label="@string/avaliate_button"
         tools:layout="@layout/fragment_review" >
         <argument
             android:name="title"
@@ -33,12 +33,12 @@
     <fragment
         android:id="@+id/statsFragment"
         android:name="com.mobile.salavip.ui.StatsFragment"
-        android:label="fragment_stats"
+        android:label="@string/stats_title"
         tools:layout="@layout/fragment_stats" />
     <fragment
         android:id="@+id/watchListFragment3"
         android:name="com.mobile.salavip.ui.WatchListFragment"
-        android:label="fragment_watch_list"
+        android:label="@string/watchlist_title"
         tools:layout="@layout/fragment_watch_list" >
         <action
             android:id="@+id/action_watchListFragment3_to_reviewFragment"
@@ -50,7 +50,7 @@
     <fragment
         android:id="@+id/clubFragment"
         android:name="com.mobile.salavip.ui.ClubFragment"
-        android:label="fragment_club"
+        android:label="@string/club_screen_title"
         tools:layout="@layout/fragment_club" >
         <action
             android:id="@+id/action_clubFragment_to_myClubsFragment"
@@ -65,7 +65,7 @@
     <fragment
         android:id="@+id/createClubFragment"
         android:name="com.mobile.salavip.ui.CreateClubFragment"
-        android:label="fragment_create_club"
+        android:label="@string/create_club_title"
         tools:layout="@layout/fragment_create_club" >
         <action
             android:id="@+id/action_createClubFragment_to_clubFragment"
@@ -74,7 +74,7 @@
     <fragment
         android:id="@+id/myClubsFragment"
         android:name="com.mobile.salavip.ui.MyClubsFragment"
-        android:label="fragment_my_clubs"
+        android:label="@string/tittle_my_clubs"
         tools:layout="@layout/fragment_my_clubs" >
         <action
             android:id="@+id/action_myClubsFragment_to_clubFragment"
@@ -89,7 +89,7 @@
     <fragment
         android:id="@+id/searchFragment"
         android:name="com.mobile.salavip.ui.SearchFragment"
-        android:label="fragment_search"
+        android:label="@string/search_title"
         tools:layout="@layout/fragment_search" >
         <action
             android:id="@+id/action_searchFragment_to_watchListFragment3"
@@ -115,7 +115,7 @@
     <fragment
         android:id="@+id/movieScreenFragment"
         android:name="com.mobile.salavip.ui.MovieScreenFragment"
-        android:label="fragment_movie_screen"
+        android:label="@string/movie_screen_title"
         tools:layout="@layout/fragment_movie_screen" >
         <action
             android:id="@+id/action_movieScreenFragment_to_reviewFragment"
@@ -156,7 +156,7 @@
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.mobile.salavip.ui.ProfileFragment"
-        android:label="fragment_profile"
+        android:label="@string/profile"
         tools:layout="@layout/fragment_profile">
         <action
             android:id="@+id/action_profileFragment2_to_watchListFragment3"
@@ -174,12 +174,12 @@
     <fragment
         android:id="@+id/createSessionFragment"
         android:name="com.mobile.salavip.ui.CreateSessionFragment"
-        android:label="fragment_create_session"
+        android:label="@string/create_session_title"
         tools:layout="@layout/fragment_create_session" />
     <fragment
         android:id="@+id/sessionFragment"
         android:name="com.mobile.salavip.ui.SessionFragment"
-        android:label="fragment_session"
+        android:label="@string/session_title"
         tools:layout="@layout/fragment_session" />
 
     <fragment

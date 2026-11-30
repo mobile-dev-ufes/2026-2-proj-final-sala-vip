@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.mobile.salavip.R
 import com.mobile.salavip.data.model.Club
 import com.mobile.salavip.databinding.ItemMyClubsBinding
+import com.mobile.salavip.util.DataFormater
 import com.mobile.salavip.viewModels.ClubItem
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -14,7 +15,6 @@ import java.util.Locale
 class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapter<ClubAdapter.ClubViewHolder>() {
 
     private var items: List<ClubItem> = emptyList()
-    private val dateFormat = SimpleDateFormat("EEE dd/MM 'às' HH:mm", Locale.forLanguageTag("pt-BR"))
 
     private val coverColors = intArrayOf(
         R.color.avatar_member_1,
@@ -53,7 +53,7 @@ class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapte
 
         val session = item.nextSession
         holder.binding.textNextSession.text = if (session != null) {
-            val formattedDate = dateFormat.format(session.date.toDate())
+            val formattedDate = DataFormater.dateTime(context, session.date.toDate().time)
             context.getString(R.string.my_club_next_session, formattedDate)
         } else {
             context.getString(R.string.no_next_session)
