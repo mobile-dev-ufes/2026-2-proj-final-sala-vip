@@ -11,17 +11,32 @@ import com.mobile.salavip.databinding.ItemSuggestionBinding
 import com.mobile.salavip.ui.viewHolder.SearchItemVH
 import com.mobile.salavip.viewModels.SuggestionItem
 
+/**
+ * Adapter que exibe as sugestões de filmes da sessão e gerencia a interação de voto.
+ *
+ * Carrega o pôster via Glide e atualiza o progresso e o estado do botão conforme os votos.
+ *
+ * @property onVote Callback acionado ao clicar no botão de votar de uma [Suggestion].
+ */
 class SuggestionAdapter(
     private val onVote: (Suggestion) -> Unit
 ) : RecyclerView.Adapter<SuggestionAdapter.SuggestionViewHolder>() {
 
     private var items: List<SuggestionItem> = emptyList()
 
+    /**
+     * Submete uma nova lista de sugestões e atualiza a exibição.
+     *
+     * @param newList Lista de [SuggestionItem] a exibir.
+     */
     fun submitList(newList: List<SuggestionItem>) {
         items = newList
         notifyDataSetChanged()
     }
 
+    /**
+     * ViewHolder que armazena o binding de layout de um card de sugestão.
+     */
     class SuggestionViewHolder(val binding: ItemSuggestionBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -34,6 +49,12 @@ class SuggestionAdapter(
 
     override fun getItemCount() = items.size
 
+    /**
+     * Vincula os detalhes do filme, pôster, progresso de votos e estado do botão de voto.
+     *
+     * @param holder O [SuggestionViewHolder] que será atualizado.
+     * @param position A posição do item dentro da lista de sugestões.
+     */
     override fun onBindViewHolder(holder: SuggestionViewHolder, position: Int) {
         val item = items[position]
         val suggestion = item.suggestion

@@ -10,6 +10,13 @@ import com.mobile.salavip.databinding.ItemMyClubsBinding
 import com.mobile.salavip.util.DateFormater
 import com.mobile.salavip.viewModels.ClubItem
 
+/**
+ * Adapter responsável por exibir a lista de clubes do usuário.
+ *
+ * Preenche o nome, a cor da capa baseada no ID, a contagem de membros e a próxima sessão.
+ *
+ * @property onClubClick Callback acionado ao clicar em um clube; recebe o [Club] selecionado.
+ */
 class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapter<ClubAdapter.ClubViewHolder>() {
 
     private var items: List<ClubItem> = emptyList()
@@ -23,6 +30,9 @@ class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapte
         R.color.avatar_member_6
     )
 
+    /**
+     * ViewHolder que armazena o binding de layout de um item de clube.
+     */
     class ClubViewHolder(val binding: ItemMyClubsBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -35,6 +45,12 @@ class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapte
 
     override fun getItemCount() = items.size
 
+    /**
+     * Vincula os dados de um [ClubItem] às views do [ClubViewHolder] na posição especificada.
+     *
+     * @param holder O [ClubViewHolder] que deve ser atualizado.
+     * @param position A posição do item dentro do conjunto de dados do adapter.
+     */
     override fun onBindViewHolder(holder: ClubViewHolder, position: Int) {
         val item = items[position]
         val club = item.club
@@ -60,6 +76,11 @@ class ClubAdapter(private val onClubClick: (Club) -> Unit) : RecyclerView.Adapte
         holder.itemView.setOnClickListener { onClubClick(club) }
     }
 
+    /**
+     * Substitui a lista de clubes exibida e atualiza o [RecyclerView].
+     *
+     * @param newList Nova lista de [ClubItem] a ser renderizada.
+     */
     fun updateList(newList: List<ClubItem>) {
         items = newList
         notifyDataSetChanged()

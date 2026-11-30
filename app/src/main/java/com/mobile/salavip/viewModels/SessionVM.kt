@@ -25,7 +25,14 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 
 
-// referente à votação
+/**
+ * Item exibido na lista de votação de uma sessão, combinando a sugestão com a contagem de votos.
+ *
+ * @property suggestion dados do filme sugerido.
+ * @property votes quantidade total de votos recebidos pela sugestão.
+ * @property percent percentual de votos em relação ao total da sessão (0 a 100).
+ * @property votedByMe `true` se o voto atual do usuário logado está nesta sugestão.
+ */
 data class SuggestionItem(
     val suggestion: Suggestion,
     val votes: Int,
@@ -33,6 +40,15 @@ data class SuggestionItem(
     val votedByMe: Boolean
 )
 
+/**
+ * ViewModel das telas de sessão (Criar Sessão, Votação da Sessão e Sugerir Filme).
+ *
+ * Gerencia agendamento de sessões com lembretes locais via [ReminderScheduler], escuta em
+ * tempo real da sessão aberta, da última sessão encerrada, das sugestões e dos votos, além
+ * do envio de indicações, registro de votos e apuração do filme vencedor.
+ *
+ * @param application usada para formatar strings e agendar notificações de lembrete.
+ */
 class SessionVM(application: Application) : AndroidViewModel(application) {
 
     private val sessionRepository = SessionRepository()
@@ -88,6 +104,10 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
     private val _ownerId = MutableLiveData<String?>()
     private var clubListener: ListenerRegistration? = null
 
+    private val _voteError = MutableLiveData<Int?>()
+    val voteError: LiveData<Int?> = _voteError
+
+    /** `true` se o usuário logado puder encerrar a votação (criador da sessão ou dono do clube). */
     val canClose = MediatorLiveData<Boolean>().apply {
         addSource(_session) { value = computeCanClose() }
         addSource(_ownerId) { value = computeCanClose() }
@@ -95,13 +115,16 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
 
     private val _votes = MutableLiveData<Map<String, String>>(emptyMap())   // uid -> suggestionId
 
-
-
-    // junta sugestões e votos numa lista pronta para o adapter
+    /** Lista de [SuggestionItem] combinando as sugestões com a contagem e percentual de votos. */
     val suggestionItems = MediatorLiveData<List<SuggestionItem>>().apply {
         addSource(_suggestions) { value = buildItems() }
         addSource(_votes) { value = buildItems() }
     }
+
+    private val _closeError = MutableLiveData<Int?>()
+    val closeError: LiveData<Int?> = _closeError
+
+    private var votesListener: ListenerRegistration? = null
 
     private fun buildItems(): List<SuggestionItem> {
         val suggestions = _suggestions.value.orEmpty()
@@ -121,8 +144,15 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private var votesListener: ListenerRegistration? = null
-
+    /**
+     * Inicia a escuta em tempo real dos votos de uma sessão, atualizando [suggestionItems].
+     *
+     * Ignora a chamada se já estiver escutando a mesma sessão; caso contrário, substitui o
+     * listener anterior e reinicia o mapa de votos.
+     *
+     * @param clubId id do clube ao qual a sessão pertence.
+     * @param sessionId id da sessão cujos votos serão observados.
+     */
     fun observeVotes(clubId: String, sessionId: String) {
         if (votesListener != null && votesSessionId == sessionId) return
 
@@ -137,9 +167,15 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private val _voteError = MutableLiveData<Int?>()
-    val voteError: LiveData<Int?> = _voteError
-
+    /**
+     * Registra ou altera o voto do usuário logado para uma sugestão da sessão.
+     *
+     * Ignora a chamada caso o usuário não esteja autenticado ou já tenha votado na mesma sugestão.
+     *
+     * @param clubId id do clube.
+     * @param sessionId id da sessão aberta.
+     * @param suggestionId id da sugestão escolhida.
+     */
     fun vote(clubId: String, sessionId: String, suggestionId: String) {
         val myId = sessionRepository.currentUserId() ?: return
         if (_votes.value?.get(myId) == suggestionId) return   // já é o seu voto
@@ -148,9 +184,14 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private val _closeError = MutableLiveData<Int?>()
-    val closeError: LiveData<Int?> = _closeError
-
+    /**
+     * Encerra a votação da sessão aberta e define o filme vencedor.
+     *
+     * Exige ao menos um voto registrado; em caso de empate, vence a sugestão adicionada
+     * primeiro. Falhas chegam por [closeError].
+     *
+     * @param clubId id do clube ao qual a sessão pertence.
+     */
     fun closeVoting(clubId: String) {
         val session = _session.value ?: return
         val items = suggestionItems.value.orEmpty()
@@ -159,20 +200,33 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
             _closeError.value = R.string.error_no_votes
             return
         }
-        // a lista vem da sugestão mais antiga para a mais nova: no empate, vence a mais antiga
+
         val winner = items.first { it.votes == maxVotes }.suggestion
         sessionRepository.closeSession(clubId, session.id, winner.movieId, winner.title) { result ->
             result.onFailure { _closeError.value = (it as? DataException)?.error.toMessageRes() }
         }
     }
 
-    // só o criador e o dono do clube podem encerrar a sessao
+    /**
+     * Verifica se o usuário logado é o criador da sessão ou o dono do clube para
+     * ter permissão de encerrar a sessão.
+     */
     private fun computeCanClose(): Boolean {
         val uid = sessionRepository.currentUserId() ?: return false
         val session = _session.value ?: return false
         return uid == session.createdBy || uid == _ownerId.value
     }
 
+    /**
+     * Valida data e horário e agenda uma nova sessão de votação no clube.
+     *
+     * Rejeita campos vazios ou datas no passado. Ao concluir, agenda o lembrete local via
+     * [ReminderScheduler] e sinaliza o sucesso em [created].
+     *
+     * @param clubId id do clube onde a sessão será criada.
+     * @param date data escolhida para a sessão.
+     * @param time horário escolhido para a sessão.
+     */
     fun createSession(clubId: String, date: LocalDate?, time: LocalTime?) {
         if (_creating.value == true) return
 
@@ -208,8 +262,19 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Reseta [created] para `false` depois que a interface tratou a criação da sessão.
+     */
     fun createdHandled() { _created.value = false }
 
+    /**
+     * Inicia a escuta em tempo real da sessão aberta (agendando lembrete se existir), da
+     * última sessão encerrada (com o pôster do filme vencedor) e dos dados do clube.
+     *
+     * Ignora chamadas se já estiver observando.
+     *
+     * @param clubId id do clube a ser observado.
+     */
     fun observeSession(clubId: String) {
         if (sessionListener != null) return
         sessionListener = sessionRepository.observeOpenSession(clubId) { result ->
@@ -244,6 +309,9 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Remove todos os listeners ativos de sessão, sugestões, votos e clube.
+     */
     fun stopObserving() {
         sessionListener?.remove()
         sessionListener = null
@@ -259,11 +327,18 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         votesSessionId = null
     }
 
+    /**
+     * Inicia a escuta em tempo real das sugestões de filmes de uma sessão, atualizando [suggestions].
+     *
+     * Ignora a chamada se já estiver escutando a mesma sessão; caso contrário, substitui o
+     * listener anterior e limpa a lista atual.
+     *
+     * @param clubId id do clube ao qual a sessão pertence.
+     * @param sessionId id da sessão cujas sugestões serão observadas.
+     */
     fun observeSuggestions(clubId: String, sessionId: String) {
-        // já está escutando esta mesma sessão: nada a fazer
         if (suggestionsListener != null && suggestionsSessionId == sessionId) return
 
-        // era outra sessão: solta o listener antigo e limpa os dados
         suggestionsListener?.remove()
         _suggestions.value = emptyList()
 
@@ -277,6 +352,15 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
 
     override fun onCleared() { stopObserving() }
 
+    /**
+     * Converte um [MovieDto] em [Suggestion] e envia a indicação do filme para a sessão.
+     *
+     * O resultado chega por [suggested] ou [suggestError].
+     *
+     * @param clubId id do clube.
+     * @param sessionId id da sessão aberta.
+     * @param movie filme selecionado na busca do TMDB.
+     */
     fun suggest(clubId: String, sessionId: String, movie: MovieDto) {
         if (_suggesting.value == true) return
         val suggestion = Suggestion(
@@ -299,6 +383,9 @@ class SessionVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Reseta [suggested] para `false` depois que a interface tratou o envio da sugestão.
+     */
     fun suggestedHandled() { _suggested.value = false }
 
 }

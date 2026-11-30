@@ -15,6 +15,14 @@ import com.mobile.salavip.databinding.FragmentMyClubsBinding
 import com.mobile.salavip.ui.adapter.ClubAdapter
 import com.mobile.salavip.viewModels.ClubVM
 
+/**
+ * Tela principal de listagem e entrada em clubes de cinema do usuário.
+ *
+ * Exibe os clubes dos quais o usuário participa por meio do [ClubAdapter], permite ingressar
+ * em um clube existente informando seu código de convite pelo [ClubVM] e oferece acesso à
+ * tela de criação de novos clubes ([CreateClubFragment]). A lista é recarregada sempre que
+ * a tela volta ao primeiro plano em [onResume].
+ */
 class MyClubsFragment : Fragment() {
     private lateinit var clubVM: ClubVM
     private lateinit var binding: FragmentMyClubsBinding
@@ -48,9 +56,14 @@ class MyClubsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        clubVM.loadMyClubs()   // recarrega ao voltar para a tela
+        clubVM.loadMyClubs()
     }
 
+    /**
+     * Observa o [ClubVM]: atualiza a lista de clubes e o aviso de lista vazia, controla o
+     * estado do botão de entrada, exibe mensagens de erro ao listar ou ingressar via [Toast]
+     * e abre a tela do clube assim que o usuário entra por código de convite.
+     */
     private fun setObserver() {
         clubVM.clubItems.observe(viewLifecycleOwner) { items ->
             adapter.updateList(items)
@@ -82,6 +95,12 @@ class MyClubsFragment : Fragment() {
         }
     }
 
+    /**
+     * Navega para a tela de detalhes do clube ([ClubFragment]) enviando o identificador do
+     * clube selecionado.
+     *
+     * @param club Clube que será aberto.
+     */
     private fun openClub(club: Club) {
         findNavController().navigate(R.id.clubFragment, Bundle().apply{putString("clubId", club.id)})
     }

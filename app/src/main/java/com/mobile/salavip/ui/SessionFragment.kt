@@ -16,6 +16,13 @@ import com.mobile.salavip.ui.adapter.SuggestionAdapter
 import com.mobile.salavip.util.DateFormater
 import com.mobile.salavip.viewModels.SessionVM
 
+/**
+ * Tela de votação da sessão ativa de um clube.
+ *
+ * Exibe os filmes sugeridos e seus votos ([SuggestionAdapter]), permitindo votar,
+ * sugerir novos filmes ([AddSuggestionFragment]) ou encerrar a votação. Recebe o
+ * `clubId` pela navegação e encerra os listeners do [SessionVM] em [onDestroyView].
+ */
 class SessionFragment : Fragment() {
     private lateinit var binding: FragmentSessionBinding
     private lateinit var sessionVM: SessionVM
@@ -64,6 +71,11 @@ class SessionFragment : Fragment() {
         sessionVM.stopObserving()
     }
 
+    /**
+     * Observa o [SessionVM]: atualiza a interface conforme a sessão está aberta ou
+     * encerrada, inicia a escuta de sugestões e votos, preenche a lista de filmes,
+     * controla a visibilidade do botão de encerrar votação e exibe erros via [Toast].
+     */
     private fun setObservers() {
         sessionVM.session.observe(viewLifecycleOwner) { session ->
             if (session == null) {
@@ -98,6 +110,10 @@ class SessionFragment : Fragment() {
         }
     }
 
+    /**
+     * Exibe um diálogo de confirmação antes de encerrar a votação e definir o filme vencedor
+     * da sessão através do [SessionVM].
+     */
     private fun confirmCloseVoting() {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.close_voting_title)
