@@ -17,7 +17,7 @@ Ele oferece duas funcionalidades principais para o usuário:
 ## Propósito e público-alvo
 
 **Propósito:** O propósito do app é facilitar a organização para grupos de amigos e familiares na hora
-de escolher um filme para assistir. Além disso, permite que pessoas planejem o que querem assistir ou
+de escolher um filme para assistir. Além disso, permite que as pessoas planejem o que querem assistir ou
 deixar salvo o que estão vendo e já assistiram.
 
 **Público-alvo:** O app é voltado para grupos de amigos, colegas de faculdade, casais e famílias que
@@ -52,7 +52,7 @@ A navegação principal é feita pela **barra inferior**, com cinco abas: **List
 ### Criar conta e entrar
 
 Ao abrir o app pela primeira vez, aparece a tela de login. Nela, você pode acessar a sua
-conta caso já tenha ela ou criar uma nova clicando em "Cadastre-se"
+conta caso já a tenha ou criar uma nova clicando em "Cadastre-se".
 
 O app avisa quando o e-mail é inválido, já está cadastrado, a senha é fraca ou as senhas não conferem.
 
@@ -114,7 +114,7 @@ assiste e outro com a distribuição das suas notas.
 
 ### Clubes
 
-A aba **Clubes** lista os clubes de que você participa, com o número de membros e a próxima sessão.
+A aba **Clubes** lista os clubes de que você participa, com o número de membros e a próxima sessão agendada.
 Para criar um clube, toque no botão de criar, dê um nome a ele e confirme; um código de convite de 6
 caracteres é gerado automaticamente. Para entrar no clube de um amigo, digite o código que ele te
 mandou em "Entrar com código de convite" e toque em "Entrar".
@@ -141,7 +141,7 @@ sessão aberta por vez. Para criar uma, toque em "Nova sessão" no card do clube
 horário e toque em "Criar sessão". Na tela da sessão, qualquer membro pode tocar em "Sugerir outro
 filme" para buscar e sugerir um filme, e votar na sugestão que preferir. Cada membro tem um voto, que
 pode ser trocado enquanto a votação estiver aberta, e a tela mostra os votos de cada filme em tempo
-real. Quem criou a sessão ou o dono do clube pode encerrar a votação, e o filme mais votado vence.
+real. Quem criou a sessão ou o dono do clube podem encerrar a votação, e o filme mais votado vence.
 
 <p align="center">
   <img src="docs/screenshots/10-criar-sessao.png" width="250" alt="Criar sessão" />
@@ -174,7 +174,7 @@ desligados no Perfil.
 
 Na aba **Perfil** você encontra o seu nome e e-mail. Por ela, é possível alternar entre o tema escuro
 e o claro, ligar ou desligar os lembretes de sessão, trocar o idioma entre português e inglês e sair
-da conta.
+de sua conta.
 
 <p align="center">
   <img src="docs/screenshots/16-perfil.png" width="250" alt="Perfil" />
