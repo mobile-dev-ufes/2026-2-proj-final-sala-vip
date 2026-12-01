@@ -17,10 +17,32 @@ import com.mobile.salavip.data.model.UserProfile
 import com.mobile.salavip.data.repository.SessionRepository
 import com.mobile.salavip.util.RankingBuilder
 
+/**
+ * Item exibido na lista de avatares dos membros de um clube.
+ *
+ * @property uid id do usuário, ou vazio quando [isOverflow] é `true`.
+ * @property text iniciais do membro ou rótulo de excedente (ex.: "+3").
+ * @property isOverflow `true` se o item representa membros além do limite exibido.
+ */
 data class AvatarItem(val uid: String = "", val text: String, val isOverflow: Boolean = false)
+
+/**
+ * Agrupa um clube e sua sessão aberta atual para exibição na lista Meus Clubes.
+ *
+ * @property club dados do clube.
+ * @property nextSession sessão de votação aberta no momento, ou `null` se não houver.
+ */
 data class ClubItem(val club: Club, val nextSession: Session?)
+
 private const val MAX_AVATARS = 4
 
+/**
+ * ViewModel responsável pelo gerenciamento de clubes de cinema e seus estados de interface.
+ *
+ * Coordena criação de clubes, entrada por código de convite, listagem dos clubes do usuário
+ * com suas próximas sessões, saída de membros e escuta em tempo real dos dados do clube,
+ * avatares dos participantes e ranking de avaliações via [ClubRepository] e [SessionRepository].
+ */
 class ClubVM(application: Application) : AndroidViewModel(application) {
     private val clubRepository = ClubRepository()
 
@@ -78,8 +100,20 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
 
     private var ratingsListener: ListenerRegistration? = null
 
+    /**
+     * Indica se o usuário logado é o dono do clube carregado em [club].
+     *
+     * @return `true` se o usuário atual for o criador do clube; falso, caso contrário.
+     */
     fun isOwner(): Boolean = _club.value?.ownerId == clubRepository.currentUserId()
 
+    /**
+     * Valida o nome e cria um novo clube no Firestore.
+     *
+     * Nomes em branco são rejeitados. O resultado chega por [createdClub] ou [error].
+     *
+     * @param name nome do clube digitado pelo usuário.
+     */
     fun createClub(name: String) {
         if (_loading.value == true) return   // já está gravando: ignora o segundo clique
 
@@ -102,10 +136,17 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Reseta [createdClub] para `null` depois que a navegação foi realizada.
+     */
     fun clubCreatedHandled() {
         _createdClub.value = null
     }
 
+    /**
+     * Carrega os clubes do usuário e busca a sessão aberta de cada um, publicando o
+     * resultado combinado em [clubItems] ou o erro em [listError].
+     */
     fun loadMyClubs() {
         clubRepository.getMyClubs { result ->
             result
@@ -131,6 +172,13 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Valida o formato do código (6 caracteres alfanuméricos) e adiciona o usuário ao clube.
+     *
+     * O resultado chega por [joinedClub] ou [joinError].
+     *
+     * @param code código de convite informado pelo usuário.
+     */
     fun joinClub(code: String) {
         if (_joining.value == true) return
 
@@ -157,10 +205,19 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Reseta [joinedClub] para `null` depois que a navegação foi realizada.
+     */
     fun joinedClubHandled() {
         _joinedClub.value = null
     }
 
+    /**
+     * Inicia a escuta em tempo real dos dados do clube, dos avatares dos membros e das
+     * avaliações que alimentam o [ranking]. Ignora chamadas se já estiver escutando.
+     *
+     * @param clubId id do clube a ser observado.
+     */
     fun startObserving(clubId: String) {
         if (clubListener != null) return   // já está escutando
         clubListener = clubRepository.observeClub(clubId) { result ->
@@ -178,6 +235,9 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Encerra os listeners ativos do clube e das avaliações.
+     */
     fun stopObserving() {
         clubListener?.remove()
         clubListener = null
@@ -189,6 +249,12 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         stopObserving()
     }
 
+    /**
+     * Busca os perfis dos primeiros [MAX_AVATARS] membros para gerar seus itens de iniciais
+     * e adiciona um item de excedente (`+N`) caso haja mais participantes no clube.
+     *
+     * @param memberIds Lista completa de IDs dos membros do clube.
+     */
     private fun loadAvatars(memberIds: List<String>) {
         val visibleIds = memberIds.take(MAX_AVATARS)
         val extra = memberIds.size - visibleIds.size
@@ -202,6 +268,12 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Extrai até duas letras iniciais em maiúsculo a partir do nome de exibição de um usuário.
+     *
+     * @param name Nome de exibição do usuário.
+     * @return Iniciais formatadas ou `"?"` caso o nome esteja vazio.
+     */
     private fun initialsOf(name: String): String {
         val words = name.trim().split(" ").filter { it.isNotEmpty() }
         return when {
@@ -211,6 +283,11 @@ class ClubVM(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Remove o usuário atual do clube. O resultado chega por [left] ou [leaveError].
+     *
+     * @param clubId id do clube do qual o usuário vai sair.
+     */
     fun leaveClub(clubId: String) {
         if (_leaving.value == true) return
         _leaving.value = true

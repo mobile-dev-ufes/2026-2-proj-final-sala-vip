@@ -18,6 +18,14 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
+/**
+ * Tela de agendamento de uma nova sessão de votação para um clube.
+ *
+ * Permite ao usuário escolher a data e o horário do encontro por meio de diálogos nativos
+ * ([DatePickerDialog] e [TimePickerDialog]), valida os campos e solicita a criação ao
+ * [SessionVM]. Recebe pela navegação o identificador do clube (`clubId`).
+ * Retorna para o clube assim que a sessão é criada.
+ */
 class CreateSessionFragment : Fragment(), View.OnClickListener {
     private lateinit var binding: FragmentCreateSessionBinding
     private lateinit var sessionVM: SessionVM
@@ -47,6 +55,12 @@ class CreateSessionFragment : Fragment(), View.OnClickListener {
         setObservers()
     }
 
+    /**
+     * Trata os cliques nos elementos interativos da tela: volta à tela anterior, abre os
+     * seletores de data ou horário ou envia os dados para criação da sessão no [SessionVM].
+     *
+     * @param v View que recebeu o clique.
+     */
     override fun onClick(v: View) {
         when (v.id) {
             R.id.btn_back -> findNavController().popBackStack()
@@ -56,6 +70,10 @@ class CreateSessionFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    /**
+     * Abre um [DatePickerDialog] restringindo a seleção para a data atual em diante,
+     * armazena a data escolhida em [date] e preenche o campo de texto no formato `dd/MM/yyyy`.
+     */
     private fun showDatePicker() {
         val today = LocalDate.now()
         DatePickerDialog(requireContext(), { _, year, month, day ->
@@ -67,6 +85,10 @@ class CreateSessionFragment : Fragment(), View.OnClickListener {
         }.show()
     }
 
+    /**
+     * Abre um [TimePickerDialog] em formato 24 horas (iniciando às 20:00 por padrão),
+     * armazena o horário selecionado em [time] e o exibe formatado (`HH:mm`) no campo.
+     */
     private fun showTimePicker() {
         TimePickerDialog(requireContext(), { _, hour, minute ->
             time = LocalTime.of(hour, minute)
@@ -74,6 +96,11 @@ class CreateSessionFragment : Fragment(), View.OnClickListener {
         }, 20, 0, true).show()
     }
 
+    /**
+     * Observa o [SessionVM]: exibe ou oculta mensagens de erro de validação de data e hora,
+     * desabilita o botão de criação durante o envio, mostra falhas gerais via [Toast] e volta
+     * para a tela do clube quando a sessão é criada com sucesso.
+     */
     private fun setObservers() {
         sessionVM.dateError.observe(viewLifecycleOwner) { resId ->
             showError(binding.textDateError, resId)
@@ -88,11 +115,17 @@ class CreateSessionFragment : Fragment(), View.OnClickListener {
         sessionVM.created.observe(viewLifecycleOwner) { done ->
             if (done == true) {
                 sessionVM.createdHandled()
-                findNavController().popBackStack()   // volta ao clube, onde o card mostra a sessão
+                findNavController().popBackStack()
             }
         }
     }
 
+    /**
+     * Controla a visibilidade e o texto de um [TextView] de erro de formulário.
+     *
+     * @param view Campo de texto onde o erro será exibido.
+     * @param resId ID do recurso de string da mensagem de erro, ou `null` para ocultar o aviso.
+     */
     private fun showError(view: TextView, resId: Int?) {
         if (resId == null) {
             view.visibility = View.GONE

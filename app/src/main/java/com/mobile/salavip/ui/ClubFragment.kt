@@ -15,16 +15,26 @@ import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentClubBinding
 import com.mobile.salavip.ui.adapter.MemberAvatarAdapter
 import com.mobile.salavip.ui.adapter.RankingAdapter
-import com.mobile.salavip.util.DataFormater
+import com.mobile.salavip.util.DateFormater
 import com.mobile.salavip.viewModels.ClubVM
 import com.mobile.salavip.viewModels.ProfileVM
 import com.mobile.salavip.viewModels.SessionVM
 
-
+/**
+ * Tela principal de detalhes de um clube de cinema.
+ *
+ * Exibe o nome do clube, os avatares dos membros, o ranking dos filmes já avaliados e um
+ * card dinâmico para gerenciar a sessão atual (votar em uma sessão aberta, criar uma nova
+ * sessão ou avaliar o filme vencedor da última sessão encerrada). Também permite compartilhar
+ * o código de convite e sair do clube.
+ *
+ * Recebe pela navegação o identificador do clube (`clubId`).
+ * Inicia a observação em tempo real no [ClubVM] e no [SessionVM] ao criar a view
+ * e encerra os listeners em [onDestroyView].
+ */
 class ClubFragment : Fragment() {
     private lateinit var clubVM: ClubVM
     private lateinit var sessionVM: SessionVM
-
     private lateinit var profileVM: ProfileVM
     private lateinit var binding: FragmentClubBinding
     private lateinit var avatarAdapter: MemberAvatarAdapter
@@ -72,6 +82,10 @@ class ClubFragment : Fragment() {
 
     }
 
+    /**
+     * Abre o seletor de compartilhamento do Android com uma mensagem contendo o nome do clube
+     * e o seu código de convite. Não faz nada se os dados do clube ainda não estiverem carregados.
+     */
     private fun shareInvite() {
         val club = clubVM.club.value ?: return
         val text = getString(R.string.invite_share_message, club.name, club.inviteCode)
@@ -82,6 +96,11 @@ class ClubFragment : Fragment() {
         startActivity(Intent.createChooser(intent, getString(R.string.invite_share_chooser)))
     }
 
+    /**
+     * Observa o [ClubVM], o [SessionVM] e o [ProfileVM]: atualiza os dados do clube, avatares,
+     * ranking, estado do botão de sair, mensagens de erro (ignoradas se o usuário estiver
+     * saindo do clube) e o card de sessão conforme o estado ou o idioma muda.
+     */
     private fun setObserver() {
         clubVM.club.observe(viewLifecycleOwner) { club ->
             binding.textClubName.text = club.name
@@ -115,17 +134,22 @@ class ClubFragment : Fragment() {
         }
     }
 
+    /**
+     * Atualiza o card de sessão conforme o estado atual:
+     * - Se houver uma sessão aberta, exibe data/hora, status de votação aberta e direciona o
+     *   botão principal para o [SessionFragment].
+     * - Caso contrário, exibe o vencedor da última sessão encerrada (se houver), direciona o
+     *   botão principal para criar uma nova sessão no [CreateSessionFragment] e mostra o botão
+     *   de avaliação para o [RateSessionFragment] quando houver filme vencedor definido.
+     */
     private fun updateCard() {
         val open = sessionVM.session.value
         val closed = sessionVM.lastClosedSession.value
 
-
-
-
         if (open != null) {
 
             val context = requireContext()
-            binding.textSessionDate.text = DataFormater.dateTime(context, open.date.toDate().time)
+            binding.textSessionDate.text = DateFormater.dateTime(context, open.date.toDate().time)
             binding.textSessionStatus.setText(R.string.session_voting_open)
             binding.btnVote.setText(R.string.vote_movie_btn)
             binding.btnVote.setOnClickListener {
@@ -135,7 +159,7 @@ class ClubFragment : Fragment() {
         } else {
             binding.textSessionDate.setText(R.string.no_next_session)
             binding.textSessionStatus.text = closed?.winnerTitle?.let {
-                getString(R.string.last_session_winner, DataFormater.shortDate(requireContext(),closed.date.toDate().time), it)
+                getString(R.string.last_session_winner, DateFormater.shortDate(requireContext(),closed.date.toDate().time), it)
             }.orEmpty()
             binding.btnVote.setText(R.string.new_session_btn)
             binding.btnVote.setOnClickListener {
@@ -160,8 +184,18 @@ class ClubFragment : Fragment() {
         }
     }
 
+    /**
+     * Indica se o usuário está no processo de sair do clube ou já concluiu a saída, usado
+     * para evitar exibir erros de permissão do Firestore disparados após a remoção do membro.
+     *
+     * @return `true` se a saída estiver em andamento ou concluída; `false` caso contrário.
+     */
     private fun isLeaving() = clubVM.leaving.value == true || clubVM.left.value == true
 
+    /**
+     * Exibe um diálogo de confirmação antes de remover o usuário do clube, adaptando a
+     * mensagem caso o usuário atual seja o criador/dono do clube.
+     */
     private fun confirmLeave() {
         val message = if (clubVM.isOwner()) R.string.leave_club_owner_message
         else R.string.leave_club_message

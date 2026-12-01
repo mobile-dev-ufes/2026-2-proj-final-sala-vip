@@ -10,6 +10,11 @@ import com.mobile.salavip.databinding.ItemMemberAvatarBinding
 import com.mobile.salavip.viewModels.AvatarItem
 import androidx.core.graphics.toColorInt
 
+/**
+ * Adapter que exibe os avatares com iniciais dos membros de um clube.
+ *
+ * Define a cor de fundo a partir do `uid` do membro ou usa cor neutra para itens de excedente.
+ */
 class MemberAvatarAdapter : RecyclerView.Adapter<MemberAvatarAdapter.AvatarViewHolder>() {
 
     private var items: List<AvatarItem> = emptyList()
@@ -23,11 +28,19 @@ class MemberAvatarAdapter : RecyclerView.Adapter<MemberAvatarAdapter.AvatarViewH
         R.color.avatar_member_6
     )
 
+    /**
+     * Atualiza a lista de avatares e notifica a interface para redesenhar os itens.
+     *
+     * @param newList Nova lista de [AvatarItem].
+     */
     fun updateList(newList: List<AvatarItem>) {
         items = newList
         notifyDataSetChanged()
     }
 
+    /**
+     * ViewHolder que armazena o binding de layout de um avatar de membro.
+     */
     class AvatarViewHolder(val binding: ItemMemberAvatarBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -39,6 +52,12 @@ class MemberAvatarAdapter : RecyclerView.Adapter<MemberAvatarAdapter.AvatarViewH
 
     override fun getItemCount() = items.size
 
+    /**
+     * Vincula o texto das iniciais e a cor de fundo correspondente ao [AvatarViewHolder].
+     *
+     * @param holder O [AvatarViewHolder] que deve ser atualizado.
+     * @param position A posição do item dentro da lista.
+     */
     override fun onBindViewHolder(holder: AvatarViewHolder, position: Int) {
         val item = items[position]
         val colorRes = if (item.isOverflow) {

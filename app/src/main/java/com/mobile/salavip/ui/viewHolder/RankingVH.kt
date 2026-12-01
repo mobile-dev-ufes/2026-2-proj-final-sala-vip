@@ -8,10 +8,21 @@ import com.mobile.salavip.data.model.RankingItem
 import com.mobile.salavip.databinding.ItemRankingBinding
 import java.util.Locale
 
+/**
+ * ViewHolder responsável por exibir um item na lista de ranking de filmes.
+ *
+ * @property binding Binding do layout do item de ranking.
+ */
 class RankingVH(
     private val binding: ItemRankingBinding
 ) : RecyclerView.ViewHolder(binding.root) {
 
+    /**
+     * Preenche as views do item com a colocação, título, média de avaliação e pôster do filme.
+     *
+     * @param item Dados do filme avaliado no ranking.
+     * @param position Índice do item na lista (baseado em zero).
+     */
     fun bind(item: RankingItem, position: Int) {
         val context = binding.root.context
 

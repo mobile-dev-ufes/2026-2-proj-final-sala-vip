@@ -13,7 +13,13 @@ import com.mobile.salavip.databinding.FragmentSubscribeBinding
 import com.mobile.salavip.viewModels.AuthVM
 import kotlin.getValue
 
-
+/**
+ * Tela de cadastro responsável pelo registro do usuário no app sala vip.
+ *
+ * Pega os campos de nome, email, senha e os envia para o [AuthVM],após acionar o botão de inscrever,
+ * para que as validações sejam feitas e posteriormente recebe as mensagens de erro ou sucesso. Além disso
+ * possui um botão que leva de volta para o [LoginFragment]
+ */
 class SubscribeFragment : Fragment() {
 
     private  var binding: FragmentSubscribeBinding? = null;
@@ -42,8 +48,12 @@ class SubscribeFragment : Fragment() {
         })
 
     }
+
+    /**
+     *  Observa as mensagens para informar se o cadastro foi realizado com sucesso ou falha.
+     */
     fun observeViewModel(){
-        viewModel.msg.observe(this){
+        viewModel.msg.observe(viewLifecycleOwner){
             result -> result.onSuccess {
                 Toast.makeText(requireContext(), R.string.successful_subscribing,
             Toast.LENGTH_SHORT).show()

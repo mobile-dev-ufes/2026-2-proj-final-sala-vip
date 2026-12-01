@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
@@ -16,10 +15,17 @@ import com.mobile.salavip.data.model.MovieEntity
 import com.mobile.salavip.data.model.WatchStatus
 import com.mobile.salavip.databinding.FragmentMovieScreenBinding
 import com.mobile.salavip.ui.viewHolder.SearchItemVH
-import com.mobile.salavip.util.GenreNames
 import com.mobile.salavip.viewModels.MovieScreenVM
-import com.mobile.salavip.viewModels.ReviewVM
 import kotlin.getValue
+
+/**
+ * Tela do Filme: este fragmento mostra os detalhes do filme selecionado.
+ *
+ *
+ * Recebe os metadados através do [MovieScreenFragmentArgs],permite que o usuário
+ * adicione o filme a sua watchliste o carregamento de avaliações por meio da
+ * [MovieScreenVM] também o redireciona para [ReviewFragment].
+ */
 
 
 class MovieScreenFragment : Fragment() {
@@ -28,6 +34,10 @@ class MovieScreenFragment : Fragment() {
 
     private val movieScreenVm: MovieScreenVM by viewModels()
 
+    /**
+     * Mapeia os índices do seletor de status (`watchStatus`) para as constantes de [WatchStatus].
+     * A ordem deve corresponder exatamente às opções definidas no array de strings do layout.
+     */
     private val statusByPosition = listOf(
         WatchStatus.WANT_TO_WATCH,
         WatchStatus.WATCHING,
@@ -69,7 +79,6 @@ class MovieScreenFragment : Fragment() {
             findNavController().navigate(action)
         }
         binding.addToListButton.setOnClickListener {
-            val selectedStatus = binding.watchStatus.selectedItem.toString()
             val constant = statusByPosition[binding.watchStatus.selectedItemPosition]
             val movie  = MovieEntity(args.id, args.title, args.voting, args.description, args.releaseDate, args.genresIds.toList(), args.poster, args.genres)
             movieScreenVm.addToWatchList(movie = movie, constant)
@@ -80,6 +89,13 @@ class MovieScreenFragment : Fragment() {
         setObservers()
 
         }
+
+    /**
+     * Carrega os valores atualizados da [MovieScreenVM] para a tela e também
+     * controla a visibilidade do atributo de avaliação pessoal, colocando a
+     * nota quando já avaliado e uma mensagem quando não, além de sincronizar
+     * o status de assistido.
+     */
         fun setObservers(){
             movieScreenVm.message.observe(viewLifecycleOwner) { messageId ->
                 if (messageId != null) {

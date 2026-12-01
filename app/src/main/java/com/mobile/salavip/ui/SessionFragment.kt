@@ -1,7 +1,6 @@
 package com.mobile.salavip.ui
 
 import android.os.Bundle
-import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -14,11 +13,16 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobile.salavip.R
 import com.mobile.salavip.databinding.FragmentSessionBinding
 import com.mobile.salavip.ui.adapter.SuggestionAdapter
-import com.mobile.salavip.util.DataFormater
+import com.mobile.salavip.util.DateFormater
 import com.mobile.salavip.viewModels.SessionVM
-import java.text.SimpleDateFormat
-import java.util.Locale
 
+/**
+ * Tela de votação da sessão ativa de um clube.
+ *
+ * Exibe os filmes sugeridos e seus votos ([SuggestionAdapter]), permitindo votar,
+ * sugerir novos filmes ([AddSuggestionFragment]) ou encerrar a votação. Recebe o
+ * `clubId` pela navegação e encerra os listeners do [SessionVM] em [onDestroyView].
+ */
 class SessionFragment : Fragment() {
     private lateinit var binding: FragmentSessionBinding
     private lateinit var sessionVM: SessionVM
@@ -67,6 +71,11 @@ class SessionFragment : Fragment() {
         sessionVM.stopObserving()
     }
 
+    /**
+     * Observa o [SessionVM]: atualiza a interface conforme a sessão está aberta ou
+     * encerrada, inicia a escuta de sugestões e votos, preenche a lista de filmes,
+     * controla a visibilidade do botão de encerrar votação e exibe erros via [Toast].
+     */
     private fun setObservers() {
         sessionVM.session.observe(viewLifecycleOwner) { session ->
             if (session == null) {
@@ -76,7 +85,7 @@ class SessionFragment : Fragment() {
                 return@observe
             }
             binding.textSessionDate.text = session.date?.toDate()
-                ?.let { DataFormater.dateTime(requireContext(), it.time).replaceFirstChar { c -> c.uppercase() } }
+                ?.let { DateFormater.dateTime(requireContext(), it.time).replaceFirstChar { c -> c.uppercase() } }
                 ?: ""
             binding.textSessionStatus.setText(R.string.session_voting_open)
             binding.btnSuggestMovie.isEnabled = true
@@ -101,6 +110,10 @@ class SessionFragment : Fragment() {
         }
     }
 
+    /**
+     * Exibe um diálogo de confirmação antes de encerrar a votação e definir o filme vencedor
+     * da sessão através do [SessionVM].
+     */
     private fun confirmCloseVoting() {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.close_voting_title)

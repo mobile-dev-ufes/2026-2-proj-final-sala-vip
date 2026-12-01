@@ -20,6 +20,12 @@ import retrofit2.Response
 import java.util.concurrent.Executors
 import kotlin.collections.emptyMap
 
+/**
+ * Busca filmes e gêneros no TMDB e salva os filmes no banco local.
+ * Sem conexão, a primeira página da busca usa os filmes já salvos.
+ *
+ * @property context usado para abrir o banco, ler o idioma e as mensagens de erro.
+ */
 class MovieRepository(private val context: Context) {
 
     private val service = RetrofitClient.createService(TmdbService::class.java)
@@ -29,11 +35,13 @@ class MovieRepository(private val context: Context) {
     private val mainThread = Handler(Looper.getMainLooper())
 
     private val settingsRepository = SettingsRepository(context)
+    /** Idioma escolhido no app, no formato usado pelo TMDB. */
     private fun currentLanguage() = when(settingsRepository.language()){
         ("pt") -> "pt-BR"
         ("en") -> "en-US"
         else -> "pt-BR"
     }
+    /** Busca filmes pelo título [query], com os nomes dos gêneros preenchidos sempre que possível. */
     fun getMoviesFromSearch(query: String, page: Int, language: String = currentLanguage(),  onSucesso: (List<MovieDto>) -> Unit,
                             onErro: (String) -> Unit) {
         getGenres(
@@ -47,6 +55,7 @@ class MovieRepository(private val context: Context) {
             }
         )
     }
+    /** Faz a busca no TMDB, preenche os gêneros com [genreMap] e salva os filmes no banco. */
     fun executeSearch(query: String,page: Int = 1, language: String =currentLanguage(), genreMap: Map<Long, GenresDto>,onSucesso: (List<MovieDto>) -> Unit,
                           onErro: (String) -> Unit){
         service.getMoviesFromQuery(query,  language, page).enqueue(object : Callback<MovieResponse> {
@@ -92,6 +101,7 @@ class MovieRepository(private val context: Context) {
         })
     }
 
+    /** Busca os gêneros do TMDB; depois da primeira vez, usa a lista guardada em memória. */
     fun getGenres(language: String = currentLanguage(), onSucesso: (List<GenresDto>) -> Unit,
                   onErro: (String) -> Unit){
 

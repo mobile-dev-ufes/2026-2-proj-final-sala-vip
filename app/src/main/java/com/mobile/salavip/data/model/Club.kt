@@ -4,6 +4,7 @@ import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentId
 
 /**
+ * Clube da turma.
  * Documento em `clubs/{clubId}`.
  *
  * O nome, o dono e o código de convite não mudam depois da criação;

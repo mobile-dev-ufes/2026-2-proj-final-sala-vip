@@ -9,11 +9,17 @@ import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 import com.mobile.salavip.R
 
+/**
+ * Cadastro, login e logout com o Firebase Authentication.
+ *
+ * @property context usado para ler as mensagens do `strings.xml`.
+ */
 class AuthRepository(private val context: Context) {
     private val auth = FirebaseAuth.getInstance()
 
     private val userRepository = UserRepository(context)
 
+    /** Cria a conta com [email] e [password], salva o [name] no perfil e devolve o resultado em [result]. */
     fun registerUser(email: String, password: String,name: String, result: (Result<Unit>) -> Unit){
         auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener { it ->
                 if (it.isSuccessful) {
@@ -34,6 +40,7 @@ class AuthRepository(private val context: Context) {
             result(Result.failure(Exception(msg)))
         }
     }
+    /** Entra na conta com [email] e [password] e devolve o resultado em [result]. */
     fun loginUser(email: String, password: String, result: (Result<Unit>) -> Unit){
         auth.signInWithEmailAndPassword(email, password).addOnCompleteListener { it ->
             if (it.isSuccessful) {
@@ -50,10 +57,12 @@ class AuthRepository(private val context: Context) {
             }
 
     }
+    /** Sai da conta do usuário logado. */
     fun logout(){
         auth.signOut()
     }
 
+    /** Diz se há um usuário logado. */
     fun isUserLoggedIn(): Boolean{
         if(auth.currentUser!=null) return true
         return false

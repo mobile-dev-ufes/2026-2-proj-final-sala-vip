@@ -17,6 +17,14 @@ import com.mobile.salavip.ui.adapter.SearchItemAdapter
 import com.mobile.salavip.viewModels.SearchVM
 import com.mobile.salavip.viewModels.SessionVM
 
+/**
+ * Tela de busca e indicação de filmes para uma sessão de votação do clube.
+ *
+ * Permite pesquisar filmes no catálogo via [SearchVM], carregar páginas adicionais de
+ * resultados e confirmar a escolha em um diálogo antes de registrar a sugestão pelo [SessionVM].
+ * Recebe pela navegação os ids do clube (`clubId`) e da sessão (`sessionId`).
+ * Volta para a tela anterior assim que a sugestão é salva com sucesso.
+ */
 class AddSuggestionFragment : Fragment() {
     private lateinit var binding: FragmentAddSuggestionBinding
     private lateinit var searchVM: SearchVM
@@ -72,11 +80,20 @@ class AddSuggestionFragment : Fragment() {
         setObservers()
     }
 
+    /**
+     * Lê o texto digitado no campo de busca, remove espaços extras e aciona a pesquisa no
+     * [SearchVM] apenas se houver algum termo preenchido.
+     */
     private fun search() {
         val query = binding.editTextSearch.text.toString().trim()
         if (query.isNotEmpty()) searchVM.searchMoviesWithString(query)
     }
 
+    /**
+     * Observa o [SearchVM] e o [SessionVM]: atualiza a lista de filmes encontrados, alterna
+     * a visibilidade da mensagem de lista vazia e do botão de carregar mais resultados, exibe
+     * mensagens de erro via [Toast] e retorna à tela anterior quando a sugestão é concluída.
+     */
     private fun setObservers() {
         searchVM.movies.observe(viewLifecycleOwner) { items ->
             adapter.updateSearchMovieList(items)

@@ -5,6 +5,7 @@ import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
+/** Cliente Retrofit único do app, que envia o token de leitura do TMDB em todas as requisições. */
 class RetrofitClient {
     companion object {
         private lateinit var INSTANCE: Retrofit
@@ -29,6 +30,10 @@ class RetrofitClient {
                 .build()
         }
 
+        /**
+         * Cria a implementação da interface de serviço [className], como a
+         * [com.mobile.salavip.data.service.TmdbService].
+         */
         fun <S> createService(className: Class<S>): S {
             return retrofit.create(className)
         }

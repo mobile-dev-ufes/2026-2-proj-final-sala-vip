@@ -3,6 +3,7 @@ package com.mobile.salavip.data.repository
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.mobile.salavip.data.model.DataError
 
+/** Converte uma exceção do Firestore no [DataError] correspondente, ou em [DataError.UNKNOWN]. */
 fun Exception.toDataError(): DataError {
     val code = (this as? FirebaseFirestoreException)?.code
     return when (code) {
