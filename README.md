@@ -261,4 +261,4 @@ Projeto final da disciplina de Desenvolvimento Mobile (UFES, 2026/2).
 
 ## Link do vídeo
 
-https://youtube.com/shorts/UTer2qb1lF4
+[Ir para vídeo de divulgação do app](https://youtube.com/shorts/UTer2qb1lF4)
